@@ -1,1 +1,92 @@
-Welcome to the claude-copilot wiki!
+<h1 align="center">Claude Copilot</h1>
+
+<p align="center">
+  <b>Um copiloto de mesa para o Claude no Windows.</b><br>
+  Converse por texto ou voz, aponte coisas na tela e controle o mouse com a mão.
+</p>
+
+<p align="center">
+  <a href="https://github.com/Luis01Felipe/claude-copilot/actions/workflows/ci.yml"><img src="https://github.com/Luis01Felipe/claude-copilot/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/licen%C3%A7a-Apache%202.0-blue.svg" alt="Licença Apache 2.0">
+  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6.svg" alt="Windows 10 e 11">
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB.svg" alt="Python 3.12">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Luis01Felipe/claude-copilot/main/docs/img/chat.png" alt="Conversa com o mascote" width="270">
+  <img src="https://raw.githubusercontent.com/Luis01Felipe/claude-copilot/main/docs/img/aprovacao.png" alt="Pedido de aprovação" width="270">
+  <img src="https://raw.githubusercontent.com/Luis01Felipe/claude-copilot/main/docs/img/gestos.png" alt="Gestos pela webcam" width="270">
+</p>
+
+<p align="center"><sub>Imagens geradas com conversa e mão simuladas.</sub></p>
+
+---
+
+## O que é
+
+O Claude Copilot coloca um mascote no canto da sua tela. Ele é a porta de entrada para um Claude que enxerga o que você está fazendo e age no computador junto com você.
+
+O projeto tem duas peças. Elas funcionam juntas ou separadas.
+
+| Peça | O que faz |
+| :--- | :--- |
+| 🧡 **Mascote** | Janela com chat próprio, microfone, voz, marcações na tela, histórico de conversas e o painel dos gestos. |
+| 🔌 **Servidor MCP `claude-gesture`** | Dá ao app do Claude e ao Claude Code 33 ferramentas: tela, mouse, teclado, janelas, processos, webcam, voz e gestos. |
+
+## Destaques
+
+| | |
+| :--- | :--- |
+| 💬 **Chat no canto da tela** | Respostas ao vivo e histórico de conversas. O Claude retoma uma conversa antiga com a memória dela. |
+| 🎤 **Voz** | Fale e a mensagem é enviada depois de 1 s de silêncio. A transcrição roda no seu computador. O mascote responde em voz alta. |
+| ✏️ **Apontar na tela** | Marque regiões da tela e comente cada uma. Ou selecione um texto em qualquer programa e mande para o chat. |
+| 🖱️ **Agir no computador** | O Claude vê a tela, clica, digita, abre programas, roda comandos e edita arquivos. |
+| ✋ **Gestos** | Sua mão move o cursor, clica, arrasta e rola. Responda ao Claude com joinha ou polegar para baixo. |
+| 🛑 **Você no controle** | O que altera algo pede a sua aprovação. `Ctrl+Alt+F12` pausa o Claude na hora. |
+
+## Comece em 3 passos
+
+**1.** Clone o repositório.
+
+```powershell
+git clone https://github.com/Luis01Felipe/claude-copilot.git
+```
+
+**2.** Rode o instalador dentro da pasta.
+
+```powershell
+.\instalar.cmd
+```
+
+**3.** Abra o mascote com dois cliques em `mascote.cmd`.
+
+Requisitos, registro no app do Claude e detalhes estão em **[[Instalação]]**.
+
+## Atalhos
+
+| Atalho | Efeito |
+| :--- | :--- |
+| `Ctrl+Alt+F10` | Liga o microfone. |
+| `Ctrl+Alt+F9` | Abre o chat. |
+| `Ctrl+Alt+F8` | Mostra ou minimiza o mascote. |
+| `Ctrl+Alt+F7` | Marca a tela. |
+| `Ctrl+Alt+F6` | Leva o texto selecionado para o chat. |
+| `Ctrl+Alt+F11` | Liga ou desliga os gestos. |
+| `Ctrl+Alt+F12` | Pausa ou libera o controle do Claude. |
+
+## Guia
+
+| Página | Conteúdo |
+| :--- | :--- |
+| 📦 **[[Instalação]]** | Requisitos, instalador e registro no app do Claude e no Claude Code. |
+| 🧡 **[[Mascote]]** | Chat, voz, marcações, conversas, tamanho da interface e aprovações. |
+| ✋ **[[Gestos]]** | Tabela de gestos, dicas de uso e calibração. |
+| 🔌 **[[Ferramentas MCP]]** | As 33 ferramentas e como o Claude as usa. |
+| ⚙️ **[[Configuração]]** | Todas as chaves do `config.json`. |
+| 🔒 **[[Segurança e privacidade]]** | O que sai da máquina, o que fica e como parar o Claude. |
+| 🩺 **[[Solução de problemas]]** | Os problemas mais comuns e como resolver. |
+| 🛠️ **[[Desenvolvimento]]** | Arquitetura, testes e CI. |
+
+---
+
+<p align="center"><sub>Projeto independente, sem vínculo com a Anthropic. Leia <b>Segurança e privacidade</b> antes de usar.</sub></p>

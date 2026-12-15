@@ -1,0 +1,123 @@
+# Desenvolvimento
+
+## Arquitetura
+
+```mermaid
+flowchart LR
+    U([Você]) -->|texto, voz, marcações| M
+    U -->|mão na webcam| M
+    subgraph PC[Seu computador]
+        M["Mascote<br/>companion.py"]
+        S1["Servidor MCP<br/>app do Claude"]
+        S2["Servidor MCP<br/>Claude Code"]
+        W["Windows<br/>tela, mouse, teclado"]
+        M <-->|named pipe local| S1
+        M <-->|named pipe local| S2
+        M --> W
+        S1 --> W
+        S2 --> W
+    end
+    M -->|"chat (Claude Agent SDK)"| C([Claude])
+    S1 <--> C
+    S2 <--> C
+```
+
+- **Mascote.** Processo próprio (`claude_gesture_mcp.companion`), feito em Qt. Enquanto está aberto, é o único dono da câmera e do motor de gestos.
+- **Servidores MCP.** O app do Claude e o Claude Code abrem cada um a sua instância, por stdio. As ferramentas de gestos são encaminhadas ao mascote por um named pipe local, com chave em `logs\companion.json`.
+- **Chat do mascote.** Usa o Claude Code embutido no pacote `claude-agent-sdk`, com o login do usuário. O Claude do chat recebe as ferramentas deste servidor, o terminal, os arquivos e a web.
+- **Pausa.** Fica no arquivo `logs\PAUSED`, que todas as instâncias consultam.
+
+## Módulos
+
+| Arquivo | Responsabilidade |
+| :--- | :--- |
+| `server.py` | Ferramentas MCP e instruções para o Claude. |
+| `companion.py` | Janela do mascote: painel, chat, aprovações, menus. |
+| `chat.py` | Sessão de chat pelo Agent SDK, permissões e retomada de conversas. |
+| `chats.py` | Conversas guardadas em `logs\chats`. |
+| `stt.py` | Microfone, detecção de fim de fala e transcrição com Whisper. |
+| `annotate.py` | Marcar e comentar regiões da tela. |
+| `mascot.py`, `ui.py` | Desenho do mascote, tema com escala e ícones. |
+| `gesture_logic.py` | Gestos para ações. Lógica pura, sem câmera nem mouse. |
+| `gestures.py` | Câmera, MediaPipe, lógica, mouse e eventos. |
+| `win32_input.py` | Mouse e teclado via `SendInput`. |
+| `screen.py` | Capturas e conversão de coordenadas entre monitores. |
+| `system.py` | Janelas, processos, programas e área de transferência. |
+| `safety.py` | Pausa, prioridade do Claude, registro de ações e atalhos globais. |
+| `ipc.py` | Canal local entre os servidores e o mascote. |
+| `speech.py` | Voz pelas vozes do Windows (SAPI). |
+| `config.py` | Padrões e leitura do `config.json`. |
+
+## Ambiente
+
+```powershell
+uv sync --locked
+```
+
+Depois de mudar o código, feche e abra o mascote. O app do Claude também precisa ser fechado por completo para recarregar o servidor.
+
+## Testes
+
+```powershell
+.venv\Scripts\python.exe tests\run_all.py
+```
+
+| Suíte | O que cobre | Mexe em quê |
+| :--- | :--- | :--- |
+| `test_units.py` | Conversas guardadas, tema, fim de fala, configuração, canal local. | Nada. |
+| `test_logic.py` | Lógica dos gestos, teclas e coordenadas. | Nada. |
+| `test_mascot.py` | Janela do mascote, chat, conversas, aprovações, tamanho e canal com o servidor. Câmera, mão e chat simulados. | Abre janelas por alguns segundos. |
+| `test_shared_state.py` | Pausa e prioridade entre duas instâncias do servidor. | Nada. |
+| `smoke_mcp.py --no-input` | Ferramentas pelo protocolo MCP. | Captura a tela. |
+| `test_engine.py` | Laço completo de gestos com mão simulada. | Move o mouse. |
+| `smoke_mcp.py` | Ferramentas de mouse e teclado numa janela de teste. | Move o mouse e digita. |
+| `smoke_mcp.py --camera` | Webcam e gestos de verdade. | Liga a webcam. |
+
+As cinco primeiras rodam por padrão. As outras entram com as opções:
+
+```powershell
+.venv\Scripts\python.exe tests\run_all.py --input
+```
+
+```powershell
+.venv\Scripts\python.exe tests\run_all.py --camera
+```
+
+Não toque no mouse enquanto as suítes com `--input` rodam.
+
+Nenhuma suíte chama o Claude de verdade. O chat é simulado.
+
+## CI
+
+O GitHub Actions roda a cada envio e a cada pull request, numa máquina Windows:
+
+1. Instala as dependências nas versões do `uv.lock`.
+2. Verifica o código com o `ruff`.
+3. Roda `tests\run_all.py` (as suítes que não mexem no mouse nem na câmera).
+
+O arquivo é `.github/workflows/ci.yml`.
+
+Antes de enviar, rode localmente:
+
+```powershell
+uvx ruff check src tests
+```
+
+## Dependências
+
+As versões ficam travadas no `uv.lock`. Para atualizar:
+
+```powershell
+uv lock --upgrade
+```
+
+Rode todos os testes depois, incluindo os com `--input`.
+
+## Contribuir
+
+1. Abra uma issue descrevendo a mudança.
+2. Crie um branch e faça a mudança com testes.
+3. Rode `tests\run_all.py` e o `ruff`.
+4. Abra um pull request. O CI precisa passar.
+
+Mudanças em ferramentas que agem no computador precisam manter as proteções descritas em **[[Segurança e privacidade]]**.

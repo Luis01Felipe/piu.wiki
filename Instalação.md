@@ -1,0 +1,118 @@
+# Instalação
+
+## Requisitos
+
+| Item | Para quê |
+| :--- | :--- |
+| Windows 10 ou 11 | O projeto usa recursos do Windows para mouse, teclado, janelas e voz. |
+| [uv](https://docs.astral.sh/uv/getting-started/installation/) | Instala o Python 3.12 e as dependências. Você não precisa ter Python instalado. |
+| [Git](https://git-scm.com/download/win) | Baixar o projeto. |
+| [Claude Code](https://claude.com/claude-code) com login feito | O chat do mascote usa esse login. O uso conta no seu plano. |
+| Webcam | Gestos. Opcional. |
+| Microfone | Voz. Opcional. |
+| Cerca de 2 GB de disco | Dependências e modelo de voz. |
+
+Para instalar o uv:
+
+```powershell
+winget install --id=astral-sh.uv -e
+```
+
+## Passo 1: baixe o projeto
+
+```powershell
+git clone https://github.com/Luis01Felipe/claude-copilot.git
+```
+
+```powershell
+cd claude-copilot
+```
+
+Escolha uma pasta definitiva. O registro no app do Claude aponta para ela.
+
+## Passo 2: rode o instalador
+
+```powershell
+.\instalar.cmd
+```
+
+O instalador faz quatro coisas:
+
+1. Cria o ambiente em `.venv` com Python 3.12.
+2. Instala as dependências nas versões do `uv.lock`.
+3. Baixa o modelo de voz (Whisper `small`, cerca de 480 MB) para `models\whisper-small`.
+4. Roda uma verificação rápida.
+
+Ele não altera nada fora da pasta do projeto. No final, mostra a entrada pronta para o passo 4.
+
+Opções:
+
+| Opção | Efeito |
+| :--- | :--- |
+| `-SemVoz` | Não baixa o modelo de voz agora. Ele é baixado no primeiro uso do microfone. |
+| `-SemTestes` | Pula a verificação rápida. |
+
+Exemplo:
+
+```powershell
+.\instalar.cmd -SemVoz
+```
+
+## Passo 3: abra o mascote
+
+Dê dois cliques em `mascote.cmd`. O mascote aparece no canto inferior direito da tela.
+
+Ele já funciona sozinho, sem o app do Claude aberto. Veja **[[Mascote]]**.
+
+## Passo 4: registre o servidor MCP (opcional)
+
+Faça este passo se quiser que o app do Claude ou o Claude Code também usem as ferramentas (tela, mouse, teclado, gestos).
+
+Registre em um lugar só. Duas instâncias ao mesmo tempo disputam a webcam e os atalhos globais.
+
+### No app desktop do Claude
+
+1. Abra **Configurações > Desenvolvedor > Editar configuração**. O app abre o arquivo `claude_desktop_config.json`.
+2. Adicione a entrada abaixo dentro de `mcpServers`. Troque o caminho pela pasta onde você clonou o projeto. O instalador mostra a entrada com o caminho certo.
+3. Feche o app por completo (ícone da bandeja > Sair) e abra de novo.
+
+```json
+{
+  "mcpServers": {
+    "claude-gesture": {
+      "command": "C:\\caminho\\para\\claude-copilot\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "claude_gesture_mcp"]
+    }
+  }
+}
+```
+
+Se o arquivo já tiver outras chaves, mantenha todas. Altere só `mcpServers`.
+
+### No Claude Code (terminal)
+
+O Claude Code não lê o arquivo do app desktop. Registre assim, trocando o caminho:
+
+```powershell
+claude mcp add --transport stdio --scope user claude-gesture -- "C:\caminho\para\claude-copilot\.venv\Scripts\python.exe" -m claude_gesture_mcp
+```
+
+## Atualizar
+
+```powershell
+git pull
+```
+
+```powershell
+.\instalar.cmd
+```
+
+O seu `config.json`, os registros e as conversas ficam fora do Git e não são alterados.
+
+## Desinstalar
+
+1. Feche o mascote (botão `✕`).
+2. Remova a entrada `claude-gesture` do `claude_desktop_config.json`, ou rode `claude mcp remove claude-gesture` no terminal.
+3. Apague a pasta do projeto. As conversas guardadas ficam nela, em `logs\chats`.
+
+Algo deu errado? Veja **[[Solução de problemas]]**.
