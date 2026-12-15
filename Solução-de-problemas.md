@@ -24,7 +24,7 @@ Feche e abra o terminal depois de instalar.
 <details>
 <summary><b>A instalação das dependências falha</b></summary>
 
-- Confira a conexão com a internet. São cerca de 1,5 GB de pacotes.
+- Confira a conexão com a internet. São mais de 1 GB de pacotes.
 - Não use o Python do sistema. O projeto precisa do Python 3.12, que o uv instala sozinho. O MediaPipe não roda em versões mais novas.
 - Rode `uv sync --locked` na pasta do projeto para ver a mensagem completa.
 </details>
