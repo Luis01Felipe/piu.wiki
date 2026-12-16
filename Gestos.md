@@ -20,20 +20,46 @@ No menu de ajustes você também escolhe se a câmera aparece no painel.
 
 | Gesto | O que faz |
 | :--- | :--- |
-| 🖼️ Moldura com as duas mãos | Captura a tela em que o mascote está e anexa ao chat. |
+| 🖼️ Moldura com as duas mãos | Abre a marcação da tela em que o mascote está. Com ela aberta, escolhe a região. |
 | 👋 Passar a mão aberta para um lado | Leva o mascote para a tela desse lado. |
 | 🤘 Indicador + mínimo | Liga o microfone. |
 | Só o mínimo | Abre o chat. |
 
-### Moldura: capturar a tela
+### Moldura: marcar a tela só com as mãos
+
+A moldura abre a marcação da tela. Dentro dela, você escolhe as regiões, dita os comentários e envia, sem tocar no mouse nem no teclado.
+
+**Abrir a marcação**
 
 1. Faça um L com cada mão: polegar e indicador abertos, os outros dedos recolhidos.
 2. Junte as duas mãos à frente da câmera, como quem enquadra uma foto.
-3. Segure meio segundo. No painel, a moldura aparece em amarelo e fica verde quando captura.
+3. Segure meio segundo. No painel, a moldura aparece em amarelo e fica verde quando a marcação abre.
 
-O mascote some da tela durante a captura, para não sair na imagem. A captura fica anexada ao campo de texto e vai com a sua próxima mensagem. Faça o gesto do microfone em seguida para perguntar em voz alta.
+A tela em que o mascote está congela. O mascote some, para não sair na imagem. A câmera aparece no canto de baixo, para você ver as suas mãos.
 
-Para capturar de novo, desfaça a moldura e monte outra vez.
+**Escolher a região**
+
+1. Mantenha a moldura. Um retângulo tracejado aparece na tela.
+2. Mova as mãos para levar o retângulo. Ele segue as mãos como um espelho.
+3. Afaste as mãos para aumentar o retângulo. Aproxime para diminuir.
+4. Segure a moldura parada por um segundo. A barra embaixo do retângulo enche e a marcação ganha um número.
+
+Para marcar outra região, desfaça a moldura e monte de novo. O limite é de 8 marcações.
+
+**Comentar, enviar e desfazer**
+
+| Gesto | O que faz na marcação |
+| :--- | :--- |
+| 🤘 Indicador + mínimo | Dita o comentário da última marcação. Fale e pare: o texto entra sozinho. |
+| 👍 Joinha | Envia as marcações ao chat. Sem nenhuma marcação, envia a tela inteira. |
+| 👎 Polegar para baixo | Desfaz a última marcação. Durante o ditado, desiste do comentário. Sem nenhuma marcação, fecha. |
+
+- Segure cada gesto por cerca de um segundo. Cada gesto vale uma vez: para repetir, solte e faça de novo.
+- Quando todas as marcações têm comentário, o joinha já envia a mensagem para a IA.
+- Uma marcação sem comentário fica anexada. Faça o gesto do microfone em seguida para dizer o pedido.
+- O mouse e o teclado continuam valendo. O botão **Ditar comentário**, na barra de cima, faz o mesmo que o gesto do microfone.
+
+O tamanho da região depende do quanto você afasta as mãos, medido em "mãos". Por isso a distância até a câmera não muda o resultado.
 
 ### Passar a mão: mudar o mascote de tela
 
@@ -72,6 +98,7 @@ O Claude pode perguntar algo por gesto quando você está longe do teclado. Os p
 - Deixe as mãos a uma distância em que elas apareçam inteiras no quadro da câmera.
 - Ilumine as mãos de frente. Contraluz atrapalha o reconhecimento.
 - Na moldura, deixe um espaço entre as duas mãos. Uma mão na frente da outra não conta.
+- Na marcação, olhe a câmera no canto de baixo. Se a moldura não aparece nela, as mãos saíram do quadro.
 - Não passe a mão rápido demais: a imagem borra e a câmera perde a mão.
 - Se várias mãos aparecerem, a pose que vale é a da maior, que é a mais próxima da câmera.
 

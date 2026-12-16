@@ -87,14 +87,22 @@ O mascote também lê as respostas em voz alta, com as vozes do Windows. Ligue e
 1. Use `Ctrl+Alt+F7` ou o `+` do campo de texto.
 2. A tela do monitor onde está o cursor congela.
 3. Arraste sobre o que interessa, ou clique num ponto.
-4. Escreva um comentário para cada marcação.
+4. Escreva um comentário para cada marcação. Ou clique em **Ditar comentário** e fale.
 5. Envie com `Ctrl+Enter`. `Esc` cancela.
 
 O Claude recebe a captura com as marcações numeradas, um recorte de cada região e os seus comentários. Uma marcação sem comentário fica anexada à próxima mensagem que você escrever.
 
-### Capturar a tela com as mãos
+### Marcar a tela só com as mãos
 
-Com os gestos ligados, faça uma moldura com as duas mãos e segure meio segundo. A tela em que o mascote está fica anexada à próxima mensagem. Veja **[[Gestos]]**.
+Com os gestos ligados, você faz tudo isso sem mouse nem teclado:
+
+1. Faça uma moldura com as duas mãos e segure meio segundo. A marcação abre na tela em que o mascote está.
+2. Mantenha a moldura. Mova as mãos para levar o retângulo e afaste-as para aumentá-lo.
+3. Segure a moldura parada por um segundo para fixar a marcação.
+4. Faça o gesto do microfone (indicador + mínimo) e dite o comentário.
+5. Faça joinha para enviar. Polegar para baixo desfaz a última marcação.
+
+Joinha sem nenhuma marcação envia a tela inteira. Veja **[[Gestos]]**.
 
 ### Colar um print
 
@@ -197,7 +205,7 @@ Com os gestos ligados (`Ctrl+Alt+F11`), a sua mão comanda o mascote:
 
 | Gesto | Comando |
 | :--- | :--- |
-| Moldura com as duas mãos | Captura a tela e anexa ao chat. |
+| Moldura com as duas mãos | Abre a marcação da tela. Com ela aberta, escolhe a região. |
 | Passar a mão aberta para um lado | Leva o mascote para a tela desse lado. |
 | Indicador + mínimo levantados | Liga o microfone. |
 | Só o mínimo levantado | Abre o chat. |
@@ -207,6 +215,6 @@ Os gestos não movem o mouse. Detalhes e dicas em **[[Gestos]]**.
 ## O que o mascote mostra
 
 - **Mão.** A mão do mascote copia os seus dedos em tempo real.
-- **Luz no peito.** Indica o estado dos gestos: mão à vista, moldura armando, tela capturada, mudança de tela ou pergunta aberta.
+- **Luz no peito.** Indica o estado dos gestos: mão à vista, moldura armando, marcação aberta, mudança de tela ou pergunta aberta.
 - **Humor.** Ele pensa enquanto o Claude responde, escuta enquanto você fala e pergunta quando há uma aprovação pendente.
 - **Balão.** Com o painel minimizado, a resposta aparece num balão ao lado do mascote.

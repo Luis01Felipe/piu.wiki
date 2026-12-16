@@ -139,12 +139,30 @@ Aumente `stt_silence_seconds` (pausa em falas curtas) ou `stt_long_silence_secon
 </details>
 
 <details>
-<summary><b>A moldura não captura a tela</b></summary>
+<summary><b>A moldura não abre a marcação da tela</b></summary>
 
 - Faça um L com cada mão: polegar e indicador abertos, os outros dedos recolhidos.
 - Deixe um espaço entre as duas mãos e segure meio segundo.
 - Veja a câmera no painel: a moldura aparece em amarelo quando é reconhecida.
 - Enquanto o Claude espera uma resposta por gesto, a moldura não vale.
+</details>
+
+<details>
+<summary><b>Na marcação, o retângulo não fixa ou fixa no lugar errado</b></summary>
+
+- Segure a moldura parada por um segundo. Enquanto as mãos se mexem, a barra embaixo do retângulo volta ao começo.
+- Para aumentar a região, afaste as mãos. Para a tela inteira, afaste bem.
+- Fixou no lugar errado? Faça polegar para baixo para desfazer e monte a moldura de novo.
+- Ajuste fino: use o mouse. Arrastar continua valendo na mesma marcação.
+</details>
+
+<details>
+<summary><b>Na marcação, o joinha ou o gesto do microfone não responde</b></summary>
+
+- Desfaça a moldura antes. Com as duas mãos em L à vista, as outras poses não valem.
+- Mostre uma mão só e segure o gesto por cerca de um segundo.
+- Durante o ditado, o joinha espera o texto chegar.
+- O gesto do microfone precisa de pelo menos uma marcação.
 </details>
 
 <details>

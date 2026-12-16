@@ -12,7 +12,7 @@ Tudo o que entra numa conversa é enviado ao serviço da IA em uso: a Anthropic 
 | Fotos da webcam | Só quando o Claude pede uma foto (`camera_snapshot`). |
 | Arquivos e saídas de comandos | Quando o Claude lê um arquivo ou roda um comando. |
 | Marcações da tela e texto selecionado | Quando você envia. |
-| Captura feita pelo gesto da moldura | Com a sua próxima mensagem. Até lá ela fica só anexada, e o `✕` do anexo descarta. |
+| Marcação feita pelo gesto da moldura | A captura da tela e os comentários ditados. Com todas as marcações comentadas, o joinha já envia. Sem comentário, ela fica só anexada até a sua próxima mensagem, e o `✕` do anexo descarta. |
 | O texto das suas mensagens | Sempre, incluindo a transcrição do que você fala. |
 | Imagens coladas no campo de texto | Com a mensagem em que foram anexadas. |
 | Contexto do mascote | Com cada mensagem: o monitor em que o mascote está, o título da janela que você estava usando e o modo de permissões. |

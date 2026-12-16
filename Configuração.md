@@ -56,7 +56,7 @@ Os padrões usam teclas F porque `Ctrl+Alt+letra` equivale a `AltGr+letra` no te
 
 ## Gestos
 
-Os gestos comandam só o mascote. Não há calibração: a moldura e o passar a mão não dependem do tamanho da mão.
+Os gestos comandam só o mascote. Não há calibração: a moldura e o passar a mão não dependem do tamanho da mão, e a região marcada pela moldura não depende da distância até a câmera.
 
 | Chave | Padrão | Descrição |
 | :--- | :--- | :--- |

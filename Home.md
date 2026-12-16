@@ -41,7 +41,7 @@ O projeto tem duas peças. Elas funcionam juntas ou separadas.
 | 🎤 **Voz** | Fale e a mensagem é enviada quando você para de falar. A transcrição roda no seu computador. O mascote responde em voz alta. |
 | ✏️ **Apontar na tela** | Marque regiões da tela e comente cada uma. Ou selecione um texto em qualquer programa e mande para o chat. |
 | 🖱️ **Agir no computador** | O Claude vê a tela, clica, digita, abre programas, roda comandos e edita arquivos. |
-| ✋ **Gestos** | Comandam só o mascote, nunca o mouse. Moldura com as duas mãos captura a tela para o chat. Passar a mão aberta leva o mascote para a outra tela. Responda ao Claude com joinha ou polegar para baixo. |
+| ✋ **Gestos** | Comandam só o mascote, nunca o mouse. Moldura com as duas mãos abre a marcação da tela: você escolhe a região e dita o comentário sem mouse nem teclado. Passar a mão aberta leva o mascote para a outra tela. Responda ao Claude com joinha ou polegar para baixo. |
 | ⚡ **Modo automático** | A IA age sem perguntar a cada passo. O que é arriscado é barrado ou ainda pede a sua confirmação. |
 | 🧭 **Contexto do sistema** | A IA sabe que roda integrada ao Windows, em que monitor está e qual janela você estava usando. |
 | 🛑 **Você no controle** | O que altera algo pede a sua aprovação. `Ctrl+Alt+F12` pausa o Claude na hora. |
