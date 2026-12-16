@@ -34,6 +34,8 @@ Para usar outro arquivo, aponte a variável de ambiente `CLAUDE_GESTURE_CONFIG` 
 | `stt_device` | `"cpu"` | `cuda` usa a placa de vídeo, se as bibliotecas cuDNN e cuBLAS estiverem instaladas. |
 | `stt_language` | `"pt"` | Idioma da fala. Vazio detecta sozinho. |
 | `stt_silence_seconds` | `1.0` | Silêncio, depois da fala, que encerra a gravação. |
+| `stt_long_silence_seconds` | `2.0` | Em falas longas, a pausa tolerada cresce até este valor. |
+| `stt_max_seconds` | `300.0` | Duração máxima de uma gravação, em segundos. |
 | `stt_autosend` | `true` | Envia a mensagem falada sem esperar o Enter. |
 | `tts_voice` | `""` | Trecho do nome da voz do Windows. Vazio usa a primeira voz em português do Brasil. |
 

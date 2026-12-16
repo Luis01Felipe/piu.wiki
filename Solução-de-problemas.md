@@ -90,7 +90,7 @@ Se o login estiver certo, veja o motivo em `logs\companion.log`.
 <details>
 <summary><b>A mensagem é enviada antes de eu terminar de falar</b></summary>
 
-Aumente `stt_silence_seconds` no `config.json`, por exemplo para `1.5`. Ou desligue o envio automático com `stt_autosend: false`.
+Aumente `stt_silence_seconds` (pausa em falas curtas) ou `stt_long_silence_seconds` (pausa em falas longas) no `config.json`. Ou desligue o envio automático com `stt_autosend: false`.
 </details>
 
 ## Gestos

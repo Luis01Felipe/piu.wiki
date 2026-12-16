@@ -15,7 +15,7 @@ O mascote é uma janela no canto da tela com um chat próprio com o Claude. Ele 
 | Abrir | Dois cliques em `mascote.cmd`. Ou peça ao Claude do app para ligar os gestos. |
 | Minimizar | Botão `—`, tecla `Esc` ou um clique no mascote. Fica só o bichinho. |
 | Abrir de novo | Um clique no mascote ou `Ctrl+Alt+F8`. |
-| Mover | Arraste o mascote ou o painel. |
+| Mover | Arraste o mascote ou o cabeçalho do painel. |
 | Fechar | Botão `✕`. Desliga também os gestos. |
 | Menu rápido | Botão direito no mascote. |
 
@@ -33,6 +33,8 @@ O topo tem cinco botões:
 
 Embaixo fica o campo de texto. O `+` à esquerda anexa algo da tela. À direita ficam o microfone e o botão de enviar.
 
+Pare o mouse sobre um botão para ver o que ele faz e o atalho dele.
+
 ## Conversar
 
 - **Texto.** Escreva e pressione `Enter`. `Shift+Enter` quebra a linha.
@@ -44,7 +46,9 @@ Embaixo fica o campo de texto. O `+` à esquerda anexa algo da tela. À direita 
 
 1. Toque no microfone ou use `Ctrl+Alt+F10`.
 2. Fale.
-3. Fique 1 s em silêncio. O mascote transcreve e envia sozinho.
+3. Pare de falar. O mascote transcreve e envia sozinho.
+
+A pausa que encerra a gravação é de 1 s em comandos curtos. Em falas longas ela cresce até 2 s, para dar tempo de pensar. Uma gravação vai até 5 min.
 
 Para enviar na hora, toque no microfone de novo.
 
@@ -70,9 +74,10 @@ Selecione um texto em qualquer programa e use `Ctrl+Alt+F6`. O texto fica anexad
 
 ## Conversas guardadas
 
-- O botão `☰` mostra as conversas, da mais recente para a mais antiga.
+- O botão `☰` mostra as conversas, agrupadas por dia, da mais recente para a mais antiga.
 - Clique numa conversa para continuar de onde parou. O Claude retoma com a memória dela.
-- A lixeira apaga a conversa.
+- A lixeira apaga a conversa. Ela pede confirmação: clique na lixeira e depois em **Apagar?**.
+- **Voltar** retorna para a conversa aberta.
 
 As conversas ficam em `logs\chats`, só no seu computador.
 
