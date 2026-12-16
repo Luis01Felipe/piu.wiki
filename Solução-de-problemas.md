@@ -87,6 +87,18 @@ Abra de novo pelo atalho **Claude Copilot** ou por `mascote.cmd`. O `✕` fecha 
 </details>
 
 <details>
+<summary><b>A IA parou no meio de uma tarefa longa</b></summary>
+
+A IA dá até 250 passos por mensagem e depois para para você conferir o andamento. Não é uma falha, e nada se perde.
+
+- Clique em **Continuar de onde parei**, no aviso. Dizer "continue" faz o mesmo.
+- Pelo menu de gestos, mostre um dedo: a primeira opção vira **Continuar a tarefa**.
+- Para tarefas mais longas, aumente `chat_max_steps` no `config.json`. `0` tira o limite.
+
+Nas versões até a 1.2.0, o limite era de 60 passos e aparecia como "O chat falhou: Reached maximum number of turns (60)".
+</details>
+
+<details>
 <summary><b>"O chat falhou"</b></summary>
 
 O chat usa o login do Claude Code.

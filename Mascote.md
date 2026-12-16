@@ -176,6 +176,20 @@ Essa lista é curta e reconhece os comandos pelo nome. Ela não analisa o que um
 
 Use o modo automático em tarefas que você conhece. Em tarefas com dados de clientes ou arquivos sem cópia, prefira perguntar antes.
 
+## Tarefas longas
+
+A IA dá até 250 passos por mensagem. Um passo é uma resposta da IA, com as ações que ela pediu.
+
+Ao chegar no limite, a IA para e o painel mostra o aviso **Parei depois de 250 passos, para você conferir o andamento**. Nada se perde: a conversa guarda o que já foi feito.
+
+Para a IA seguir de onde parou, escolha um dos caminhos:
+
+- Clique em **Continuar de onde parei**, no aviso.
+- Diga ou escreva "continue".
+- Abra o menu de gestos e mostre um dedo: a primeira opção vira **Continuar a tarefa**.
+
+A parada existe para a IA não trabalhar sem fim com você longe da tela. Mude o limite em `chat_max_steps`, no `config.json`. `0` tira o limite. Veja **[[Configuração]]**.
+
 ## O que a IA sabe sobre onde está
 
 A IA do chat sabe que roda dentro do mascote, integrada ao Windows. Cada mensagem leva um bloco de contexto, que não aparece na conversa:

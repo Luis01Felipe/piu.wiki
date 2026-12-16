@@ -104,7 +104,7 @@ O menu de gestos alcança o que não tem um gesto próprio: parar ou pausar a IA
 
 | Opção | O que faz |
 | :--- | :--- |
-| Parar a resposta | Interrompe a IA enquanto ela responde. Com a IA parada, a opção vira **Pausar a IA** ou **Liberar a IA**. |
+| Parar a resposta | Interrompe a IA enquanto ela responde. Com a IA parada, a opção vira **Pausar a IA** ou **Liberar a IA**. Se a IA parou no limite de passos de uma tarefa longa, vira **Continuar a tarefa**. |
 | Nova conversa | Começa uma conversa. Faça o gesto do microfone em seguida para falar. |
 | Modelo e permissões | Troca o modelo, a inteligência, o modo de permissões e a IA. |
 | Conversas | Abre uma das 9 conversas mais recentes. |
