@@ -41,6 +41,7 @@ flowchart LR
 | `gesture_logic.py` | Gestos do copiloto: moldura, passar a mão, poses, a marcação da tela pelas mãos (`frame_region`, `HandMarker`) e o menu de gestos (`PalmHold`, `FingerMenu`). Lógica pura, sem câmera. |
 | `gestures.py` | Câmera, MediaPipe, lógica e eventos para o mascote. Não usa o mouse nem o teclado. |
 | `shortcuts.py`, `launch.py` | Atalhos do Windows e abertura sem terminal. Consertam também os atalhos fixados. |
+| `updater.py` | Atualização pelas releases do GitHub: confere, baixa, troca os arquivos, roda o `uv sync` e desfaz se falhar. Só biblioteca padrão. |
 | `win32_input.py` | Mouse e teclado via `SendInput`. |
 | `screen.py` | Capturas e conversão de coordenadas entre monitores. |
 | `system.py` | Janelas, processos, programas e área de transferência. |
@@ -104,6 +105,27 @@ Antes de enviar, rode localmente:
 ```powershell
 uvx ruff check src tests
 ```
+
+## Publicar uma versão
+
+As instalações só se atualizam quando existe uma **release** no GitHub. Um commit na `main` sem release não chega a ninguém.
+
+1. Suba a versão em `pyproject.toml`, em `src/claude_gesture_mcp/__init__.py` e no `uv.lock`. Os três precisam ter o mesmo número.
+2. Faça o merge na `main`.
+3. Crie a release com a etiqueta `vX.Y.Z` no commit da `main`:
+
+```powershell
+gh release create vX.Y.Z --target main --title "Claude Copilot X.Y.Z" --generate-notes
+```
+
+Regras que o atualizador segue:
+
+- Só instala release publicada. Rascunho e pré-lançamento são ignorados.
+- A etiqueta precisa ser uma versão simples (`v1.4.0`). O número do código precisa ser igual ou maior que o da etiqueta.
+- Numa pasta clonada, só avança (`git merge --ff-only`). A etiqueta precisa descender do commit instalado: não reescreva o histórico da `main`.
+- Numa pasta sem `.git`, baixa o zip da release e troca os arquivos.
+
+Uma cópia de desenvolvimento (com mudanças locais ou commits próprios) nunca é atualizada sozinha.
 
 ## Dependências
 

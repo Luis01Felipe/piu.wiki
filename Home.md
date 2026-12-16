@@ -43,6 +43,7 @@ O projeto tem duas peças. Elas funcionam juntas ou separadas.
 | 🖱️ **Agir no computador** | O Claude vê a tela, clica, digita, abre programas, roda comandos e edita arquivos. |
 | ✋ **Gestos** | Comandam só o mascote, nunca o mouse. Moldura com as duas mãos abre a marcação da tela: você escolhe a região e dita o comentário sem mouse nem teclado. Passar a mão aberta leva o mascote para a outra tela. A mão aberta parada abre o menu de gestos, em que os dedos escolhem a opção. Responda ao Claude com joinha ou polegar para baixo. |
 | ⚡ **Modo automático** | A IA age sem perguntar a cada passo. O que é arriscado é barrado ou ainda pede a sua confirmação. |
+| 🔄 **Atualização automática** | Ao abrir, o mascote confere as releases do GitHub, instala a versão nova e reabre. O servidor MCP é atualizado junto. |
 | 🧭 **Contexto do sistema** | A IA sabe que roda integrada ao Windows, em que monitor está e qual janela você estava usando. |
 | 🛑 **Você no controle** | O que altera algo pede a sua aprovação. `Ctrl+Alt+F12` pausa o Claude na hora. |
 

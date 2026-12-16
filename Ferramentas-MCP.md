@@ -17,7 +17,7 @@ Para registrar o servidor, veja **[[Instalação]]**.
 | 🔊 Voz | `speak`, `speech_stop`, `speech_voices` | Falar em voz alta com as vozes do Windows. |
 | ✋ Gestos | `gestures_start`, `gestures_stop`, `gestures_status`, `gestures_wait`, `gesture_ask` | Ligar os gestos, ler a pose da mão, esperar um gesto e perguntar por gesto. |
 | 🧡 Mascote | `mascot_show` | Mostrar o mascote, com um recado opcional. |
-| 🛑 Controle | `control_status`, `wait` | Ver se o controle está pausado. Esperar. |
+| 🛑 Controle | `control_status`, `wait` | Ver se o controle está pausado, a versão instalada e se há versão nova. Esperar. |
 
 ## Como o Claude usa
 

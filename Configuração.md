@@ -28,6 +28,7 @@ Para usar outro arquivo, aponte a variável de ambiente `CLAUDE_GESTURE_CONFIG` 
 | `mascot_panel_height` | `620` | Altura do painel, em pixels na escala 1. |
 | `mascot_gesture_commands` | `{"rock": "mic", "pinky": "chat"}` | Pose segurada e o comando que ela dispara: `mic`, `chat`, `mascot`, `annotate` ou `capture`. `{}` desliga. |
 | `mascot_gesture_menu` | `true` | A mão aberta parada abre o menu de gestos. Veja **[[Gestos]]**. |
+| `auto_update` | `true` | Ao abrir, o mascote confere a release mais recente no GitHub e se atualiza. Veja **[[Instalação]]**. |
 
 ## Voz
 

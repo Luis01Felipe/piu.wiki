@@ -110,7 +110,7 @@ O menu de gestos alcança o que não tem um gesto próprio: parar ou pausar a IA
 | Conversas | Abre uma das 9 conversas mais recentes. |
 | Skills | Põe uma das 9 primeiras skills no começo da mensagem. Dite o pedido em seguida. |
 | Minimizar o painel | Minimiza ou abre o painel do chat. |
-| Ajustes | Voz, câmera, tamanho da interface, skills, abrir com o Windows, comandos, desligar os gestos e fechar o mascote. |
+| Ajustes | Voz, câmera, tamanho da interface, skills, abrir com o Windows, atualização, comandos, desligar os gestos e fechar o mascote. |
 
 Para desligar o menu, use **Ajustes > Menu pela mão aberta**, ou `mascot_gesture_menu: false` no `config.json`.
 

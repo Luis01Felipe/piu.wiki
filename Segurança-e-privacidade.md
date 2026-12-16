@@ -84,3 +84,10 @@ Antes de usar no trabalho, confirme com a área de segurança da informação da
 ## Projeto independente
 
 Este projeto não é feito nem mantido pela Anthropic. Ele usa o Claude pelo seu login do Claude Code, e valem os termos e as políticas da sua conta.
+
+## Atualização automática
+
+- Ao abrir, e a cada 6 horas, o mascote consulta `api.github.com` para saber a release mais recente. A consulta não leva nenhum dado seu.
+- A atualização instala código do repositório `Luis01Felipe/claude-copilot`. Só releases publicadas são aceitas, e uma pasta clonada de outro lugar não é atualizada.
+- O mascote nunca sobrescreve mudanças locais no código.
+- Para não consultar o GitHub sozinho, desligue **Ajustes > Atualizar sozinho** ou use `"auto_update": false`.

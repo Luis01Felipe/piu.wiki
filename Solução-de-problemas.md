@@ -229,6 +229,34 @@ Aumente `stt_silence_seconds` (pausa em falas curtas) ou `stt_long_silence_secon
 </details>
 
 <details>
+<summary><b>O mascote não se atualiza sozinho</b></summary>
+
+- Confira **Ajustes > Atualizar sozinho**. Depois use **Ajustes > Procurar atualização**: o painel diz o motivo.
+- "Esta pasta tem mudanças locais no código": o mascote não sobrescreve uma cópia alterada. Desfaça as mudanças, ou atualize com `git pull` e `instalar.cmd`.
+- "O uv não está no PATH" ou "o git não está no PATH": instale o que falta e abra o mascote de novo.
+- Sem internet, a conferência fica em silêncio e é refeita na próxima abertura.
+- O que foi feito fica em `logs\update.log`.
+</details>
+
+<details>
+<summary><b>"Tentei atualizar e não consegui"</b></summary>
+
+Os arquivos voltaram para a versão anterior, e o mascote continua funcionando.
+
+1. Feche o app do Claude e outros programas que usam as ferramentas. Eles prendem arquivos do ambiente.
+2. Clique em **Tentar de novo**, no aviso. Ou feche o mascote e rode `atualizar.cmd`.
+3. Se falhar de novo, veja o motivo em `logs\update.log`.
+
+O mascote não tenta sozinho de novo a mesma versão que falhou.
+</details>
+
+<details>
+<summary><b>Atualizei e o app do Claude ainda usa a versão antiga</b></summary>
+
+O app do Claude carrega o servidor MCP quando abre. Feche o app por completo e abra de novo. A ferramenta `control_status` mostra a versão em uso.
+</details>
+
+<details>
 <summary><b>Mudei o código ou o <code>config.json</code> e nada mudou</b></summary>
 
 O servidor só lê o código e a configuração ao iniciar. Feche o app do Claude por completo e abra de novo. Feche e abra o mascote também.

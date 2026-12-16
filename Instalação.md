@@ -103,15 +103,42 @@ claude mcp add --transport stdio --scope user claude-gesture -- "C:\caminho\para
 
 ## Atualizar
 
-```powershell
-git pull
-```
+O mascote se atualiza sozinho. Ao abrir, ele confere a release mais recente no GitHub. Se saiu uma versão nova:
+
+1. O mascote avisa "Atualizando para a versão X" e fecha.
+2. Os arquivos da pasta são trocados pelos da release.
+3. As dependências são atualizadas com o `uv`.
+4. O mascote abre de novo e conta que atualizou.
+
+Leva de alguns segundos a alguns minutos. O servidor MCP e os atalhos usam a mesma pasta e passam a usar a versão nova. Reinicie o app do Claude para ele carregar o servidor atualizado.
+
+O seu `config.json`, os registros, as conversas e o modelo de voz não são alterados.
+
+**Atualizar sem o mascote**
+
+Dê dois cliques em `atualizar.cmd`, na pasta do projeto. Ou rode:
 
 ```powershell
-.\instalar.cmd
+.\atualizar.cmd
 ```
 
-O seu `config.json`, os registros e as conversas ficam fora do Git e não são alterados.
+Para só conferir, sem instalar:
+
+```powershell
+.\atualizar.cmd --check
+```
+
+**Desligar a atualização automática**
+
+Desligue **Ajustes > Atualizar sozinho**, ou use `"auto_update": false` no `config.json`. O mascote deixa de conferir sozinho. **Ajustes > Procurar atualização** continua valendo.
+
+**Quando o mascote não atualiza sozinho**
+
+- A pasta tem mudanças locais no código, ou commits próprios. É uma cópia de desenvolvimento, e o mascote nunca a sobrescreve.
+- A pasta foi clonada de outro repositório.
+- O `uv` ou o `git` não está no PATH.
+
+Nesses casos o mascote avisa o motivo no painel. Se a atualização das dependências falhar, os arquivos voltam para a versão anterior.
 
 ## Desinstalar
 

@@ -30,7 +30,7 @@ O topo tem cinco botões:
 | :--- | :--- |
 | `☰` | Lista as conversas guardadas. |
 | Nova conversa | Começa uma conversa do zero. |
-| Ajustes | Gestos, câmera, voz, skills, pausa, tamanho da interface e a lista de comandos. |
+| Ajustes | Gestos, câmera, voz, skills, pausa, tamanho da interface, atualização e a lista de comandos. |
 | `—` | Minimiza. |
 | `✕` | Fecha o mascote. |
 
@@ -189,6 +189,18 @@ Para a IA seguir de onde parou, escolha um dos caminhos:
 - Abra o menu de gestos e mostre um dedo: a primeira opção vira **Continuar a tarefa**.
 
 A parada existe para a IA não trabalhar sem fim com você longe da tela. Mude o limite em `chat_max_steps`, no `config.json`. `0` tira o limite. Veja **[[Configuração]]**.
+
+## Atualização automática
+
+Ao abrir, o mascote confere se saiu uma versão nova no GitHub. Se saiu, ele fecha, instala e abre de novo. Com o mascote já em uso, ele só avisa no painel: clique em **Atualizar agora** quando quiser.
+
+| Onde | O que faz |
+| :--- | :--- |
+| **Ajustes > Atualizar sozinho** | Liga ou desliga a conferência automática. Mostra a versão instalada. |
+| **Ajustes > Procurar atualização** | Confere na hora. Com uma versão pronta, vira **Atualizar para a X**. |
+| Menu de gestos > Ajustes > Atualização | As mesmas duas opções, pela mão. |
+
+O mascote não atualiza no meio de uma resposta da IA. Detalhes e limites em **[[Instalação]]**.
 
 ## O que a IA sabe sobre onde está
 
