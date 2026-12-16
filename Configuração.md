@@ -10,7 +10,7 @@ Copy-Item config.example.json config.json
 
 Inclua só as chaves que quiser mudar. Reinicie o mascote e o app do Claude para aplicar.
 
-Alguns ajustes são gravados sozinhos: o tamanho da interface, a voz ligada ou desligada e a calibração dos gestos feita pelo Claude.
+Alguns ajustes são gravados sozinhos: o tamanho da interface, a voz ligada ou desligada, e a IA, o modelo e a inteligência escolhidos no chat.
 
 Para usar outro arquivo, aponte a variável de ambiente `CLAUDE_GESTURE_CONFIG` para ele.
 
@@ -24,7 +24,7 @@ Para usar outro arquivo, aponte a variável de ambiente `CLAUDE_GESTURE_CONFIG` 
 | `mascot_scale` | `1.0` | Tamanho da interface, de 0.8 a 1.6. |
 | `mascot_panel_width` | `400` | Largura do painel, em pixels na escala 1. |
 | `mascot_panel_height` | `620` | Altura do painel, em pixels na escala 1. |
-| `mascot_gesture_commands` | `{"rock": "mic", "pinky": "chat"}` | Pose segurada e o comando que ela dispara. `{}` desliga. |
+| `mascot_gesture_commands` | `{"rock": "mic", "pinky": "chat"}` | Pose segurada e o comando que ela dispara: `mic`, `chat`, `mascot`, `annotate` ou `capture`. `{}` desliga. |
 
 ## Voz
 
@@ -55,29 +55,24 @@ Os padrões usam teclas F porque `Ctrl+Alt+letra` equivale a `AltGr+letra` no te
 
 ## Gestos
 
+Os gestos comandam só o mascote. Não há calibração: a moldura e o passar a mão não dependem do tamanho da mão.
+
 | Chave | Padrão | Descrição |
 | :--- | :--- | :--- |
 | `gesture_autostart` | `false` | Liga os gestos assim que o servidor inicia. |
-| `gesture_monitor` | `0` | Monitor controlado pelos gestos. 0 é o primário. |
-| `gesture_smoothing` | `4.0` | Suavização do cursor. Maior é mais estável e mais lento. |
-| `gesture_frame_margin` | `0.12` | Borda do quadro da câmera ignorada. |
-| `gesture_fist_button` | `"left"` | Botão do punho fechado. |
-| `gesture_fist_alt_button` | `"middle"` | Botão do punho no modo alternativo. |
-| `gesture_wheel_gain` | `8000` | Sensibilidade da rolagem por pinça. |
-| `gesture_wheel_deadzone` | `0.002` | Variação mínima de profundidade que conta como rolagem. |
-| `gesture_pinch_freeze` | `true` | Cursor parado enquanto a pinça rola. |
-| `gesture_click_ratio` | `0.4` | Quão perto o dedo precisa chegar do polegar para clicar. Maior é mais fácil. |
-| `gesture_wrist_stable` | `0.008` | Movimento máximo do pulso por quadro para aceitar o clique. |
-| `gesture_click_cooldown` | `25` | Quadros de espera entre cliques. |
-| `gesture_fist_release_frames` | `5` | Quadros sem punho para soltar um arrasto. |
+| `gesture_show_preview` | `true` | Mostra a câmera no painel do mascote. |
+| `gesture_preview_width` | `360` | Largura da imagem da câmera, em pixels. |
+| `gesture_confidence` | `0.7` | Confiança mínima para reconhecer uma mão, de 0 a 1. Diminua se a mão some com pouca luz. |
 
-Para calibrar sem editar o arquivo, peça ao Claude "ajuste os gestos". Veja **[[Gestos]]**.
+As poses que disparam comandos ficam em `mascot_gesture_commands`, na tabela do mascote. Veja **[[Gestos]]**.
+
+As chaves antigas de mouse por gesto (`gesture_smoothing`, `gesture_click_ratio` e as outras) não existem mais. Se ainda estiverem no seu `config.json`, o mascote só avisa e segue.
 
 ## Geral
 
 | Chave | Padrão | Descrição |
 | :--- | :--- | :--- |
-| `claude_priority_seconds` | `1.5` | Tempo que os gestos esperam depois de uma ação do Claude. |
+| `claude_priority_seconds` | `1.5` | Tempo em que o Claude é considerado no controle depois de uma ação dele. |
 | `screenshot_max_edge` | `1568` | Maior lado das capturas enviadas ao Claude. |
 | `camera_index` | `0` | Qual webcam usar. |
 

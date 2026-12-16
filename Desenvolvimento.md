@@ -38,8 +38,9 @@ flowchart LR
 | `stt.py` | Microfone, detecção de fim de fala e transcrição com Whisper. |
 | `annotate.py` | Marcar e comentar regiões da tela. |
 | `mascot.py`, `ui.py` | Desenho do mascote, tema com escala e ícones. |
-| `gesture_logic.py` | Gestos para ações. Lógica pura, sem câmera nem mouse. |
-| `gestures.py` | Câmera, MediaPipe, lógica, mouse e eventos. |
+| `gesture_logic.py` | Gestos do copiloto: moldura, passar a mão e poses. Lógica pura, sem câmera. |
+| `gestures.py` | Câmera, MediaPipe, lógica e eventos para o mascote. Não usa o mouse nem o teclado. |
+| `shortcuts.py`, `launch.py` | Atalhos do Windows e abertura sem terminal. Consertam também os atalhos fixados. |
 | `win32_input.py` | Mouse e teclado via `SendInput`. |
 | `screen.py` | Capturas e conversão de coordenadas entre monitores. |
 | `system.py` | Janelas, processos, programas e área de transferência. |
@@ -65,15 +66,16 @@ Depois de mudar o código, feche e abra o mascote. O app do Claude também preci
 | Suíte | O que cobre | Mexe em quê |
 | :--- | :--- | :--- |
 | `test_units.py` | Conversas guardadas, tema, fim de fala, configuração, canal local. | Nada. |
-| `test_logic.py` | Lógica dos gestos, teclas e coordenadas. | Nada. |
-| `test_mascot.py` | Janela do mascote, chat, conversas, aprovações, tamanho e canal com o servidor. Câmera, mão e chat simulados. | Abre janelas por alguns segundos. |
+| `test_logic.py` | Moldura, passar a mão e poses, com mãos sintéticas e com pontos de mãos gravados em `tests\data`. Teclas e coordenadas. | Nada. |
+| `test_engine.py` | Laço completo dos gestos com câmera e mãos simuladas: eventos de moldura, de passar a mão, de pose e a pergunta por gesto. | Nada. |
+| `test_mascot.py` | Janela do mascote, chat, conversas, aprovações, tamanho, captura por gesto, mudança de tela e canal com o servidor. Câmera, mão e chat simulados. | Abre janelas por alguns segundos. |
+| `test_providers.py` | Claude, Codex, Ollama e LM Studio simulados. Atalhos do Windows, incluindo os fixados na barra de tarefas. | Nada. |
 | `test_shared_state.py` | Pausa e prioridade entre duas instâncias do servidor. | Nada. |
 | `smoke_mcp.py --no-input` | Ferramentas pelo protocolo MCP. | Captura a tela. |
-| `test_engine.py` | Laço completo de gestos com mão simulada. | Move o mouse. |
 | `smoke_mcp.py` | Ferramentas de mouse e teclado numa janela de teste. | Move o mouse e digita. |
 | `smoke_mcp.py --camera` | Webcam e gestos de verdade. | Liga a webcam. |
 
-As cinco primeiras rodam por padrão. As outras entram com as opções:
+As sete primeiras rodam por padrão. As outras entram com as opções:
 
 ```powershell
 .venv\Scripts\python.exe tests\run_all.py --input

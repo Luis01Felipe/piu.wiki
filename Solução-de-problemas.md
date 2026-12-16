@@ -46,6 +46,16 @@ Não é um problema. O mascote baixa o modelo no primeiro uso do microfone. Para
 </details>
 
 <details>
+<summary><b>Um terminal pisca na tela antes de o mascote abrir</b></summary>
+
+Isso acontece com um atalho antigo, em geral um que você fixou na barra de tarefas numa versão anterior.
+
+- Abra o mascote uma vez. Ele conserta sozinho os atalhos antigos, incluindo o fixado. Da próxima vez o terminal não aparece.
+- Para consertar na hora, rode na pasta do projeto: `.venv\Scripts\python.exe -m claude_gesture_mcp.shortcuts repair`
+- O `mascote.cmd` é um arquivo de comandos e sempre mostra um terminal por um instante. Use o atalho **Claude Copilot**.
+</details>
+
+<details>
 <summary><b>Fechei o mascote sem querer</b></summary>
 
 Abra de novo pelo atalho **Claude Copilot** ou por `mascote.cmd`. O `✕` fecha o mascote; o `—` só minimiza. As conversas continuam guardadas.
@@ -104,9 +114,26 @@ Aumente `stt_silence_seconds` (pausa em falas curtas) ou `stt_long_silence_secon
 </details>
 
 <details>
-<summary><b>O cursor treme, o clique falha ou a rolagem é rápida demais</b></summary>
+<summary><b>A moldura não captura a tela</b></summary>
 
-Peça ao Claude: "ajuste os gestos". Ele mede a sua mão e calibra. A tabela de ajustes manuais está em **[[Gestos]]**.
+- Faça um L com cada mão: polegar e indicador abertos, os outros dedos recolhidos.
+- Deixe um espaço entre as duas mãos e segure meio segundo.
+- Veja a câmera no painel: a moldura aparece em amarelo quando é reconhecida.
+- Enquanto o Claude espera uma resposta por gesto, a moldura não vale.
+</details>
+
+<details>
+<summary><b>Passar a mão não muda o mascote de tela</b></summary>
+
+- Use uma mão só, aberta, e atravesse um bom pedaço do quadro da câmera.
+- Faça o movimento em cerca de meio segundo. Rápido demais, a imagem borra e a câmera perde a mão.
+- Espere pouco mais de 1 segundo entre uma passada e outra.
+</details>
+
+<details>
+<summary><b>A mão não move mais o mouse</b></summary>
+
+É o esperado. Os gestos passaram a comandar só o mascote. Veja **[[Gestos]]**.
 </details>
 
 <details>

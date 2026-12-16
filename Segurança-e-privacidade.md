@@ -4,7 +4,7 @@ Este projeto dá ao Claude o mesmo alcance que você tem no teclado e no mouse. 
 
 ## O que sai da máquina
 
-Tudo o que entra numa conversa é enviado à Anthropic, como em qualquer conversa com o Claude:
+Tudo o que entra numa conversa é enviado ao serviço da IA em uso: a Anthropic no Claude, a OpenAI no Codex. Com o Ollama e o LM Studio, a conversa fica na sua máquina.
 
 | Dado | Quando sai |
 | :--- | :--- |
@@ -12,6 +12,7 @@ Tudo o que entra numa conversa é enviado à Anthropic, como em qualquer convers
 | Fotos da webcam | Só quando o Claude pede uma foto (`camera_snapshot`). |
 | Arquivos e saídas de comandos | Quando o Claude lê um arquivo ou roda um comando. |
 | Marcações da tela e texto selecionado | Quando você envia. |
+| Captura feita pelo gesto da moldura | Com a sua próxima mensagem. Até lá ela fica só anexada, e o `✕` do anexo descarta. |
 | O texto das suas mensagens | Sempre, incluindo a transcrição do que você fala. |
 
 **Não deixe na tela o que você não pode compartilhar:** dados de clientes, contratos, propostas, senhas. Siga a política de segurança da informação da sua empresa.
@@ -49,7 +50,7 @@ A pausa vale para todas as instâncias do servidor.
 
 ### Prioridade
 
-Quando o Claude age, os gestos soltam o mouse e esperam. Quando você pausa, ninguém além de você mexe.
+Os gestos de mão não movem o mouse nem digitam: comandam só o mascote. Quando você pausa, ninguém além de você mexe.
 
 ## Proteções do sistema
 

@@ -1,6 +1,6 @@
 # Mascote
 
-O mascote é uma janela no canto da tela com um chat próprio com o Claude. Ele também é o painel dos gestos.
+O mascote é uma janela no canto da tela com um chat próprio com a IA. Ele também é o painel dos gestos, e é quem os gestos comandam.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Luis01Felipe/claude-copilot/main/docs/img/inicio.png" alt="Tela inicial" width="270">
@@ -13,10 +13,12 @@ O mascote é uma janela no canto da tela com um chat próprio com o Claude. Ele 
 | Ação | Como |
 | :--- | :--- |
 | Abrir | Atalho **Claude Copilot**, no menu Iniciar ou na área de trabalho. Ou peça ao Claude do app para ligar os gestos. |
+| Fixar na barra de tarefas | Clique com o botão direito no atalho **Claude Copilot** e escolha fixar na barra de tarefas. |
 | Abrir com o Windows | Ligue **Ajustes > Abrir com o Windows**. O mascote abre minimizado. |
 | Minimizar | Botão `—`, tecla `Esc` ou um clique no mascote. Fica só o bichinho. |
 | Abrir de novo | Um clique no mascote ou `Ctrl+Alt+F8`. |
 | Mover | Arraste o mascote ou o cabeçalho do painel. |
+| Mudar de tela | Com os gestos ligados, passe a mão aberta para o lado. Veja **[[Gestos]]**. |
 | Fechar | Botão `✕`. Desliga também os gestos. |
 | Menu rápido | Botão direito no mascote. |
 
@@ -28,11 +30,11 @@ O topo tem cinco botões:
 | :--- | :--- |
 | `☰` | Lista as conversas guardadas. |
 | Nova conversa | Começa uma conversa do zero. |
-| Ajustes | Gestos, mouse, câmera, voz, pausa, tamanho da interface e a lista de comandos. |
+| Ajustes | Gestos, câmera, voz, skills, pausa, tamanho da interface e a lista de comandos. |
 | `—` | Minimiza. |
 | `✕` | Fecha o mascote. |
 
-Embaixo fica o campo de texto. O `+` à esquerda anexa algo da tela. À direita ficam o microfone e o botão de enviar.
+Embaixo fica o campo de texto. O `+` à esquerda anexa algo da tela e abre as skills. À direita ficam o botão do modelo, o microfone e o botão de enviar.
 
 Pare o mouse sobre um botão para ver o que ele faz e o atalho dele.
 
@@ -42,6 +44,26 @@ Pare o mouse sobre um botão para ver o que ele faz e o atalho dele.
 - **Resposta ao vivo.** O texto aparece enquanto o Claude escreve. O botão de enviar vira um botão de parar.
 - **Ações agrupadas.** O que o Claude faz aparece numa linha só, por exemplo "▸ 3 ações · Ver a tela". Clique nela para ver todas.
 - **Conversa separada.** O chat do mascote não é o mesmo do app do Claude. Cada um tem a sua conversa.
+
+## IA, modelo e inteligência
+
+O botão do modelo, no campo de texto, lista os modelos que a sua conta ou a sua máquina têm. No fim da lista:
+
+| Linha | O que troca |
+| :--- | :--- |
+| **Inteligência** | O nível de raciocínio do modelo. |
+| **IA** | A IA do chat: Claude, Codex, Ollama ou LM Studio. Aparecem só as instaladas. |
+| **Mais modelos** | Os modelos menos usados. |
+
+Trocar de IA no meio de uma conversa abre uma conversa nova.
+
+## Skills
+
+1. Digite `/` no campo de texto. Ou use **+ > Skills**.
+2. Escolha com as setas ou continue digitando para filtrar.
+3. Confirme com `Enter` e complete o pedido.
+
+A lista mostra as skills e os comandos da IA em uso. Desligue em **Ajustes > Usar skills**.
 
 ## Voz
 
@@ -68,6 +90,10 @@ O mascote também lê as respostas em voz alta, com as vozes do Windows. Ligue e
 5. Envie com `Ctrl+Enter`. `Esc` cancela.
 
 O Claude recebe a captura com as marcações numeradas, um recorte de cada região e os seus comentários. Uma marcação sem comentário fica anexada à próxima mensagem que você escrever.
+
+### Capturar a tela com as mãos
+
+Com os gestos ligados, faça uma moldura com as duas mãos e segure meio segundo. A tela em que o mascote está fica anexada à próxima mensagem. Veja **[[Gestos]]**.
 
 ### Texto selecionado
 
@@ -113,24 +139,26 @@ Quem decide se um comando "só consulta" é o Claude Code. Leia o comando antes 
 | Ajuste | Como |
 | :--- | :--- |
 | Tudo maior ou menor | **Ajustes > Tamanho da interface** (85% a 150%), ou `Ctrl +` e `Ctrl -`. |
-| Largura e altura do painel | Arraste o canto de cima, à esquerda. |
+| Largura e altura do painel | Arraste o canto de cima, à esquerda. O mascote não sai do lugar. |
 
 O tamanho fica gravado no `config.json`.
 
-## Gestos de comando
+## Gestos
 
-Segure o gesto por meio segundo:
+Com os gestos ligados (`Ctrl+Alt+F11`), a sua mão comanda o mascote:
 
 | Gesto | Comando |
 | :--- | :--- |
+| Moldura com as duas mãos | Captura a tela e anexa ao chat. |
+| Passar a mão aberta para um lado | Leva o mascote para a tela desse lado. |
 | Indicador + mínimo levantados | Liga o microfone. |
 | Só o mínimo levantado | Abre o chat. |
 
-Altere em `mascot_gesture_commands`. Veja **[[Configuração]]**.
+Os gestos não movem o mouse. Detalhes e dicas em **[[Gestos]]**.
 
 ## O que o mascote mostra
 
 - **Mão.** A mão do mascote copia os seus dedos em tempo real.
-- **Luz no peito.** Indica o estado dos gestos: movendo, clicando, arrastando ou pausado.
+- **Luz no peito.** Indica o estado dos gestos: mão à vista, moldura armando, tela capturada, mudança de tela ou pergunta aberta.
 - **Humor.** Ele pensa enquanto o Claude responde, escuta enquanto você fala e pergunta quando há uma aprovação pendente.
 - **Balão.** Com o painel minimizado, a resposta aparece num balão ao lado do mascote.

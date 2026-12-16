@@ -2,7 +2,7 @@
 
 <p align="center">
   <b>Um copiloto de mesa para o Claude no Windows.</b><br>
-  Converse por texto ou voz, aponte coisas na tela e controle o mouse com a mão.
+  Converse por texto ou voz, aponte coisas na tela e comande o mascote com gestos de mão.
 </p>
 
 <p align="center">
@@ -31,7 +31,7 @@ O projeto tem duas peças. Elas funcionam juntas ou separadas.
 | Peça | O que faz |
 | :--- | :--- |
 | 🧡 **Mascote** | Janela com chat próprio, microfone, voz, marcações na tela, histórico de conversas e o painel dos gestos. |
-| 🔌 **Servidor MCP `claude-gesture`** | Dá ao app do Claude e ao Claude Code 33 ferramentas: tela, mouse, teclado, janelas, processos, webcam, voz e gestos. |
+| 🔌 **Servidor MCP `claude-gesture`** | Dá ao app do Claude e ao Claude Code 31 ferramentas: tela, mouse, teclado, janelas, processos, webcam, voz e gestos. |
 
 ## Destaques
 
@@ -41,7 +41,7 @@ O projeto tem duas peças. Elas funcionam juntas ou separadas.
 | 🎤 **Voz** | Fale e a mensagem é enviada quando você para de falar. A transcrição roda no seu computador. O mascote responde em voz alta. |
 | ✏️ **Apontar na tela** | Marque regiões da tela e comente cada uma. Ou selecione um texto em qualquer programa e mande para o chat. |
 | 🖱️ **Agir no computador** | O Claude vê a tela, clica, digita, abre programas, roda comandos e edita arquivos. |
-| ✋ **Gestos** | Sua mão move o cursor, clica, arrasta e rola. Responda ao Claude com joinha ou polegar para baixo. |
+| ✋ **Gestos** | Comandam só o mascote, nunca o mouse. Moldura com as duas mãos captura a tela para o chat. Passar a mão aberta leva o mascote para a outra tela. Responda ao Claude com joinha ou polegar para baixo. |
 | 🛑 **Você no controle** | O que altera algo pede a sua aprovação. `Ctrl+Alt+F12` pausa o Claude na hora. |
 
 ## Comece em 3 passos
@@ -80,8 +80,8 @@ Requisitos, registro no app do Claude e detalhes estão em **[[Instalação]]**.
 | :--- | :--- |
 | 📦 **[[Instalação]]** | Requisitos, instalador e registro no app do Claude e no Claude Code. |
 | 🧡 **[[Mascote]]** | Chat, voz, marcações, conversas, tamanho da interface e aprovações. |
-| ✋ **[[Gestos]]** | Tabela de gestos, dicas de uso e calibração. |
-| 🔌 **[[Ferramentas MCP]]** | As 33 ferramentas e como o Claude as usa. |
+| ✋ **[[Gestos]]** | Tabela de gestos e dicas de uso. |
+| 🔌 **[[Ferramentas MCP]]** | As 31 ferramentas e como o Claude as usa. |
 | ⚙️ **[[Configuração]]** | Todas as chaves do `config.json`. |
 | 🔒 **[[Segurança e privacidade]]** | O que sai da máquina, o que fica e como parar o Claude. |
 | 🩺 **[[Solução de problemas]]** | Os problemas mais comuns e como resolver. |

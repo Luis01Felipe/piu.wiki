@@ -1,6 +1,6 @@
 # Ferramentas MCP
 
-O servidor `claude-gesture` dá 33 ferramentas ao app do Claude e ao Claude Code. O chat do mascote usa as mesmas ferramentas.
+O servidor `claude-gesture` dá 31 ferramentas ao app do Claude e ao Claude Code. O chat do mascote usa as mesmas ferramentas.
 
 Para registrar o servidor, veja **[[Instalação]]**.
 
@@ -15,7 +15,7 @@ Para registrar o servidor, veja **[[Instalação]]**.
 | ⚙️ Sistema | `process_list`, `process_kill`, `system_info` | Listar e encerrar processos. Informações da máquina. |
 | 📷 Câmera | `camera_snapshot` | Tirar uma foto pela webcam. |
 | 🔊 Voz | `speak`, `speech_stop`, `speech_voices` | Falar em voz alta com as vozes do Windows. |
-| ✋ Gestos | `gestures_start`, `gestures_stop`, `gestures_status`, `gestures_wait`, `gesture_ask`, `gestures_measure`, `gestures_configure` | Ligar os gestos, ler a pose da mão, perguntar por gesto e calibrar. |
+| ✋ Gestos | `gestures_start`, `gestures_stop`, `gestures_status`, `gestures_wait`, `gesture_ask` | Ligar os gestos, ler a pose da mão, esperar um gesto e perguntar por gesto. |
 | 🧡 Mascote | `mascot_show` | Mostrar o mascote, com um recado opcional. |
 | 🛑 Controle | `control_status`, `wait` | Ver se o controle está pausado. Esperar. |
 
@@ -25,6 +25,7 @@ Para registrar o servidor, veja **[[Instalação]]**.
 - **Vários monitores.** `screen_info` lista todos. `screenshot` escolhe um pelo índice.
 - **Cursor visível.** As capturas marcam o cursor com um anel rosa.
 - **Conferir o resultado.** Depois de agir, o Claude captura de novo para ver o que aconteceu.
+- **Gestos são do mascote.** Os gestos não movem o mouse. `gestures_wait` avisa o Claude de três eventos: `pose` (pose segurada), `frame` (moldura com as duas mãos) e `swipe` (mão passando para um lado).
 
 ## Exemplos de pedidos
 
