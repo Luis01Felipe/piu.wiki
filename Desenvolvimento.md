@@ -65,7 +65,7 @@ Depois de mudar o código, feche e abra o mascote. O app do Claude também preci
 
 | Suíte | O que cobre | Mexe em quê |
 | :--- | :--- | :--- |
-| `test_units.py` | Conversas guardadas, tema, fim de fala, configuração, canal local. | Nada. |
+| `test_units.py` | Conversas guardadas, tema, fim de fala, configuração, canal local, comandos arriscados do modo automático e o bloco de contexto. | Nada. |
 | `test_logic.py` | Moldura, passar a mão e poses, com mãos sintéticas e com pontos de mãos gravados em `tests\data`. Teclas e coordenadas. | Nada. |
 | `test_engine.py` | Laço completo dos gestos com câmera e mãos simuladas: eventos de moldura, de passar a mão, de pose e a pergunta por gesto. | Nada. |
 | `test_mascot.py` | Janela do mascote, chat, conversas, aprovações, tamanho, captura por gesto, mudança de tela e canal com o servidor. Câmera, mão e chat simulados. | Abre janelas por alguns segundos. |

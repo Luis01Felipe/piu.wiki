@@ -56,6 +56,31 @@ Isso acontece com um atalho antigo, em geral um que você fixou na barra de tare
 </details>
 
 <details>
+<summary><b>A IA pergunta se pode a cada passo</b></summary>
+
+Ligue o modo automático: botão do modelo > **Permissões** > **Automático**. O que é arriscado continua sendo barrado ou confirmado. Veja **[[Mascote]]**.
+</details>
+
+<details>
+<summary><b>Colei um print e a IA disse que não recebeu nada</b></summary>
+
+Em versões antigas, o campo de texto descartava a imagem colada. Atualize e cole de novo com `Ctrl+V`: a imagem aparece como anexo acima do campo antes de você enviar.
+</details>
+
+<details>
+<summary><b>A IA não entendeu o que eu falei</b></summary>
+
+- A transcrição pode trocar uma palavra por outra de som parecido. A IA é avisada de que a mensagem foi ditada e segue pela leitura mais provável.
+- Confira o texto antes de enviar: desligue o envio automático com `stt_autosend: false`.
+</details>
+
+<details>
+<summary><b>A IA olha a tela errada</b></summary>
+
+A IA olha a tela em que o mascote está. Arraste o mascote, ou passe a mão aberta, para a tela que você quer. Ou diga o número do monitor.
+</details>
+
+<details>
 <summary><b>Fechei o mascote sem querer</b></summary>
 
 Abra de novo pelo atalho **Claude Copilot** ou por `mascote.cmd`. O `✕` fecha o mascote; o `—` só minimiza. As conversas continuam guardadas.

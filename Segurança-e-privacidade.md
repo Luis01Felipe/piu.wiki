@@ -14,6 +14,8 @@ Tudo o que entra numa conversa é enviado ao serviço da IA em uso: a Anthropic 
 | Marcações da tela e texto selecionado | Quando você envia. |
 | Captura feita pelo gesto da moldura | Com a sua próxima mensagem. Até lá ela fica só anexada, e o `✕` do anexo descarta. |
 | O texto das suas mensagens | Sempre, incluindo a transcrição do que você fala. |
+| Imagens coladas no campo de texto | Com a mensagem em que foram anexadas. |
+| Contexto do mascote | Com cada mensagem: o monitor em que o mascote está, o título da janela que você estava usando e o modo de permissões. |
 
 **Não deixe na tela o que você não pode compartilhar:** dados de clientes, contratos, propostas, senhas. Siga a política de segurança da informação da sua empresa.
 
@@ -39,6 +41,16 @@ Todo o resto pede a sua aprovação: comandos que alteram algo, edição de arqu
 - Leia o pedido antes de permitir.
 - Use **Sempre** com cuidado. Ele libera aquela ferramenta até o fim da conversa.
 - Quem classifica um comando como "só consulta" é o Claude Code.
+
+### Modo automático
+
+O modo automático vem desligado. Ligado em **Permissões**, no botão do modelo, a IA age sem pedir aprovação a cada passo.
+
+- **Com o Claude.** A verificação de segurança do Claude Code aprova ou barra cada ação. O que ela não consegue verificar pede a sua confirmação.
+- **Com o Codex, o Ollama e o LM Studio.** O mascote decide. Ele confirma com você os comandos que apagam, formatam, desligam, encerram processos, mexem no registro, reescrevem o histórico do Git, baixam e executam ou desinstalam, além de encerrar processos e usar a webcam. O resto roda sem perguntar.
+- **Limite.** A lista do mascote reconhece comandos pelo nome. Ela não analisa o que um script faz por dentro. Um modelo local pode errar mais que o Claude.
+- **Recomendação.** Não use o modo automático com dados de clientes, contratos ou arquivos sem cópia. Siga a política de segurança da informação da sua empresa.
+- **Pausa.** `Ctrl+Alt+F12` continua valendo e para a IA na hora.
 
 No app do Claude, a aprovação de cada ferramenta é feita pelo próprio app. Evite marcar "permitir sempre" nas que agem: `mouse_click`, `type_text`, `press_keys`, `process_kill`, `window_action` e `app_launch`.
 

@@ -22,7 +22,7 @@ Para registrar o servidor, veja **[[Instalação]]**.
 ## Como o Claude usa
 
 - **Ver antes de agir.** O Claude captura a tela antes de clicar. As coordenadas das ferramentas de mouse são pixels da última captura. O servidor converte para o monitor certo.
-- **Vários monitores.** `screen_info` lista todos. `screenshot` escolhe um pelo índice.
+- **Vários monitores.** `screen_info` lista todos e marca o monitor em que o mascote está. `screenshot` escolhe um pelo índice. Sem índice, captura o primário. No chat do mascote, captura a tela em que o mascote está.
 - **Cursor visível.** As capturas marcam o cursor com um anel rosa.
 - **Conferir o resultado.** Depois de agir, o Claude captura de novo para ver o que aconteceu.
 - **Gestos são do mascote.** Os gestos não movem o mouse. `gestures_wait` avisa o Claude de três eventos: `pose` (pose segurada), `frame` (moldura com as duas mãos) e `swipe` (mão passando para um lado).

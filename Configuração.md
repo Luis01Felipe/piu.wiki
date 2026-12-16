@@ -10,7 +10,7 @@ Copy-Item config.example.json config.json
 
 Inclua só as chaves que quiser mudar. Reinicie o mascote e o app do Claude para aplicar.
 
-Alguns ajustes são gravados sozinhos: o tamanho da interface, a voz ligada ou desligada, e a IA, o modelo e a inteligência escolhidos no chat.
+Alguns ajustes são gravados sozinhos: o tamanho da interface, a voz ligada ou desligada, e a IA, o modelo, a inteligência e o modo de permissões escolhidos no chat.
 
 Para usar outro arquivo, aponte a variável de ambiente `CLAUDE_GESTURE_CONFIG` para ele.
 
@@ -21,6 +21,7 @@ Para usar outro arquivo, aponte a variável de ambiente `CLAUDE_GESTURE_CONFIG` 
 | `mascot_enabled` | `true` | Usa o mascote como janela dos gestos. Com `false`, usa uma janela simples de preview. |
 | `mascot_model` | `""` | Modelo do chat do mascote. Vazio usa o padrão do Claude Code. |
 | `mascot_speak_replies` | `true` | O mascote lê as respostas em voz alta. |
+| `chat_auto` | `false` | Modo automático: a IA age sem pedir aprovação a cada passo. Veja **[[Mascote]]**. |
 | `mascot_scale` | `1.0` | Tamanho da interface, de 0.8 a 1.6. |
 | `mascot_panel_width` | `400` | Largura do painel, em pixels na escala 1. |
 | `mascot_panel_height` | `620` | Altura do painel, em pixels na escala 1. |

@@ -52,6 +52,7 @@ O botão do modelo, no campo de texto, lista os modelos que a sua conta ou a sua
 | Linha | O que troca |
 | :--- | :--- |
 | **Inteligência** | O nível de raciocínio do modelo. |
+| **Permissões** | Perguntar antes ou modo automático. Veja **Modo automático**, abaixo. |
 | **IA** | A IA do chat: Claude, Codex, Ollama ou LM Studio. Aparecem só as instaladas. |
 | **Mais modelos** | Os modelos menos usados. |
 
@@ -95,6 +96,10 @@ O Claude recebe a captura com as marcações numeradas, um recorte de cada regi�
 
 Com os gestos ligados, faça uma moldura com as duas mãos e segure meio segundo. A tela em que o mascote está fica anexada à próxima mensagem. Veja **[[Gestos]]**.
 
+### Colar um print
+
+Copie uma imagem ou tire um print (`Win+Shift+S`) e cole no campo de texto com `Ctrl+V`. A imagem fica anexada à mensagem. Você também pode arrastar um arquivo de imagem para o campo.
+
 ### Texto selecionado
 
 Selecione um texto em qualquer programa e use `Ctrl+Alt+F6`. O texto fica anexado à próxima mensagem.
@@ -133,6 +138,49 @@ Em cada pedido você escolhe:
 Com os gestos ligados, você também responde com a mão: joinha permite, polegar para baixo nega.
 
 Quem decide se um comando "só consulta" é o Claude Code. Leia o comando antes de permitir.
+
+## Modo automático
+
+No modo automático, a IA age sem pedir aprovação a cada passo.
+
+1. Clique no botão do modelo, no campo de texto.
+2. Abra **Permissões**.
+3. Escolha **Automático**. Para voltar, escolha **Perguntar antes**.
+
+O botão do modelo mostra **Auto** enquanto o modo está ligado. A escolha fica gravada no `config.json`.
+
+Quem decide o que roda depende da IA:
+
+| IA | Quem verifica cada ação |
+| :--- | :--- |
+| Claude | A verificação de segurança do Claude Code. Ela aprova ou barra cada ação. O que ela não consegue verificar pede a sua confirmação. |
+| Codex, Ollama e LM Studio | O mascote. Ele deixa passar o que é comum e pede a sua confirmação no que é difícil de desfazer. |
+
+O mascote confirma com você, mesmo no modo automático:
+
+- Comandos que apagam, formatam, desligam, encerram processos, mexem no registro, reescrevem o histórico do Git, baixam e executam, ou desinstalam.
+- Encerrar um processo e tirar uma foto pela webcam.
+
+Essa lista é curta e reconhece os comandos pelo nome. Ela não analisa o que um script faz por dentro.
+
+- Se a sua conta ou o modelo não tiver o modo automático do Claude, o mascote avisa e passa a decidir pela lista acima.
+- `Ctrl+Alt+F12` pausa a IA na hora, em qualquer modo.
+
+Use o modo automático em tarefas que você conhece. Em tarefas com dados de clientes ou arquivos sem cópia, prefira perguntar antes.
+
+## O que a IA sabe sobre onde está
+
+A IA do chat sabe que roda dentro do mascote, integrada ao Windows. Cada mensagem leva um bloco de contexto, que não aparece na conversa:
+
+| Informação | Para quê |
+| :--- | :--- |
+| Monitor em que o mascote está | "Esta tela" e "aqui" se referem a esse monitor. A captura de tela sem monitor indicado é a dele. |
+| Janela que você estava usando | A IA sabe sobre o que você provavelmente está falando. |
+| Modo de permissões | A IA sabe se age sozinha ou se pede aprovação. |
+| Mensagem ditada por voz | A IA interpreta pelo sentido e segue, em vez de parar em cada palavra trocada. |
+| Gestos e voz ligados ou desligados | A IA sabe como você está interagindo. |
+
+Leve o mascote para outra tela (arrastando ou passando a mão aberta) para ele passar a olhar essa tela.
 
 ## Tamanho da interface
 
