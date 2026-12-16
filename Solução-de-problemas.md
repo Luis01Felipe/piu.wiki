@@ -139,6 +139,25 @@ Aumente `stt_silence_seconds` (pausa em falas curtas) ou `stt_long_silence_secon
 </details>
 
 <details>
+<summary><b>O menu de gestos não abre, ou abre sem eu querer</b></summary>
+
+- Para abrir, mostre uma mão só, aberta, e segure parada por quase um segundo. Mão em movimento não conta.
+- Com duas mãos à vista, o menu não abre.
+- Enquanto há uma pergunta ou um pedido de aprovação, a mão aberta responde "parar" e o menu não abre.
+- Abre sem querer quando você apoia o rosto na mão ou acena? Desligue em **Ajustes > Menu pela mão aberta**.
+- Aberto por engano, o menu fecha sozinho em 12 segundos. Polegar para baixo fecha na hora.
+</details>
+
+<details>
+<summary><b>No menu de gestos, a opção errada é escolhida</b></summary>
+
+- Mostre os dedos bem separados, de frente para a câmera. A opção que a câmera está lendo enche enquanto você segura.
+- Encheu a opção errada? Baixe a mão antes de completar e mostre de novo.
+- Quatro dedos e mão aberta valem o mesmo: a câmera confunde o polegar.
+- Para repetir o mesmo número, baixe a mão entre uma escolha e outra.
+</details>
+
+<details>
 <summary><b>A moldura não abre a marcação da tela</b></summary>
 
 - Faça um L com cada mão: polegar e indicador abertos, os outros dedos recolhidos.

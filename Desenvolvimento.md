@@ -38,7 +38,7 @@ flowchart LR
 | `stt.py` | Microfone, detecção de fim de fala e transcrição com Whisper. |
 | `annotate.py` | Marcar e comentar regiões da tela, com o mouse ou com as mãos. |
 | `mascot.py`, `ui.py` | Desenho do mascote, tema com escala e ícones. |
-| `gesture_logic.py` | Gestos do copiloto: moldura, passar a mão, poses e a marcação da tela pelas mãos (`frame_region`, `HandMarker`). Lógica pura, sem câmera. |
+| `gesture_logic.py` | Gestos do copiloto: moldura, passar a mão, poses, a marcação da tela pelas mãos (`frame_region`, `HandMarker`) e o menu de gestos (`PalmHold`, `FingerMenu`). Lógica pura, sem câmera. |
 | `gestures.py` | Câmera, MediaPipe, lógica e eventos para o mascote. Não usa o mouse nem o teclado. |
 | `shortcuts.py`, `launch.py` | Atalhos do Windows e abertura sem terminal. Consertam também os atalhos fixados. |
 | `win32_input.py` | Mouse e teclado via `SendInput`. |
@@ -66,7 +66,7 @@ Depois de mudar o código, feche e abra o mascote. O app do Claude também preci
 | Suíte | O que cobre | Mexe em quê |
 | :--- | :--- | :--- |
 | `test_units.py` | Conversas guardadas, tema, fim de fala, configuração, canal local, comandos arriscados do modo automático e o bloco de contexto. | Nada. |
-| `test_logic.py` | Moldura, passar a mão, poses e a marcação pelas mãos (região, tempo parado, comandos), com mãos sintéticas e com pontos de mãos gravados em `tests\data`. Teclas e coordenadas. | Nada. |
+| `test_logic.py` | Moldura, passar a mão, poses, a marcação pelas mãos (região, tempo parado, comandos) e o menu de gestos (mão aberta parada, escolha pelos dedos), com mãos sintéticas e com pontos de mãos gravados em `tests\data`. Teclas e coordenadas. | Nada. |
 | `test_engine.py` | Laço completo dos gestos com câmera e mãos simuladas: eventos de moldura, de passar a mão, de pose e a pergunta por gesto. | Nada. |
 | `test_mascot.py` | Janela do mascote, chat, conversas, aprovações, tamanho, captura por gesto, mudança de tela e canal com o servidor. Câmera, mão e chat simulados. | Abre janelas por alguns segundos. |
 | `test_providers.py` | Claude, Codex, Ollama e LM Studio simulados. Atalhos do Windows, incluindo os fixados na barra de tarefas. | Nada. |

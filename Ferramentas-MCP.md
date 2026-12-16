@@ -25,7 +25,7 @@ Para registrar o servidor, veja **[[Instalação]]**.
 - **Vários monitores.** `screen_info` lista todos e marca o monitor em que o mascote está. `screenshot` escolhe um pelo índice. Sem índice, captura o primário. No chat do mascote, captura a tela em que o mascote está.
 - **Cursor visível.** As capturas marcam o cursor com um anel rosa.
 - **Conferir o resultado.** Depois de agir, o Claude captura de novo para ver o que aconteceu.
-- **Gestos são do mascote.** Os gestos não movem o mouse. `gestures_wait` avisa o Claude de três eventos: `pose` (pose segurada), `frame` (moldura com as duas mãos, que abre a marcação da tela no mascote) e `swipe` (mão passando para um lado).
+- **Gestos são do mascote.** Os gestos não movem o mouse. `gestures_wait` avisa o Claude de quatro eventos: `pose` (pose segurada), `palm` (mão aberta parada, que abre o menu de gestos no mascote), `frame` (moldura com as duas mãos, que abre a marcação da tela no mascote) e `swipe` (mão passando para um lado).
 
 ## Exemplos de pedidos
 

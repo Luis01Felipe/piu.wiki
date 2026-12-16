@@ -22,8 +22,11 @@ No menu de ajustes você também escolhe se a câmera aparece no painel.
 | :--- | :--- |
 | 🖼️ Moldura com as duas mãos | Abre a marcação da tela em que o mascote está. Com ela aberta, escolhe a região. |
 | 👋 Passar a mão aberta para um lado | Leva o mascote para a tela desse lado. |
+| ✋ Mão aberta parada | Abre o menu de gestos. Com ele aberto, os dedos escolhem a opção. |
 | 🤘 Indicador + mínimo | Liga o microfone. |
 | Só o mínimo | Abre o chat. |
+
+Com esses gestos e a voz, você usa o mascote sem tocar no mouse nem no teclado.
 
 ### Moldura: marcar a tela só com as mãos
 
@@ -70,6 +73,47 @@ O mascote vai para a tela desse lado e fica no mesmo canto. Na última tela, ele
 
 Use uma mão só. Levantar ou abaixar a mão não conta. Depois de uma passada, o mascote espera pouco mais de 1 segundo antes de aceitar outra, para a volta da mão não desfazer o gesto.
 
+### Mão aberta: o menu de gestos
+
+O menu de gestos alcança o que não tem um gesto próprio: parar ou pausar a IA, começar uma conversa, trocar o modelo e as permissões, abrir uma conversa antiga, usar uma skill e mudar os ajustes.
+
+**Abrir o menu**
+
+1. Mostre uma mão aberta para a câmera.
+2. Segure a mão parada por quase um segundo.
+3. O menu aparece ao lado do mascote, com até quatro opções numeradas.
+
+**Escolher**
+
+| Gesto | O que faz no menu |
+| :--- | :--- |
+| ☝️ Um dedo (indicador) | Escolhe a opção 1. |
+| ✌️ Dois dedos | Escolhe a opção 2. |
+| Três dedos | Escolhe a opção 3. |
+| Quatro dedos ou mão aberta | Escolhe a opção 4. |
+| 👎 Polegar para baixo | Volta para a página anterior. Na primeira página, fecha o menu. |
+
+- Segure o gesto por cerca de um segundo. A opção enche enquanto você segura.
+- Cada gesto vale uma vez. Para escolher o mesmo número de novo, baixe a mão e mostre outra vez.
+- A mão aberta que abriu o menu não escolhe a opção 4. Baixe a mão antes.
+- Quando há mais de quatro opções, a opção 4 é **Mais opções** e mostra as seguintes.
+- Sem nenhuma escolha por 12 segundos, o menu fecha sozinho.
+- O menu não pega o foco: o programa que você está usando continua com o teclado. As opções também aceitam o clique.
+
+**O que o menu tem**
+
+| Opção | O que faz |
+| :--- | :--- |
+| Parar a resposta | Interrompe a IA enquanto ela responde. Com a IA parada, a opção vira **Pausar a IA** ou **Liberar a IA**. |
+| Nova conversa | Começa uma conversa. Faça o gesto do microfone em seguida para falar. |
+| Modelo e permissões | Troca o modelo, a inteligência, o modo de permissões e a IA. |
+| Conversas | Abre uma das 9 conversas mais recentes. |
+| Skills | Põe uma das 9 primeiras skills no começo da mensagem. Dite o pedido em seguida. |
+| Minimizar o painel | Minimiza ou abre o painel do chat. |
+| Ajustes | Voz, câmera, tamanho da interface, skills, abrir com o Windows, comandos, desligar os gestos e fechar o mascote. |
+
+Para desligar o menu, use **Ajustes > Menu pela mão aberta**, ou `mascot_gesture_menu: false` no `config.json`.
+
 ### Poses seguradas
 
 Segure a pose por meio segundo:
@@ -91,7 +135,7 @@ Segure o gesto por meio segundo:
 | 👎 Polegar para baixo | Não, negar. |
 | ✋ Mão aberta | Parar. |
 
-O Claude pode perguntar algo por gesto quando você está longe do teclado. Os pedidos de aprovação do mascote também aceitam essa resposta. Enquanto há uma pergunta aberta, a moldura e o passar a mão não valem.
+O Claude pode perguntar algo por gesto quando você está longe do teclado. Os pedidos de aprovação do mascote também aceitam essa resposta. Enquanto há uma pergunta aberta, a moldura, o passar a mão e o menu de gestos não valem.
 
 ## Dicas para funcionar bem
 

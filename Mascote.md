@@ -207,8 +207,11 @@ Com os gestos ligados (`Ctrl+Alt+F11`), a sua mão comanda o mascote:
 | :--- | :--- |
 | Moldura com as duas mãos | Abre a marcação da tela. Com ela aberta, escolhe a região. |
 | Passar a mão aberta para um lado | Leva o mascote para a tela desse lado. |
+| Mão aberta parada | Abre o menu de gestos. Os dedos escolhem a opção. |
 | Indicador + mínimo levantados | Liga o microfone. |
 | Só o mínimo levantado | Abre o chat. |
+
+O menu de gestos traz o resto: parar ou pausar a IA, nova conversa, modelo e permissões, conversas, skills, painel e ajustes.
 
 Os gestos não movem o mouse. Detalhes e dicas em **[[Gestos]]**.
 
