@@ -58,7 +58,7 @@ git clone https://github.com/Luis01Felipe/claude-copilot.git
 .\instalar.cmd
 ```
 
-**3.** Abra o mascote com dois cliques em `mascote.cmd`.
+**3.** Abra o mascote pelo atalho **Claude Copilot**, no menu Iniciar ou na área de trabalho.
 
 Requisitos, registro no app do Claude e detalhes estão em **[[Instalação]]**.
 

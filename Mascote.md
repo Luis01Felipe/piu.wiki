@@ -12,7 +12,8 @@ O mascote é uma janela no canto da tela com um chat próprio com o Claude. Ele 
 
 | Ação | Como |
 | :--- | :--- |
-| Abrir | Dois cliques em `mascote.cmd`. Ou peça ao Claude do app para ligar os gestos. |
+| Abrir | Atalho **Claude Copilot**, no menu Iniciar ou na área de trabalho. Ou peça ao Claude do app para ligar os gestos. |
+| Abrir com o Windows | Ligue **Ajustes > Abrir com o Windows**. O mascote abre minimizado. |
 | Minimizar | Botão `—`, tecla `Esc` ou um clique no mascote. Fica só o bichinho. |
 | Abrir de novo | Um clique no mascote ou `Ctrl+Alt+F8`. |
 | Mover | Arraste o mascote ou o cabeçalho do painel. |

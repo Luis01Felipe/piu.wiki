@@ -38,7 +38,7 @@ Não é um problema. O mascote baixa o modelo no primeiro uso do microfone. Para
 ## Mascote
 
 <details>
-<summary><b>Dois cliques em <code>mascote.cmd</code> e nada aparece</b></summary>
+<summary><b>Abro o atalho (ou <code>mascote.cmd</code>) e nada aparece</b></summary>
 
 - Rode `instalar.cmd` antes. O `mascote.cmd` avisa quando o ambiente não existe.
 - Veja se o mascote já não está aberto e minimizado. Use `Ctrl+Alt+F8`.
@@ -48,7 +48,7 @@ Não é um problema. O mascote baixa o modelo no primeiro uso do microfone. Para
 <details>
 <summary><b>Fechei o mascote sem querer</b></summary>
 
-Abra de novo com `mascote.cmd`. O `✕` fecha o mascote; o `—` só minimiza. As conversas continuam guardadas.
+Abra de novo pelo atalho **Claude Copilot** ou por `mascote.cmd`. O `✕` fecha o mascote; o `—` só minimiza. As conversas continuam guardadas.
 </details>
 
 <details>

@@ -43,7 +43,7 @@ O instalador faz quatro coisas:
 3. Baixa o modelo de voz (Whisper `small`, cerca de 480 MB) para `models\whisper-small`.
 4. Roda uma verificação rápida.
 
-Ele não altera nada fora da pasta do projeto. No final, mostra a entrada pronta para o passo 4.
+Fora da pasta do projeto, ele cria só dois atalhos: um no menu Iniciar e um na área de trabalho. Para não criar, rode `powershell -ExecutionPolicy Bypass -File scripts\install.ps1 -SemAtalhos`. No final, mostra a entrada pronta para o passo 4.
 
 Opções:
 
@@ -60,7 +60,11 @@ Exemplo:
 
 ## Passo 3: abra o mascote
 
-Dê dois cliques em `mascote.cmd`. O mascote aparece no canto inferior direito da tela.
+Abra o atalho **Claude Copilot**, no menu Iniciar ou na área de trabalho. O mascote aparece no canto inferior direito da tela. O arquivo `mascote.cmd`, na pasta do projeto, faz o mesmo.
+
+Para o mascote abrir junto com o Windows, ligue **Ajustes > Abrir com o Windows**. Ele abre minimizado.
+
+Para remover os atalhos, rode na pasta do projeto: `.venv\Scripts\python.exe -m claude_gesture_mcp.shortcuts remove`.
 
 Ele já funciona sozinho, sem o app do Claude aberto. Veja **[[Mascote]]**.
 
