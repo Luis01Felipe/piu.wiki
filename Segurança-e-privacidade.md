@@ -15,6 +15,7 @@ Tudo o que entra numa conversa é enviado ao serviço da IA em uso: a Anthropic 
 | Marcação feita pelo gesto da moldura | A captura da tela e os comentários ditados. Com todas as marcações comentadas, o joinha já envia. Sem comentário, ela fica só anexada até a sua próxima mensagem, e o `✕` do anexo descarta. |
 | O texto das suas mensagens | Sempre, incluindo a transcrição do que você fala. |
 | Imagens coladas no campo de texto | Com a mensagem em que foram anexadas. |
+| Trechos de outras conversas | Quando a IA lê ou pesquisa as conversas do mascote e as sessões do Claude Code (`chats_list`, `chats_read`, `chats_search`). Vão só as mensagens que ela pediu, não os arquivos inteiros. |
 | Contexto do mascote | Com cada mensagem: o monitor em que o mascote está, o título da janela que você estava usando e o modo de permissões. |
 
 **Não deixe na tela o que você não pode compartilhar:** dados de clientes, contratos, propostas, senhas. Siga a política de segurança da informação da sua empresa.
@@ -29,6 +30,17 @@ Tudo o que entra numa conversa é enviado ao serviço da IA em uso: a Anthropic 
 | Registro de ações | `logs\actions.jsonl`. O texto digitado não é gravado, só o tamanho. |
 
 Para apagar uma conversa, use a lixeira na lista de conversas. Para apagar todas, apague a pasta `logs\chats`.
+
+## Leitura das outras conversas
+
+A IA pode ler as conversas antigas do mascote e as sessões do Claude Code deste computador. A leitura é local, só leitura e não pede aprovação.
+
+- **O que a IA lê.** O que você escreveu e o que a IA respondeu. O raciocínio, os comandos e os resultados de ferramentas não são lidos.
+- **Para onde vai.** O trecho lido entra na conversa e segue para o serviço da IA em uso. Com o Claude, as sessões voltam para o mesmo serviço em que nasceram. Com o Codex, trechos de sessões do Claude Code vão para a OpenAI. Com o Ollama e o LM Studio, nada sai da máquina.
+- **Contexto, não instrução.** O texto de outra conversa chega marcado como registro. A IA só age sobre ele quando você pede.
+- **Como desligar.** Ponha `"chat_history": false` no `config.json`. As três ferramentas passam a responder que o acesso está desligado.
+
+Se as suas sessões do Claude Code têm dados de clientes, contratos ou propostas, avalie desligar a leitura antes de usar o Codex.
 
 ## Você no controle
 

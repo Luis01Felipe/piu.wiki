@@ -31,7 +31,7 @@ O projeto tem duas peças. Elas funcionam juntas ou separadas.
 | Peça | O que faz |
 | :--- | :--- |
 | 🧡 **Mascote** | Janela com chat próprio, microfone, voz, marcações na tela, histórico de conversas e o painel dos gestos. |
-| 🔌 **Servidor MCP `claude-gesture`** | Dá ao app do Claude e ao Claude Code 31 ferramentas: tela, mouse, teclado, janelas, processos, webcam, voz e gestos. |
+| 🔌 **Servidor MCP `claude-gesture`** | Dá ao app do Claude e ao Claude Code 34 ferramentas: tela, mouse, teclado, janelas, processos, webcam, voz, gestos e leitura das outras conversas. |
 
 ## Destaques
 
@@ -84,7 +84,7 @@ Requisitos, registro no app do Claude e detalhes estão em **[[Instalação]]**.
 | 📦 **[[Instalação]]** | Requisitos, instalador e registro no app do Claude e no Claude Code. |
 | 🧡 **[[Mascote]]** | Chat, voz, marcações, conversas, tamanho da interface e aprovações. |
 | ✋ **[[Gestos]]** | Tabela de gestos e dicas de uso. |
-| 🔌 **[[Ferramentas MCP]]** | As 31 ferramentas e como o Claude as usa. |
+| 🔌 **[[Ferramentas MCP]]** | As 34 ferramentas e como o Claude as usa. |
 | ⚙️ **[[Configuração]]** | Todas as chaves do `config.json`. |
 | 🔒 **[[Segurança e privacidade]]** | O que sai da máquina, o que fica e como parar o Claude. |
 | 🩺 **[[Solução de problemas]]** | Os problemas mais comuns e como resolver. |

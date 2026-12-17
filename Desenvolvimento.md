@@ -35,6 +35,7 @@ flowchart LR
 | `companion.py` | Janela do mascote: painel, chat, aprovações, menus. |
 | `chat.py` | Sessão de chat pelo Agent SDK, permissões e retomada de conversas. |
 | `chats.py` | Conversas guardadas em `logs\chats`. |
+| `history.py` | Leitura das outras conversas para a IA: as do mascote e as sessões do Claude Code. Só leitura, sem carregar o arquivo inteiro. |
 | `stt.py` | Microfone, detecção de fim de fala e transcrição com Whisper. |
 | `annotate.py` | Marcar e comentar regiões da tela, com o mouse ou com as mãos. |
 | `mascot.py`, `ui.py` | Desenho do mascote, tema com escala e ícones. |

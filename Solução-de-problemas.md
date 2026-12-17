@@ -99,6 +99,30 @@ Nas versões até a 1.2.0, o limite era de 60 passos e aparecia como "O chat fal
 </details>
 
 <details>
+<summary><b>"O login do Claude Code venceu ou foi recusado"</b></summary>
+
+O chat do Claude usa o login do Claude Code. Esse login tem prazo e, quando vence, não se renova sozinho.
+
+1. Clique em **Entrar de novo**, no aviso. Um terminal abre no login.
+2. Confirme a sua conta no navegador.
+3. Envie a mensagem outra vez. O texto dela voltou para o campo.
+
+Se o terminal não abrir, rode `claude auth login` num terminal.
+
+Nas versões até a 1.4.0, o aviso aparecia em inglês: "Failed to authenticate: this login reached its time limit and cannot be renewed".
+
+Se o aviso voltar logo depois de entrar, veja se existe a variável de ambiente `ANTHROPIC_API_KEY`. Ela tem prioridade sobre o login e, se estiver errada, o Claude Code recusa a entrada.
+</details>
+
+<details>
+<summary><b>A IA não acha uma conversa antiga</b></summary>
+
+- A IA lê as conversas do mascote e as sessões do Claude Code deste computador. As conversas da aba Chat do app do Claude ficam na nuvem e não aparecem.
+- A busca olha as 40 conversas mais recentes. Para uma conversa mais antiga, diga o nome do projeto ou parte do título.
+- Veja se `chat_history` está `true` no `config.json`.
+</details>
+
+<details>
 <summary><b>"O chat falhou"</b></summary>
 
 O chat usa o login do Claude Code.

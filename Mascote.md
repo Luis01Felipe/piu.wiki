@@ -121,6 +121,40 @@ Selecione um texto em qualquer programa e use `Ctrl+Alt+F6`. O texto fica anexad
 
 As conversas ficam em `logs\chats`, só no seu computador.
 
+## Outras conversas como contexto
+
+A IA do mascote lê as outras conversas deste computador para entender do que você está falando.
+
+| Conversa | A IA lê? |
+| :--- | :--- |
+| Conversas antigas do mascote | Sim. |
+| Sessões do Claude Code, no terminal ou na aba Code do app do Claude | Sim. |
+| Conversas da aba Chat do app do Claude | Não. Elas ficam na nuvem. A IA só as vê pela tela. |
+
+Peça do jeito que você falaria:
+
+- "Faça o que o Claude está pedindo no outro chat."
+- "O que combinamos ontem sobre a medição?"
+- "Em qual conversa eu falei do orquestrador?"
+
+A IA lista as conversas, lê as últimas mensagens e procura um assunto dentro de todas. Ela lê só o que você escreveu e o que a IA respondeu. Raciocínio, comandos e resultados de ferramentas ficam de fora.
+
+Para responder num chat do app do Claude, a IA usa a janela do app: traz a janela para a frente e digita no campo de mensagem. Ela diz o que vai enviar antes de enviar.
+
+A leitura não pede aprovação. Para desligar, ponha `"chat_history": false` no `config.json`. Veja **[[Segurança e privacidade]]**.
+
+## Login do Claude Code vencido
+
+O chat do Claude usa o login do Claude Code. Esse login tem prazo.
+
+Quando o login vence, o painel mostra o aviso **O login do Claude Code venceu ou foi recusado**. A IA não recebeu a mensagem, e o texto dela volta para o campo.
+
+1. Clique em **Entrar de novo**, no aviso. Um terminal abre no login do Claude Code.
+2. Confirme a sua conta no navegador.
+3. Envie a mensagem outra vez.
+
+Sem mouse: abra o menu de gestos e mostre um dedo. Com o login vencido, a primeira opção vira **Entrar no Claude**. A confirmação da conta no navegador é sua: o mascote nunca digita senhas.
+
 ## Aprovações
 
 <p align="center">

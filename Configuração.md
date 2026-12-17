@@ -23,6 +23,7 @@ Para usar outro arquivo, aponte a variável de ambiente `CLAUDE_GESTURE_CONFIG` 
 | `mascot_speak_replies` | `true` | O mascote lê as respostas em voz alta. |
 | `chat_auto` | `false` | Modo automático: a IA age sem pedir aprovação a cada passo. Veja **[[Mascote]]**. |
 | `chat_max_steps` | `250` | Passos que a IA dá por mensagem antes de parar para você conferir. "Continue" segue de onde parou. `0` tira o limite. |
+| `chat_history` | `true` | A IA pode ler as outras conversas deste computador: as do mascote e as sessões do Claude Code. `false` desliga as ferramentas `chats_list`, `chats_read` e `chats_search`. |
 | `mascot_scale` | `1.0` | Tamanho da interface, de 0.8 a 1.6. |
 | `mascot_panel_width` | `400` | Largura do painel, em pixels na escala 1. |
 | `mascot_panel_height` | `620` | Altura do painel, em pixels na escala 1. |

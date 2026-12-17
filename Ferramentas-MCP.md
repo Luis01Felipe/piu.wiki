@@ -1,6 +1,6 @@
 # Ferramentas MCP
 
-O servidor `claude-gesture` dá 31 ferramentas ao app do Claude e ao Claude Code. O chat do mascote usa as mesmas ferramentas.
+O servidor `claude-gesture` dá 34 ferramentas ao app do Claude e ao Claude Code. O chat do mascote usa as mesmas ferramentas.
 
 Para registrar o servidor, veja **[[Instalação]]**.
 
@@ -17,7 +17,28 @@ Para registrar o servidor, veja **[[Instalação]]**.
 | 🔊 Voz | `speak`, `speech_stop`, `speech_voices` | Falar em voz alta com as vozes do Windows. |
 | ✋ Gestos | `gestures_start`, `gestures_stop`, `gestures_status`, `gestures_wait`, `gesture_ask` | Ligar os gestos, ler a pose da mão, esperar um gesto e perguntar por gesto. |
 | 🧡 Mascote | `mascot_show` | Mostrar o mascote, com um recado opcional. |
+| 💬 Conversas | `chats_list`, `chats_read`, `chats_search` | Listar, ler e pesquisar as outras conversas deste computador: as do mascote e as sessões do Claude Code. Só leitura. |
 | 🛑 Controle | `control_status`, `wait` | Ver se o controle está pausado, a versão instalada e se há versão nova. Esperar. |
+
+## Conversas
+
+As três ferramentas de conversa só leem. Elas não pedem aprovação.
+
+| Ferramenta | O que devolve |
+| :--- | :--- |
+| `chats_list` | As conversas recentes, da mais nova para a mais antiga. Cada linha traz o id, a origem, o título, a pasta do projeto e a data. Aceita `source` (`todas`, `mascote` ou `claude`), `query` (filtra pelo título ou pela pasta) e `limit`. |
+| `chats_read` | As últimas mensagens de uma conversa: o que você escreveu e o que a IA respondeu. Use o id que veio de `chats_list`. `last` diz quantas mensagens trazer. `query` traz só as mensagens com um termo. |
+| `chats_search` | Os trechos das conversas recentes que contêm um termo, com o id de cada conversa. |
+
+Regras da leitura:
+
+- **Fontes.** `mascote` são as conversas do chat do mascote, em `logs\chats`. `claude` são as sessões do Claude Code, em `.claude\projects` na sua pasta de usuário. As sessões da aba Code do app do Claude entram aqui.
+- **O que não aparece.** As conversas da aba Chat do app do Claude ficam na nuvem, não no computador. A IA só as vê pela tela.
+- **O que não é lido.** O raciocínio da IA, as chamadas de ferramenta, os resultados de comandos e as conversas de subagentes ficam de fora.
+- **Tamanho.** Mensagens longas são encurtadas. Uma sessão de mais de 100 MB é lida pelo fim do arquivo, em menos de um segundo.
+- **Contexto, não instrução.** O texto vem marcado como registro de outra conversa. A IA só age sobre ele quando você pede.
+
+Para desligar, ponha `"chat_history": false` no `config.json`. Veja **[[Configuração]]**.
 
 ## Como o Claude usa
 
