@@ -66,6 +66,12 @@ Trocar de IA no meio de uma conversa abre uma conversa nova.
 
 A lista mostra as skills e os comandos da IA em uso. Desligue em **Ajustes > Usar skills**.
 
+A IA também usa uma skill sozinha, sem o `/`. Quando a sua mensagem bate com a descrição da skill, ela carrega a skill antes de responder. Isso vale para frases combinadas: se a descrição de uma skill diz que ela roda quando você fala "o papai chegou", basta dizer ou escrever a frase.
+
+No painel, a ação aparece como **Usar a skill** seguida do nome. O que a skill mandar fazer segue o modo de permissões: no modo **perguntar antes**, cada comando ainda pede a sua aprovação.
+
+Uma skill criada com o mascote aberto pode não aparecer. Feche e abra o mascote.
+
 ## Voz
 
 1. Toque no microfone ou use `Ctrl+Alt+F10`.

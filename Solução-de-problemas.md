@@ -115,6 +115,19 @@ Se o aviso voltar logo depois de entrar, veja se existe a variável de ambiente 
 </details>
 
 <details>
+<summary><b>A IA não usa uma skill que existe</b></summary>
+
+Nas versões até a 1.5.0, a IA do Claude só usava uma skill pelo comando `/nome`. Ela não recebia a lista de skills e respondia que a skill não existia. Atualize o mascote.
+
+Se a versão já é mais nova:
+
+1. Veja se **Ajustes > Usar skills** está ligado.
+2. Digite `/` e procure a skill na lista. Se ela não aparece, feche e abra o mascote.
+3. Confira a pasta da skill: ela precisa de um `SKILL.md` com `name` e `description`. A IA decide pela `description`, então escreva nela as frases que disparam a skill.
+4. Para forçar, digite `/` seguido do nome da skill.
+</details>
+
+<details>
 <summary><b>A IA não acha uma conversa antiga</b></summary>
 
 - A IA lê as conversas do mascote e as sessões do Claude Code deste computador. As conversas da aba Chat do app do Claude ficam na nuvem e não aparecem.
