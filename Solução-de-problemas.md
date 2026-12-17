@@ -46,6 +46,29 @@ Não é um problema. O mascote baixa o modelo no primeiro uso do microfone. Para
 </details>
 
 <details>
+<summary><b>A IA respondeu sem ler o arquivo anexado</b></summary>
+
+- Veja se o anexo aparece acima do campo antes de enviar. Um caminho que não existe mais não vira anexo.
+- Planilhas e documentos do Office não abrem pela leitura direta. A IA usa uma skill de documentos ou o terminal. Deixe **Ajustes > Usar skills** ligado.
+- No modo **perguntar antes**, a leitura por terminal pede a sua aprovação. Permita o comando.
+- Em modelo local pequeno, peça de forma direta: "leia o arquivo anexado e resuma".
+</details>
+
+<details>
+<summary><b>A IA fez uma pergunta e o cartão sumiu</b></summary>
+
+- A pergunta fecha quando você para a IA, quando escolhe **Não responder** ou depois de 10 minutos sem resposta.
+- Com o menu de gestos fechado, mostre a mão aberta. Enquanto a pergunta espera, o menu abre nas opções dela.
+- Se a IA seguiu sem a sua resposta, escreva a escolha em uma mensagem nova.
+</details>
+
+<details>
+<summary><b>A IA voltou a falar sozinha</b></summary>
+
+Um comando em segundo plano terminou e a IA veio contar o resultado. A lista de ações mostra **Em segundo plano, terminou**. Para a IA não deixar comandos rodando, peça "espere o comando terminar".
+</details>
+
+<details>
 <summary><b>Um terminal pisca na tela antes de o mascote abrir</b></summary>
 
 Isso acontece com um atalho antigo, em geral um que você fixou na barra de tarefas numa versão anterior.

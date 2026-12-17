@@ -66,11 +66,28 @@ Trocar de IA no meio de uma conversa abre uma conversa nova.
 
 A lista mostra as skills e os comandos da IA em uso. Desligue em **Ajustes > Usar skills**.
 
+No Claude, a lista traz os comandos do Claude Code que funcionam sem terminal:
+
+| Comando | O que faz |
+| :--- | :--- |
+| `/compact` | Resume a conversa para liberar contexto. |
+| `/context` | Mostra quanto do contexto está em uso. |
+| `/usage` | Mostra o uso do plano nesta sessão. |
+| `/recap` | Resume a conversa em uma linha. |
+| `/goal` | Define uma meta. A IA trabalha até a condição ser cumprida. |
+| `/mcp` | Mostra os servidores MCP ligados. |
+| `/reload-skills` | Recarrega as skills criadas ou alteradas com o mascote aberto. |
+| `/skill-doctor` | Mostra as skills carregadas que não são usadas. |
+
+A lista também traz `/autocompact`, `/advisor`, `/output-style`, `/rename`, `/usage-credits`, `/list-agents`, `/insights` e `/debug`. As skills que vêm com o Claude Code, como `/deep-research` e `/code-review`, aparecem junto das suas.
+
+Ficam de fora os comandos que pedem um terminal e os que o mascote já faz por botão: trocar o modelo, a inteligência e limpar a conversa.
+
 A IA também usa uma skill sozinha, sem o `/`. Quando a sua mensagem bate com a descrição da skill, ela carrega a skill antes de responder. Isso vale para frases combinadas: se a descrição de uma skill diz que ela roda quando você fala "o papai chegou", basta dizer ou escrever a frase.
 
 No painel, a ação aparece como **Usar a skill** seguida do nome. O que a skill mandar fazer segue o modo de permissões: no modo **perguntar antes**, cada comando ainda pede a sua aprovação.
 
-Uma skill criada com o mascote aberto pode não aparecer. Feche e abra o mascote.
+Uma skill criada com o mascote aberto pode não aparecer. Use `/reload-skills`, ou feche e abra o mascote.
 
 ## Voz
 
@@ -114,9 +131,26 @@ Joinha sem nenhuma marcação envia a tela inteira. Veja **[[Gestos]]**.
 
 Copie uma imagem ou tire um print (`Win+Shift+S`) e cole no campo de texto com `Ctrl+V`. A imagem fica anexada à mensagem. Você também pode arrastar um arquivo de imagem para o campo.
 
-### Texto selecionado
+### Anexar arquivos
+
+Anexe PDF, planilha, documento, imagem ou uma pasta inteira. Escolha um dos caminhos:
+
+- Clique em **+ > Anexar arquivo** e escolha os arquivos.
+- Arraste os arquivos ou a pasta para o campo de texto.
+- Copie os arquivos no Explorador de Arquivos e cole no campo com `Ctrl+V`.
+- Selecione os arquivos no Explorador de Arquivos e use `Ctrl+Alt+F6`.
+
+Cada anexo aparece acima do campo, com o nome do arquivo. Clique no anexo para remover.
+
+A IA recebe o caminho do arquivo e lê o conteúdo por ele. Um arquivo de texto pequeno já vai inteiro na mensagem. Planilhas e documentos do Office são abertos por uma skill de documentos ou pelo terminal.
+
+O mascote anexa até 10 arquivos por vez. Para mais que isso, anexe a pasta.
+
+### Texto ou arquivos selecionados
 
 Selecione um texto em qualquer programa e use `Ctrl+Alt+F6`. O texto fica anexado à próxima mensagem.
+
+No Explorador de Arquivos, o mesmo atalho anexa os arquivos e as pastas selecionados. Sem mouse nem teclado, use **Anexar a seleção**, no menu de gestos.
 
 ## Conversas guardadas
 
@@ -187,6 +221,22 @@ Com os gestos ligados, você também responde com a mão: joinha permite, polega
 
 Quem decide se um comando "só consulta" é o Claude Code. Leia o comando antes de permitir.
 
+## Perguntas da IA
+
+Quando a IA precisa que você escolha, ela mostra a pergunta no painel, com uma opção por botão. Escolha um dos caminhos:
+
+- Clique na opção.
+- Com os gestos ligados, mostre o número de dedos da opção. O menu de gestos abre sozinho com as opções.
+- Escreva ou dite outra resposta no campo de texto. Ela vale como resposta à pergunta.
+
+Em pergunta de múltipla escolha, marque as opções e use **Confirmar**. Com os dedos, **Confirmar** é a última opção do menu.
+
+**Não responder** avisa a IA de que não houve resposta. Ela segue pela opção mais segura. Parar a IA também fecha a pergunta.
+
+Se o menu de gestos fechar, mostre a mão aberta. Enquanto houver pergunta esperando, a mão aberta abre as opções dela.
+
+As perguntas com opções valem no Claude e nos modelos locais (Ollama e LM Studio). O Codex pergunta em texto.
+
 ## Modo automático
 
 No modo automático, a IA age sem pedir aprovação a cada passo.
@@ -229,6 +279,20 @@ Para a IA seguir de onde parou, escolha um dos caminhos:
 - Abra o menu de gestos e mostre um dedo: a primeira opção vira **Continuar a tarefa**.
 
 A parada existe para a IA não trabalhar sem fim com você longe da tela. Mude o limite em `chat_max_steps`, no `config.json`. `0` tira o limite. Veja **[[Configuração]]**.
+
+## Comandos em segundo plano
+
+No Claude, a IA deixa um comando demorado rodando e devolve a conversa para você. Serve para instalação, download grande e servidor de teste.
+
+1. Peça a tarefa. A IA inicia o comando e responde na hora.
+2. Continue conversando, ou espere.
+3. Quando o comando termina, a IA volta sozinha e conta o resultado. A lista de ações mostra **Em segundo plano, terminou**.
+
+Se você mandar uma mensagem enquanto a IA conta o resultado, a mensagem espera a IA terminar e é respondida em seguida.
+
+A IA também acompanha a saída de um comando e para uma tarefa que ela iniciou. Peça "pare o servidor que você subiu".
+
+Os comandos em segundo plano pertencem à conversa aberta. Com o mascote fechado, a IA não acompanha mais esses comandos.
 
 ## Atualização automática
 
@@ -277,7 +341,7 @@ Com os gestos ligados (`Ctrl+Alt+F11`), a sua mão comanda o mascote:
 | Indicador + mínimo levantados | Liga o microfone. |
 | Só o mínimo levantado | Abre o chat. |
 
-O menu de gestos traz o resto: parar ou pausar a IA, nova conversa, modelo e permissões, conversas, skills, painel e ajustes.
+O menu de gestos traz o resto: parar ou pausar a IA, nova conversa, modelo e permissões, conversas, skills, painel, ajustes e anexar a seleção. Quando a IA faz uma pergunta com opções, o menu abre com as opções dela.
 
 Os gestos não movem o mouse. Detalhes e dicas em **[[Gestos]]**.
 

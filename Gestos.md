@@ -75,7 +75,7 @@ Use uma mão só. Levantar ou abaixar a mão não conta. Depois de uma passada, 
 
 ### Mão aberta: o menu de gestos
 
-O menu de gestos alcança o que não tem um gesto próprio: parar ou pausar a IA, começar uma conversa, trocar o modelo e as permissões, abrir uma conversa antiga, usar uma skill e mudar os ajustes.
+O menu de gestos alcança o que não tem um gesto próprio: parar ou pausar a IA, começar uma conversa, trocar o modelo e as permissões, abrir uma conversa antiga, usar uma skill, mudar os ajustes e anexar o texto ou os arquivos selecionados.
 
 **Abrir o menu**
 
@@ -136,6 +136,16 @@ Segure o gesto por meio segundo:
 | ✋ Mão aberta | Parar. |
 
 O Claude pode perguntar algo por gesto quando você está longe do teclado. Os pedidos de aprovação do mascote também aceitam essa resposta. Enquanto há uma pergunta aberta, a moldura, o passar a mão e o menu de gestos não valem.
+
+### Perguntas com opções
+
+Quando a IA do mascote pergunta algo com opções, o menu de gestos abre sozinho com elas.
+
+1. Mostre o número de dedos da opção e segure.
+2. Em múltipla escolha, marque cada opção do mesmo jeito. Depois mostre os dedos de **Confirmar**.
+3. Para dar outra resposta, faça o gesto do microfone e dite.
+
+O polegar para baixo fecha o menu sem responder. A pergunta continua no painel, e a mão aberta abre as opções de novo.
 
 ## Dicas para funcionar bem
 
