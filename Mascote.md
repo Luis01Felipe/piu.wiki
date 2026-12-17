@@ -125,7 +125,8 @@ Ligar o modo conversa liga também a leitura das respostas em voz alta. O ícone
 4. Fale de novo.
 
 - Se você não falar em 8 s, o microfone fecha. O modo conversa continua ligado. Faça o gesto do microfone para voltar a falar.
-- Se a IA fizer uma pergunta, responda falando. A fala vale como resposta.
+- Se a IA fizer uma pergunta, espere o mascote ler a pergunta e responda falando. A fala vale como resposta. Também dá para responder com os dedos ou com um clique: a conversa segue do mesmo jeito.
+- Ao abrir a marcação da tela, o microfone passa a servir para ditar os comentários. Ele volta para a conversa quando a marcação fecha.
 - Mensagem escrita também funciona no modo conversa. O microfone abre depois da resposta.
 
 **Interromper**
@@ -137,9 +138,17 @@ Ligar o modo conversa liga também a leitura das respostas em voz alta. O ícone
 
 Use fone de ouvido para a interrupção pela voz funcionar bem. Sem fone, o microfone ouve a voz do mascote pela caixa de som. Nesse caso, fale mais alto que a caixa ou use o gesto do microfone.
 
+**Parar a IA**
+
+Diga "para", "pode parar" ou "chega" enquanto a IA trabalha ou fala. A IA para, e o microfone abre para o próximo pedido.
+
+Enquanto o mascote fala, basta falar por cima. Se ele estiver trabalhando calado, faça antes o gesto do microfone.
+
 **Parar de ouvir**
 
-Diga "tchau", "era só isso" ou "encerrar conversa". A fala não vai para a IA e o microfone fecha.
+Diga "tchau", "era só isso" ou "encerrar conversa". A fala não vai para a IA e o microfone fecha. Se a IA estiver no meio de uma tarefa, a tarefa continua.
+
+Com uma pergunta da IA na tela, qualquer fala vale como resposta, inclusive "só isso".
 
 Para desligar o modo conversa, desligue **Ajustes > Modo conversa** ou escolha **Modo conversa** de novo no menu de gestos.
 
@@ -153,6 +162,7 @@ No Claude, o modo conversa usa dois modelos na mesma conversa:
 | Pedido que usa o computador, fala longa, mensagem com anexo, comando `/` ou continuação de uma tarefa. | O modelo e a inteligência que você escolheu. |
 
 - O mascote troca de modelo na conexão aberta, em centésimos de segundo. A conversa e a memória dela são as mesmas.
+- O modelo rápido atende perguntas, respostas e cumprimentos. Uma ordem, como "desliga o computador" ou "aumenta o volume", vai para o modelo escolhido.
 - Na dúvida, o mascote usa o modelo escolhido.
 - A IA é avisada de que a resposta será ouvida. Ela responde em uma ou duas frases.
 - Mensagem escrita vai sempre para o modelo escolhido.
