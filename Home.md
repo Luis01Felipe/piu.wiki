@@ -38,7 +38,8 @@ O projeto tem duas peças. Elas funcionam juntas ou separadas.
 | | |
 | :--- | :--- |
 | 💬 **Chat no canto da tela** | Respostas ao vivo e histórico de conversas. O Claude retoma uma conversa antiga com a memória dela. |
-| 🎤 **Voz** | Fale e a mensagem é enviada quando você para de falar. A transcrição roda no seu computador. O mascote responde em voz alta. |
+| 🎤 **Voz** | Fale e a mensagem é enviada quando você para de falar. A transcrição roda no seu computador. O mascote lê a resposta em voz alta, frase a frase. |
+| 🗣️ **Modo conversa** | Fale e ouça em sequência, sem tocar em nada. Fale por cima da voz para interromper. A conversa curta vai para um modelo mais rápido. |
 | ✏️ **Apontar na tela** | Marque regiões da tela e comente cada uma. Ou selecione um texto em qualquer programa e mande para o chat. |
 | 🖱️ **Agir no computador** | O Claude vê a tela, clica, digita, abre programas, roda comandos e edita arquivos. |
 | ✋ **Gestos** | Comandam só o mascote, nunca o mouse. Moldura com as duas mãos abre a marcação da tela: você escolhe a região e dita o comentário sem mouse nem teclado. Passar a mão aberta leva o mascote para a outra tela. A mão aberta parada abre o menu de gestos, em que os dedos escolhem a opção. Responda ao Claude com joinha ou polegar para baixo. |

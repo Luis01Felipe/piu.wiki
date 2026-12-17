@@ -75,7 +75,7 @@ Use uma mão só. Levantar ou abaixar a mão não conta. Depois de uma passada, 
 
 ### Mão aberta: o menu de gestos
 
-O menu de gestos alcança o que não tem um gesto próprio: parar ou pausar a IA, começar uma conversa, trocar o modelo e as permissões, abrir uma conversa antiga, usar uma skill, mudar os ajustes e anexar o texto ou os arquivos selecionados.
+O menu de gestos alcança o que não tem um gesto próprio: parar ou pausar a IA, começar uma conversa, trocar o modelo e as permissões, abrir uma conversa antiga, usar uma skill, mudar os ajustes, anexar o texto ou os arquivos selecionados e ligar o modo conversa.
 
 **Abrir o menu**
 
@@ -111,6 +111,8 @@ O menu de gestos alcança o que não tem um gesto próprio: parar ou pausar a IA
 | Skills | Põe uma das 9 primeiras skills no começo da mensagem. Dite o pedido em seguida. |
 | Minimizar o painel | Minimiza ou abre o painel do chat. |
 | Ajustes | Voz, câmera, tamanho da interface, skills, abrir com o Windows, atualização, comandos, desligar os gestos e fechar o mascote. |
+| Anexar a seleção | Anexa o texto ou os arquivos selecionados no programa em uso. |
+| Modo conversa | Liga ou desliga o modo conversa. Ao ligar, o microfone abre em seguida. Veja **[[Mascote]]**. |
 
 Para desligar o menu, use **Ajustes > Menu pela mão aberta**, ou `mascot_gesture_menu: false` no `config.json`.
 
@@ -124,6 +126,10 @@ Segure a pose por meio segundo:
 | Só o mínimo levantado | Abre o chat. |
 
 Altere em `mascot_gesture_commands`. Veja **[[Configuração]]**.
+
+O comando `talk` liga e desliga o modo conversa. Nenhuma pose vem ligada a ele. Para usar, associe uma pose em `mascot_gesture_commands`.
+
+No modo conversa, o gesto do microfone no meio de uma resposta para a voz e abre o microfone na hora.
 
 ## Responder ao Claude com a mão
 

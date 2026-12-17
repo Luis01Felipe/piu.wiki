@@ -195,6 +195,42 @@ Se o login estiver certo, veja o motivo em `logs\companion.log`.
 </details>
 
 <details>
+<summary><b>No modo conversa, falo por cima e o mascote não para</b></summary>
+
+- Sem fone de ouvido, o microfone ouve a voz do mascote pela caixa de som. A sua voz precisa chegar ao microfone mais alta que ela.
+- Use fone de ouvido, baixe o volume da caixa ou fale mais perto do microfone.
+- O começo de cada resposta, cerca de meio segundo, serve para medir o som da caixa. Nesse trecho a interrupção não vale.
+- Faça o gesto do microfone. Ele para a voz e abre o microfone na hora.
+- Confira se `talk_barge_in` está `true` no `config.json`.
+</details>
+
+<details>
+<summary><b>No modo conversa, a voz do mascote para sozinha no meio da resposta</b></summary>
+
+- O microfone ouviu um som mais alto que a voz do mascote: outra pessoa, a TV ou um barulho.
+- Se não era fala, a voz continua de onde parou em cerca de um segundo. A resposta não se perde.
+- Depois de dois barulhos na mesma resposta, o mascote deixa de interromper até ela acabar.
+- Em ambiente barulhento, desligue a interrupção: `talk_barge_in: false` no `config.json`. O gesto do microfone continua interrompendo.
+</details>
+
+<details>
+<summary><b>No modo conversa, o microfone fecha antes de eu falar ou corta a minha fala</b></summary>
+
+- O microfone espera 8 s pelo começo da fala. Aumente `talk_wait_seconds` no `config.json`.
+- A fala termina com 0,7 s de silêncio. Se você faz pausas mais longas, aumente `talk_silence_seconds`.
+- Depois que o microfone fecha, faça o gesto do microfone para falar de novo.
+</details>
+
+<details>
+<summary><b>No modo conversa, a resposta demora</b></summary>
+
+- Veja onde está a demora: rode `.venv\Scripts\python.exe -m claude_gesture_mcp.talk`. O resumo separa o silêncio, a transcrição, a IA e a voz.
+- Transcrição lenta: troque `stt_model` para `base` no `config.json`. É mais rápido e erra mais. Com placa de vídeo, use `stt_device: "cuda"`.
+- IA lenta: o modelo rápido só atende à conversa curta, no Claude. Pedido que usa o computador vai para o modelo escolhido.
+- A primeira fala depois de trocar de modelo demora mais. As seguintes ficam mais rápidas.
+</details>
+
+<details>
 <summary><b>A mensagem é enviada antes de eu terminar de falar</b></summary>
 
 Aumente `stt_silence_seconds` (pausa em falas curtas) ou `stt_long_silence_seconds` (pausa em falas longas) no `config.json`. Ou desligue o envio automático com `stt_autosend: false`.

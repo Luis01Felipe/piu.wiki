@@ -25,7 +25,8 @@ Tudo o que entra numa conversa é enviado ao serviço da IA em uso: a Anthropic 
 | Dado | Onde |
 | :--- | :--- |
 | Vídeo da câmera | Processado em memória pelo MediaPipe. Não é gravado nem enviado. |
-| Áudio do microfone | Transcrito em memória pelo Whisper. Não é gravado nem enviado. Só o texto vai para a conversa. |
+| Áudio do microfone | Transcrito em memória pelo Whisper. Não é gravado nem enviado. Só o texto vai para a conversa. No modo conversa, o microfone fica aberto enquanto o mascote fala, para perceber a interrupção. Esse áudio também fica só em memória. |
+| Tempos das falas | `logs\latency.jsonl`. Só números: quanto demorou cada etapa. Nada do que foi dito é gravado. |
 | Conversas do mascote | `logs\chats`, sem criptografia. Inclui a captura de cada marcação de tela. |
 | Registro de ações | `logs\actions.jsonl`. O texto digitado não é gravado, só o tamanho. |
 

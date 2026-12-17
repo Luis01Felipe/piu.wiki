@@ -36,7 +36,8 @@ flowchart LR
 | `chat.py` | Sessão de chat pelo Agent SDK, permissões e retomada de conversas. |
 | `chats.py` | Conversas guardadas em `logs\chats`. |
 | `history.py` | Leitura das outras conversas para a IA: as do mascote e as sessões do Claude Code. Só leitura, sem carregar o arquivo inteiro. |
-| `stt.py` | Microfone, detecção de fim de fala e transcrição com Whisper. |
+| `stt.py` | Microfone, detecção de fim de fala e transcrição com Whisper. No modo conversa, o `Recorder` vigia a voz do mascote antes de ouvir. |
+| `talk.py` | Modo conversa, em lógica pura: corte da resposta em frases (`Sentences`), interrupção pela voz (`BargeIn`), escolha do modelo rápido (`quick_turn`) e tempos de cada etapa (`Stopwatch`). |
 | `annotate.py` | Marcar e comentar regiões da tela, com o mouse ou com as mãos. |
 | `mascot.py`, `ui.py` | Desenho do mascote, tema com escala e ícones. |
 | `gesture_logic.py` | Gestos do copiloto: moldura, passar a mão, poses, a marcação da tela pelas mãos (`frame_region`, `HandMarker`) e o menu de gestos (`PalmHold`, `FingerMenu`). Lógica pura, sem câmera. |
@@ -48,7 +49,7 @@ flowchart LR
 | `system.py` | Janelas, processos, programas e área de transferência. |
 | `safety.py` | Pausa, prioridade do Claude, registro de ações e atalhos globais. |
 | `ipc.py` | Canal local entre os servidores e o mascote. |
-| `speech.py` | Voz pelas vozes do Windows (SAPI). |
+| `speech.py` | Voz pelas vozes do Windows (SAPI), com fila de frases, pausa e retomada. |
 | `config.py` | Padrões e leitura do `config.json`. |
 
 ## Ambiente
@@ -67,11 +68,11 @@ Depois de mudar o código, feche e abra o mascote. O app do Claude também preci
 
 | Suíte | O que cobre | Mexe em quê |
 | :--- | :--- | :--- |
-| `test_units.py` | Conversas guardadas, tema, fim de fala, configuração, canal local, comandos arriscados do modo automático e o bloco de contexto. | Nada. |
+| `test_units.py` | Conversas guardadas, tema, fim de fala, configuração, canal local, comandos arriscados do modo automático e o bloco de contexto. Modo conversa: frases, interrupção pela voz, modelo rápido, tempos e a gravação com microfone simulado. Pausa e fila da voz do Windows, em volume zero. | Nada. |
 | `test_logic.py` | Moldura, passar a mão, poses, a marcação pelas mãos (região, tempo parado, comandos) e o menu de gestos (mão aberta parada, escolha pelos dedos), com mãos sintéticas e com pontos de mãos gravados em `tests\data`. Teclas e coordenadas. | Nada. |
 | `test_engine.py` | Laço completo dos gestos com câmera e mãos simuladas: eventos de moldura, de passar a mão, de pose e a pergunta por gesto. | Nada. |
-| `test_mascot.py` | Janela do mascote, chat, conversas, aprovações, tamanho, captura por gesto, mudança de tela e canal com o servidor. Câmera, mão e chat simulados. | Abre janelas por alguns segundos. |
-| `test_providers.py` | Claude, Codex, Ollama e LM Studio simulados. Atalhos do Windows, incluindo os fixados na barra de tarefas. | Nada. |
+| `test_mascot.py` | Janela do mascote, chat, conversas, aprovações, tamanho, captura por gesto, mudança de tela, modo conversa (voz frase a frase, microfone depois da resposta, interrupção e modelo rápido) e canal com o servidor. Câmera, mão, chat, voz e microfone simulados. | Abre janelas por alguns segundos. |
+| `test_providers.py` | Claude, Codex, Ollama e LM Studio simulados, incluindo a troca para o modelo rápido do modo conversa. Atalhos do Windows, incluindo os fixados na barra de tarefas. | Nada. |
 | `test_shared_state.py` | Pausa e prioridade entre duas instâncias do servidor. | Nada. |
 | `smoke_mcp.py --no-input` | Ferramentas pelo protocolo MCP. | Captura a tela. |
 | `smoke_mcp.py` | Ferramentas de mouse e teclado numa janela de teste. | Move o mouse e digita. |
@@ -90,6 +91,8 @@ As sete primeiras rodam por padrão. As outras entram com as opções:
 Não toque no mouse enquanto as suítes com `--input` rodam.
 
 Nenhuma suíte chama o Claude de verdade. O chat é simulado.
+
+A troca para o modelo rápido do modo conversa usa dois pedidos de controle do Claude Code que o Agent SDK em Python ainda não expõe como método: `apply_flag_settings` e `get_settings`. O `test_providers.py` cobre a troca, a volta e as recusas com um cliente simulado. Ao atualizar o `claude-agent-sdk`, confira a troca com uma conversa real.
 
 ## CI
 

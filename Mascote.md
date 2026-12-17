@@ -103,6 +103,87 @@ A transcrição roda no seu computador, com o Whisper. O áudio não sai dele.
 
 O mascote também lê as respostas em voz alta, com as vozes do Windows. Ligue e desligue em **Ajustes > Ler as respostas em voz alta**.
 
+O mascote começa a ler quando a primeira frase da resposta fica pronta. Ele não espera a resposta acabar.
+
+## Modo conversa
+
+No modo conversa você fala e ouve em sequência, sem tocar no mouse nem no teclado.
+
+**Ligar**
+
+1. Abra **Ajustes** e ligue **Modo conversa**. Ou abra o menu de gestos e escolha **Modo conversa**, na terceira página.
+2. Espere o bipe.
+3. Fale.
+
+Ligar o modo conversa liga também a leitura das respostas em voz alta. O ícone do microfone fica em destaque enquanto o modo está ligado.
+
+**Como a conversa anda**
+
+1. Pare de falar. Depois de 0,7 s de silêncio, o mascote transcreve e envia.
+2. O mascote responde em voz alta.
+3. Quando a voz termina, o microfone abre sozinho e toca o bipe.
+4. Fale de novo.
+
+- Se você não falar em 8 s, o microfone fecha. O modo conversa continua ligado. Faça o gesto do microfone para voltar a falar.
+- Se a IA fizer uma pergunta, responda falando. A fala vale como resposta.
+- Mensagem escrita também funciona no modo conversa. O microfone abre depois da resposta.
+
+**Interromper**
+
+- Fale por cima da voz do mascote. A voz para na hora.
+- Se era uma fala, o mascote interrompe a resposta e atende ao que você disse.
+- Se era um barulho, a voz continua de onde parou. Depois de dois barulhos na mesma resposta, o mascote deixa de interromper até ela acabar.
+- O gesto do microfone também para a voz e abre o microfone na hora. A tarefa em andamento continua.
+
+Use fone de ouvido para a interrupção pela voz funcionar bem. Sem fone, o microfone ouve a voz do mascote pela caixa de som. Nesse caso, fale mais alto que a caixa ou use o gesto do microfone.
+
+**Parar de ouvir**
+
+Diga "tchau", "era só isso" ou "encerrar conversa". A fala não vai para a IA e o microfone fecha.
+
+Para desligar o modo conversa, desligue **Ajustes > Modo conversa** ou escolha **Modo conversa** de novo no menu de gestos.
+
+**Modelo rápido**
+
+No Claude, o modo conversa usa dois modelos na mesma conversa:
+
+| Fala | Modelo |
+| :--- | :--- |
+| Curta e sem pedir nada ao computador. Exemplo: "qual a diferença entre concreto e argamassa?" | Haiku 5.5, na inteligência média. |
+| Pedido que usa o computador, fala longa, mensagem com anexo, comando `/` ou continuação de uma tarefa. | O modelo e a inteligência que você escolheu. |
+
+- O mascote troca de modelo na conexão aberta, em centésimos de segundo. A conversa e a memória dela são as mesmas.
+- Na dúvida, o mascote usa o modelo escolhido.
+- A IA é avisada de que a resposta será ouvida. Ela responde em uma ou duas frases.
+- Mensagem escrita vai sempre para o modelo escolhido.
+- Se você já escolheu o Haiku 5.5 no botão do modelo, vale a sua escolha, com a inteligência que você definiu.
+- Para usar sempre o modelo escolhido, deixe `talk_model` vazio no `config.json`. Veja **[[Configuração]]**.
+- No Codex, no Ollama e no LM Studio o modo conversa funciona sem a troca de modelo.
+
+**Tempo de resposta**
+
+O mascote mede cada fala em quatro etapas: o silêncio que encerra a gravação, a transcrição, a IA até a primeira palavra e a voz até começar a sair.
+
+- A linha **Modo conversa**, em **Ajustes**, mostra o tempo da última fala.
+- Os tempos ficam em `logs\latency.jsonl`. O arquivo guarda só números. Nada do que foi dito é gravado.
+- Para ver a média das últimas falas, rode:
+
+```powershell
+.venv\Scripts\python.exe -m claude_gesture_mcp.talk
+```
+
+Medição de 17/12/2026 na máquina de desenvolvimento, com o Whisper `small` no processador:
+
+| Etapa | Tempo medido |
+| :--- | :--- |
+| Silêncio que encerra a fala | 0,7 s (configurável). |
+| Transcrição de uma fala de 5 a 7 s | 1,5 a 1,7 s. |
+| IA até a primeira palavra, no Haiku 5.5 | 0,4 a 0,6 s. Na primeira troca de modelo da conversa, 1,9 s. |
+| IA até a primeira palavra, no modelo padrão | 1,0 a 2,5 s. |
+| Voz até começar a sair | 0,2 a 0,3 s. |
+
+Os tempos mudam com a máquina, a rede e o tamanho da conversa.
+
 ## Apontar coisas na tela
 
 ### Marcar a tela

@@ -27,7 +27,7 @@ Para usar outro arquivo, aponte a variável de ambiente `CLAUDE_GESTURE_CONFIG` 
 | `mascot_scale` | `1.0` | Tamanho da interface, de 0.8 a 1.6. |
 | `mascot_panel_width` | `400` | Largura do painel, em pixels na escala 1. |
 | `mascot_panel_height` | `620` | Altura do painel, em pixels na escala 1. |
-| `mascot_gesture_commands` | `{"rock": "mic", "pinky": "chat"}` | Pose segurada e o comando que ela dispara: `mic`, `chat`, `mascot`, `annotate` ou `capture`. `{}` desliga. |
+| `mascot_gesture_commands` | `{"rock": "mic", "pinky": "chat"}` | Pose segurada e o comando que ela dispara: `mic`, `chat`, `mascot`, `annotate`, `capture` ou `talk` (liga e desliga o modo conversa). `{}` desliga. |
 | `mascot_gesture_menu` | `true` | A mão aberta parada abre o menu de gestos. Veja **[[Gestos]]**. |
 | `auto_update` | `true` | Ao abrir, o mascote confere a release mais recente no GitHub e se atualiza. Veja **[[Instalação]]**. |
 
@@ -43,6 +43,19 @@ Para usar outro arquivo, aponte a variável de ambiente `CLAUDE_GESTURE_CONFIG` 
 | `stt_max_seconds` | `300.0` | Duração máxima de uma gravação, em segundos. |
 | `stt_autosend` | `true` | Envia a mensagem falada sem esperar o Enter. |
 | `tts_voice` | `""` | Trecho do nome da voz do Windows. Vazio usa a primeira voz em português do Brasil. |
+
+## Modo conversa
+
+Veja como usar em **[[Mascote]]**.
+
+| Chave | Padrão | Descrição |
+| :--- | :--- | :--- |
+| `talk_mode` | `false` | Liga o modo conversa: depois de responder, o mascote ouve de novo. O ajuste **Modo conversa** grava esta chave. |
+| `talk_barge_in` | `true` | Falar por cima da voz do mascote interrompe a resposta. Com `false`, o microfone fica fechado enquanto o mascote fala. |
+| `talk_silence_seconds` | `0.7` | Silêncio que encerra a fala no modo conversa. O ditado comum usa `stt_silence_seconds`. |
+| `talk_wait_seconds` | `8.0` | Depois da resposta, tempo que o microfone espera você começar a falar antes de fechar. |
+| `talk_model` | `"haiku"` | Claude: modelo das falas curtas que não pedem nada ao computador. Vazio usa sempre o modelo escolhido. |
+| `talk_effort` | `"medium"` | Claude: inteligência usada com o `talk_model`. Níveis: `low`, `medium`, `high`. |
 
 ## Atalhos
 
@@ -89,6 +102,7 @@ As chaves antigas de mouse por gesto (`gesture_smoothing`, `gesture_click_ratio`
 | `logs\chats` | Conversas do mascote. |
 | `logs\actions.jsonl` | Registro de cada ação do Claude. |
 | `logs\companion.log` | Registro de erros do mascote. |
+| `logs\latency.jsonl` | Tempo de cada etapa das falas. Só números. |
 | `models\whisper-small` | Modelo de voz. |
 
 Nada disso vai para o Git.
