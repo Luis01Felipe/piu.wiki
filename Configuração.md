@@ -102,7 +102,7 @@ As chaves antigas de mouse por gesto (`gesture_smoothing`, `gesture_click_ratio`
 | :--- | :--- | :--- |
 | `claude_priority_seconds` | `1.5` | Tempo em que o Claude é considerado no controle depois de uma ação dele. |
 | `screenshot_max_edge` | `1568` | Maior lado das capturas enviadas ao Claude. |
-| `camera_index` | `0` | Qual webcam usar. |
+| `camera_index` | `0` | Qual webcam usar, começando em 0. Mais fácil em **Ajustes > Câmera**, que mostra o nome de cada uma. |
 
 ## Onde ficam os dados
 

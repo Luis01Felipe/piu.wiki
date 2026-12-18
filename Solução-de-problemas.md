@@ -271,18 +271,18 @@ O servidor não abriu. O motivo aparece na linha dele. Confira se o programa do 
 <summary><b>"Gestos com erro"</b></summary>
 
 - Outro programa pode estar usando a webcam. Feche chamadas de vídeo e tente de novo.
-- Se você tem mais de uma webcam, ajuste `camera_index` no `config.json`.
+- Se você tem mais de uma webcam, escolha a certa em **Ajustes > Câmera**. Veja **[[Gestos]]**.
 - Confira a permissão de câmera nas configurações de privacidade do Windows.
 </details>
 
 <details>
 <summary><b>O menu de gestos não abre, ou abre sem eu querer</b></summary>
 
-- Para abrir, mostre uma mão só, aberta, e segure parada por quase um segundo. Mão em movimento não conta.
+- Para abrir, mostre uma mão só, aberta, e segure parada por pouco mais de um segundo. Mão em movimento não conta.
 - Com duas mãos à vista, o menu não abre.
 - Enquanto há uma pergunta ou um pedido de aprovação, a mão aberta responde "parar" e o menu não abre.
 - Abre sem querer quando você apoia o rosto na mão ou acena? Desligue em **Ajustes > Menu pela mão aberta**.
-- Aberto por engano, o menu fecha sozinho em 12 segundos. Polegar para baixo fecha na hora.
+- Aberto por engano, o menu fecha sozinho em 3 segundos sem resposta. Polegar para baixo fecha na hora.
 </details>
 
 <details>

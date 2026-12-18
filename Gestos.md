@@ -14,7 +14,16 @@ Com os gestos ligados, a sua mão comanda o mascote pela webcam. Os gestos não 
 | **Ajustes > Gestos pela webcam** | No painel do mascote. |
 | "Ligue os gestos" | Pedindo ao Claude. |
 
-No menu de ajustes você também escolhe se a câmera aparece no painel.
+No menu de ajustes você também escolhe a câmera e se ela aparece no painel.
+
+### Escolher a câmera
+
+Com mais de uma webcam, escolha qual os gestos usam:
+
+- No painel: **Ajustes > Câmera**. A lista mostra cada câmera pelo nome.
+- Sem mouse: menu de gestos > **Ajustes > Câmera**, e escolha com os dedos.
+
+A troca vale na hora, mesmo com os gestos ligados, e fica gravada. Se a câmera escolhida não abrir, o mascote avisa e continua com a anterior.
 
 ## Gestos do copiloto
 
@@ -80,8 +89,8 @@ O menu de gestos alcança o que não tem um gesto próprio: parar ou pausar a IA
 **Abrir o menu**
 
 1. Mostre uma mão aberta para a câmera.
-2. Segure a mão parada por quase um segundo.
-3. O menu aparece ao lado do mascote, com até quatro opções numeradas.
+2. Segure a mão parada por pouco mais de um segundo. Mão que só gesticula não abre o menu.
+3. O menu aparece sempre no mesmo lugar: no alto da tela do mascote, no canto do lado em que ele está. Ele tem até quatro opções numeradas.
 
 **Escolher**
 
@@ -97,7 +106,7 @@ O menu de gestos alcança o que não tem um gesto próprio: parar ou pausar a IA
 - Cada gesto vale uma vez. Para escolher o mesmo número de novo, baixe a mão e mostre outra vez.
 - A mão aberta que abriu o menu não escolhe a opção 4. Baixe a mão antes.
 - Quando há mais de quatro opções, a opção 4 é **Mais opções** e mostra as seguintes.
-- Sem nenhuma escolha por 12 segundos, o menu fecha sozinho.
+- Sem resposta da mão por 3 segundos, o menu fecha sozinho. A linha azul embaixo dele mostra o tempo que falta. Enquanto você mostra os dedos, o tempo recomeça.
 - O menu não pega o foco: o programa que você está usando continua com o teclado. As opções também aceitam o clique.
 
 **O que o menu tem**
@@ -148,6 +157,7 @@ Segure o gesto por meio segundo:
 Quando a resposta da IA termina numa pergunta de sim ou não, o joinha manda **"Sim"** no chat e o polegar para baixo manda **"Não"**, como se você tivesse escrito. Exemplos: "Posso enviar o rascunho?", "Quer que eu abra o calendário?", "Apago os três arquivos?".
 
 - O painel mostra a dica "Joinha responde sim; polegar para baixo, não." quando a pergunta vale.
+- Vale também quando a pergunta deixa uma saída aberta: em "Posso enviar assim, ou você quer mudar algo?", o joinha manda "Sim".
 - Pergunta aberta ("Qual pasta você prefere?") ou de escolha ("Envio agora ou depois?") não responde ao joinha. Dite a resposta.
 - Num pedido de permissão, o joinha continua permitindo e o polegar negando.
 
