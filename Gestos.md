@@ -110,7 +110,7 @@ O menu de gestos alcança o que não tem um gesto próprio: parar ou pausar a IA
 | Conversas | Abre uma das 9 conversas mais recentes. |
 | Skills | Põe uma das 9 primeiras skills no começo da mensagem. Dite o pedido em seguida. |
 | Minimizar o painel | Minimiza ou abre o painel do chat. |
-| Ajustes | Voz, câmera, tamanho da interface, skills, abrir com o Windows, atualização, comandos, desligar os gestos e fechar o mascote. |
+| Ajustes | Voz, câmera, tamanho da interface, skills, MCPs dos modelos locais, abrir com o Windows, atualização, comandos, desligar os gestos, navegador do Chrome, nome, aparência e fechar o mascote. |
 | Anexar a seleção | Anexa o texto ou os arquivos selecionados no programa em uso. |
 | Modo conversa | Liga ou desliga o modo conversa. Ao ligar, o microfone abre em seguida. Veja **[[Mascote]]**. |
 

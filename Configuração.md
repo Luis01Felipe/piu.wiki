@@ -20,10 +20,15 @@ Para usar outro arquivo, aponte a variável de ambiente `CLAUDE_GESTURE_CONFIG` 
 | :--- | :--- | :--- |
 | `mascot_enabled` | `true` | Usa o mascote como janela dos gestos. Com `false`, usa uma janela simples de preview. |
 | `mascot_name` | `""` | O nome do seu mascote, com até 24 letras. Aparece no painel e a IA atende por ele. Vazio usa "Gesto". Veja **[[Mascote]]**. |
+| `mascot_color` | `""` | Cor do corpo do mascote: `coral`, `azul`, `verde`, `lilas`, `mostarda`, `grafite` ou uma cor `#RRGGBB`. Vazio usa coral. Veja **[[Mascote]]**. |
+| `mascot_eyes` | `""` | Olhos: `redondos`, `grandes`, `ovais` ou `pontinhos`. Vazio usa redondos. |
+| `mascot_accessory` | `""` | Acessório: `oculos`, `bone`, `fone`, `gravata` ou vazio. |
 | `mascot_model` | `""` | Modelo do chat do mascote. Vazio usa o padrão do Claude Code. |
 | `mascot_speak_replies` | `true` | O mascote lê as respostas em voz alta. |
 | `chat_auto` | `false` | Modo automático: a IA age sem pedir aprovação a cada passo. Veja **[[Mascote]]**. |
 | `chat_browser` | `true` | No Claude, a IA usa o navegador da extensão Claude in Chrome. Veja **[[Mascote]]**. |
+| `mcp_config` | `""` | Arquivo dos servidores MCP do mascote, no formato `{"mcpServers": {...}}`. Vazio = `mcp.json` na pasta do mascote. Os servidores colados na aba MCPs ficam nele. |
+| `mcp_enabled` | `{}` | Servidores MCP ligados (`"on"`) e desligados (`"off"`), pelo nome. O mascote grava esta chave quando você liga ou desliga um servidor. |
 | `chat_max_steps` | `250` | Passos que a IA dá por mensagem antes de parar para você conferir. "Continue" segue de onde parou. `0` tira o limite. |
 | `chat_history` | `true` | A IA pode ler as outras conversas deste computador: as do mascote e as sessões do Claude Code. `false` desliga as ferramentas `chats_list`, `chats_read` e `chats_search`. |
 | `mascot_scale` | `1.0` | Tamanho da interface, de 0.8 a 1.6. |

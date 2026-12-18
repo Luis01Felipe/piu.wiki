@@ -246,6 +246,25 @@ Se o login estiver certo, veja o motivo em `logs\companion.log`.
 Aumente `stt_silence_seconds` (pausa em falas curtas) ou `stt_long_silence_seconds` (pausa em falas longas) no `config.json`. Ou desligue o envio automático com `stt_autosend: false`.
 </details>
 
+<details>
+<summary><b>Aparece uma barrinha escura com um microfone e "…" no canto da tela</b></summary>
+
+Essa barrinha é do Windows, não do mascote: é o iniciador da digitação por voz. Ele pode surgir quando você clica num campo de texto. Nas versões depois da 1.8.0, o mascote não chama mais esse recurso.
+
+Se a barrinha continuar aparecendo, inclusive em outros programas, desligue-a no próprio Windows:
+
+1. Clique no **…** da barrinha.
+2. Desligue **Iniciador de digitação por voz**.
+
+Outro caminho: pressione **Win+H**, clique na engrenagem e desligue o iniciador.
+</details>
+
+<details>
+<summary><b>Um servidor MCP aparece vermelho na aba MCPs</b></summary>
+
+O servidor não abriu. O motivo aparece na linha dele. Confira se o programa do servidor está instalado (`npx`, `uvx`, `docker`…) e se as chaves em `env` estão certas. O chat continua funcionando sem as ferramentas desse servidor.
+</details>
+
 ## Gestos
 
 <details>

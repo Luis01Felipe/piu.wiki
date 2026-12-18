@@ -85,6 +85,17 @@ Os gestos de mão não movem o mouse nem digitam: comandam só o mascote. Quando
 - **Janelas protegidas.** A entrada simulada não chega a janelas de administrador, ao prompt do UAC nem à tela de bloqueio. É um limite do Windows.
 - **Canal local.** O mascote e os servidores conversam por um named pipe local, com uma chave gerada a cada abertura.
 
+## Servidores MCP
+
+- Um servidor MCP é um programa que roda no seu computador, com o seu usuário. Ele pode ler arquivos, abrir sites e mexer no que você mexe. Ligue só os servidores que você conhece.
+- Antes de ativar um servidor colado, o mascote mostra o comando que ele vai rodar.
+- Valores de `env`, cabeçalhos e chaves no endereço aparecem como `•••` na aba, na conferência e nos avisos de erro.
+- Esses valores ficam gravados como texto no `mcp.json` do mascote, sem criptografia, como no app do Claude e no LM Studio.
+- Um servidor com endereço na internet recebe o que a IA mandar para ele. Com o Ollama e o LM Studio, a conversa fica na sua máquina, mas o que passa por um servidor remoto sai dela.
+- Os servidores dos outros programas vêm desligados. Nada roda até você ligar.
+
+Os servidores encontrados no Claude Code (`~/.claude.json`), no app do Claude (`claude_desktop_config.json`) e no LM Studio (`~/.lmstudio/mcp.json`) são só lidos. O mascote nunca altera esses arquivos.
+
 ## Riscos que continuam existindo
 
 - **Texto na tela pode tentar dar ordens ao Claude.** Uma página, um e-mail ou um documento pode conter instruções escritas para enganar o modelo. O servidor instrui o Claude a tratar o que vê como dado, não como ordem. Mesmo assim, acompanhe as ações sensíveis.

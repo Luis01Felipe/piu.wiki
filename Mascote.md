@@ -289,6 +289,60 @@ Escolha um destes caminhos:
 
 O nome aparece no título do painel, no cumprimento, no campo de texto ("Fale com Eric Jr…") e nos pedidos ("Eric Jr quer:"). A IA recebe o nome a cada mensagem e atende por ele. O nome fica em `mascot_name`, no `config.json`. Veja **[[Configuração]]**.
 
+## Aparência do mascote
+
+Escolha como o mascote se parece em **Ajustes > Aparência**. A prévia mostra cada escolha na hora, e ela já fica gravada.
+
+| O que | Opções |
+| :--- | :--- |
+| Tema | Clássico, Estudioso, Esportivo, DJ e Formal. Cada tema combina cor, olhos e acessório. |
+| Cor do corpo | Coral, azul, verde, lilás, mostarda ou grafite. |
+| Olhos | Redondos, grandes, ovais ou pontinhos. |
+| Acessório | Nenhum, óculos, boné, fone ou gravata-borboleta. |
+
+- **Sem mouse.** Pelo menu de gestos, vá em **Ajustes > Aparência** e escolha com os dedos. O menu fica aberto para você comparar.
+- **Por voz.** Diga ou escreva um pedido curto: "fica azul", "põe óculos", "tira o boné", "olhos grandes", "tema DJ". A mudança vale só quando a mensagem inteira é o pedido.
+- A aparência vale também no rosto dos avisos de problema e no ícone da janela.
+- A luz do peito não muda: ela mostra o estado dos gestos.
+- Com uma cor clara, o rosto ganha um contorno para continuar legível.
+- Uma cor própria vai no `config.json`, em `mascot_color`, no formato `#RRGGBB`. Veja **[[Configuração]]**.
+
+## MCPs dos modelos locais
+
+Com o Ollama ou o LM Studio, o mascote pode usar os servidores MCP que você já tem.
+
+**Onde fica.** Abra **Ajustes > MCPs dos modelos locais**. A linha aparece quando a IA em uso é o Ollama, o LM Studio ou o Codex.
+
+**O que aparece.** A aba lista os servidores encontrados neste computador:
+
+- os que você colou no mascote;
+- os do Claude Code, os seus e os de cada projeto;
+- os do app do Claude;
+- os do LM Studio.
+
+Cada linha mostra o nome, o comando ou o endereço, de onde o servidor veio e o estado. A luz ao lado do nome indica o estado:
+
+- azul: conectado, com o número de ferramentas;
+- vermelha: erro, com o motivo;
+- apagada: desligado.
+
+**Ligar e desligar.** Clique na linha. Os servidores do mascote vêm ligados. Os dos outros programas vêm desligados até você ligar. Um servidor que não abre não derruba o chat: ele fica vermelho com o motivo, e a conversa segue sem as ferramentas dele.
+
+**Colar um servidor novo.** Cole o JSON no campo e clique em **Conferir**. O mascote aceita:
+
+- `{"mcpServers": {"nome": {...}}}`, o formato do app do Claude e do LM Studio;
+- `{"nome": {...}}`, um servidor com nome;
+- `{"command": "npx", "args": [...]}`, um servidor sem nome, que ganha o nome do pacote;
+- o comando `claude mcp add-json nome '{...}'`.
+
+Servidores por programa (`command`) e por endereço (`url`, HTTP ou SSE) funcionam. Se o JSON tiver erro, a aba diz o que falta e onde, em português. A conferência mostra o comando que o servidor vai rodar, com os segredos mascarados. Clique em **Ativar** para gravar e ligar, ou em **Cancelar** para descartar.
+
+**Remover.** Os servidores colados têm uma lixeira. Clique uma vez para armar e outra para remover. Os servidores dos outros programas não têm lixeira: para tirar um da lista, remova no programa de origem.
+
+**Sem mouse.** Abra o menu de gestos com a mão aberta parada e vá em **Ajustes > MCPs dos modelos locais**. Cada dedo escolhe um servidor, que liga ou desliga na hora; o menu continua aberto. A última opção, **Abrir a aba MCPs**, mostra a aba no painel. Colar um servidor novo exige teclado.
+
+Veja também **[[Segurança e privacidade]]**.
+
 ## Avisos de problema
 
 Quando algo dá errado, o painel mostra um aviso no lugar do erro técnico. O aviso tem:
