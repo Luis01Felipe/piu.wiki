@@ -158,8 +158,30 @@ Quando a resposta da IA termina numa pergunta de sim ou não, o joinha manda **"
 
 - O painel mostra a dica "Joinha responde sim; polegar para baixo, não." quando a pergunta vale.
 - Vale também quando a pergunta deixa uma saída aberta: em "Posso enviar assim, ou você quer mudar algo?", o joinha manda "Sim".
-- Pergunta aberta ("Qual pasta você prefere?") ou de escolha ("Envio agora ou depois?") não responde ao joinha. Dite a resposta.
+- 1 dedo também manda "Sim", e 2 dedos mandam "Não".
+- Pergunta aberta ("Qual pasta você prefere?") não responde ao joinha. Dite a resposta.
 - Num pedido de permissão, o joinha continua permitindo e o polegar negando.
+
+### Escolha entre duas opções
+
+Quando a resposta termina numa escolha entre duas opções, a mão escolhe uma delas e o mascote manda a opção no chat.
+
+| Gesto | Manda |
+|---|---|
+| 👍 Joinha ou ☝️ 1 dedo | A primeira opção. |
+| 👎 Polegar para baixo ou ✌️ 2 dedos | A segunda opção. |
+
+Exemplos:
+
+- "Envio agora ou depois?": joinha manda "Agora"; 2 dedos mandam "Depois".
+- "Prefere o rascunho curto ou o longo?": 1 dedo manda "O rascunho curto".
+- "Qual prefere, o azul ou o verde?": polegar para baixo manda "O verde".
+
+O painel mostra a dica com as duas opções, por exemplo: Joinha ou 1 dedo: "Agora". Polegar para baixo ou 2 dedos: "Depois".
+
+- Com três opções ou mais ("PDF, Word ou texto?"), a mão não responde. Dite a resposta.
+- Uma opção muito comprida (mais de seis palavras) também não conta.
+- Se você ligou um comando a 1 ou 2 dedos em `mascot_gesture_commands`, o comando vale e a mão não responde à pergunta.
 
 O Claude pode perguntar algo por gesto quando você está longe do teclado. Os pedidos de aprovação do mascote também aceitam essa resposta. Enquanto há uma pergunta aberta, a moldura, o passar a mão e o menu de gestos não valem.
 
