@@ -68,13 +68,13 @@ Depois de mudar o código, feche e abra o mascote. O app do Claude também preci
 
 | Suíte | O que cobre | Mexe em quê |
 | :--- | :--- | :--- |
-| `test_units.py` | Conversas guardadas, tema, fim de fala, configuração, canal local, comandos arriscados do modo automático e o bloco de contexto. Modo conversa: frases, interrupção pela voz, modelo rápido, tempos e a gravação com microfone simulado. Pausa e fila da voz do Windows, em volume zero. | Nada. |
+| `test_units.py` | Conversas guardadas, tema, fim de fala, configuração, canal local, comandos arriscados do modo automático e o bloco de contexto. Memória do mascote, pergunta de sim ou não, prompt (ordem das ferramentas, navegador) e a área de trabalho oculta. Modo conversa: frases, interrupção pela voz, modelo rápido, tempos e a gravação com microfone simulado. Pausa e fila da voz do Windows, em volume zero. | Nada. |
 | `test_logic.py` | Moldura, passar a mão, poses, a marcação pelas mãos (região, tempo parado, comandos) e o menu de gestos (mão aberta parada, escolha pelos dedos), com mãos sintéticas e com pontos de mãos gravados em `tests\data`. Teclas e coordenadas. | Nada. |
 | `test_engine.py` | Laço completo dos gestos com câmera e mãos simuladas: eventos de moldura, de passar a mão, de pose e a pergunta por gesto. | Nada. |
-| `test_mascot.py` | Janela do mascote, chat, conversas, aprovações, tamanho, captura por gesto, mudança de tela, modo conversa (voz frase a frase, microfone depois da resposta, interrupção e modelo rápido) e canal com o servidor. Câmera, mão, chat, voz e microfone simulados. | Abre janelas por alguns segundos. |
+| `test_mascot.py` | Janela do mascote, chat, conversas, aprovações, tamanho, captura por gesto, mudança de tela, modo conversa (voz frase a frase, microfone depois da resposta, interrupção e modelo rápido) e canal com o servidor. Joinha e polegar em perguntas de sim ou não, gesto do microfone que envia, e o estado guardado ao fechar. Câmera, mão, chat, voz e microfone simulados. | Abre janelas na área de trabalho oculta. |
 | `test_providers.py` | Claude, Codex, Ollama e LM Studio simulados, incluindo a troca para o modelo rápido do modo conversa. Atalhos do Windows, incluindo os fixados na barra de tarefas. | Nada. |
 | `test_shared_state.py` | Pausa e prioridade entre duas instâncias do servidor. | Nada. |
-| `smoke_mcp.py --no-input` | Ferramentas pelo protocolo MCP. | Captura a tela. |
+| `smoke_mcp.py --no-input` | Ferramentas pelo protocolo MCP. | Nada: usa uma tela inventada. |
 | `smoke_mcp.py` | Ferramentas de mouse e teclado numa janela de teste. | Move o mouse e digita. |
 | `smoke_mcp.py --camera` | Webcam e gestos de verdade. | Liga a webcam. |
 
@@ -89,6 +89,19 @@ As sete primeiras rodam por padrão. As outras entram com as opções:
 ```
 
 Não toque no mouse enquanto as suítes com `--input` rodam.
+
+### Área de trabalho oculta
+
+As suítes padrão rodam numa área de trabalho oculta do Windows, criada só para o teste. As janelas do mascote abrem lá, e nada pisca na sua tela. Você pode continuar usando o computador.
+
+- O `tests\hidden_desktop.py` cria a área de trabalho e roda cada suíte dentro dela. Um Job Object do Windows encerra a suíte se o tempo esgotar.
+- Lá não dá para capturar a tela. Por isso o `CLAUDE_GESTURE_FAKE_SCREEN=1` faz a captura devolver uma imagem inventada.
+- As suítes de `--input` e `--camera` rodam na sua tela. O Windows só aceita mouse e teclado simulados na área de trabalho em uso.
+- Para ver as janelas das suítes padrão, rode com `--visible`.
+
+```powershell
+.venv\Scripts\python.exe tests\run_all.py --visible
+```
 
 Nenhuma suíte chama o Claude de verdade. O chat é simulado.
 

@@ -129,9 +129,11 @@ Altere em `mascot_gesture_commands`. Veja **[[Configuração]]**.
 
 O comando `talk` liga e desliga o modo conversa. Nenhuma pose vem ligada a ele. Para usar, associe uma pose em `mascot_gesture_commands`.
 
+Com o microfone aberto, o gesto do microfone de novo **encerra a fala e envia** na hora, sem esperar o silêncio.
+
 No modo conversa, o gesto do microfone no meio de uma resposta para a voz e abre o microfone na hora.
 
-## Responder ao Claude com a mão
+## Responder à IA com a mão
 
 Segure o gesto por meio segundo:
 
@@ -140,6 +142,14 @@ Segure o gesto por meio segundo:
 | 👍 Joinha | Sim, permitir. |
 | 👎 Polegar para baixo | Não, negar. |
 | ✋ Mão aberta | Parar. |
+
+### Perguntas de sim ou não
+
+Quando a resposta da IA termina numa pergunta de sim ou não, o joinha manda **"Sim"** no chat e o polegar para baixo manda **"Não"**, como se você tivesse escrito. Exemplos: "Posso enviar o rascunho?", "Quer que eu abra o calendário?", "Apago os três arquivos?".
+
+- O painel mostra a dica "Joinha responde sim; polegar para baixo, não." quando a pergunta vale.
+- Pergunta aberta ("Qual pasta você prefere?") ou de escolha ("Envio agora ou depois?") não responde ao joinha. Dite a resposta.
+- Num pedido de permissão, o joinha continua permitindo e o polegar negando.
 
 O Claude pode perguntar algo por gesto quando você está longe do teclado. Os pedidos de aprovação do mascote também aceitam essa resposta. Enquanto há uma pergunta aberta, a moldura, o passar a mão e o menu de gestos não valem.
 

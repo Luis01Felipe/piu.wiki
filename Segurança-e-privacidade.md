@@ -29,6 +29,7 @@ Tudo o que entra numa conversa é enviado ao serviço da IA em uso: a Anthropic 
 | Tempos das falas | `logs\latency.jsonl`. Só números: quanto demorou cada etapa. Nada do que foi dito é gravado. |
 | Conversas do mascote | `logs\chats`, sem criptografia. Inclui a captura de cada marcação de tela. |
 | Registro de ações | `logs\actions.jsonl`. O texto digitado não é gravado, só o tamanho. |
+| Memória do mascote | `logs\memoria.md`, sem criptografia. Fatos curtos que a IA guardou. Senhas e tokens são recusados. Leia, edite ou apague quando quiser. |
 
 Para apagar uma conversa, use a lixeira na lista de conversas. Para apagar todas, apague a pasta `logs\chats`.
 

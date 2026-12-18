@@ -30,7 +30,7 @@ O topo tem cinco botões:
 | :--- | :--- |
 | `☰` | Lista as conversas guardadas. |
 | Nova conversa | Começa uma conversa do zero. |
-| Ajustes | Gestos, câmera, voz, skills, pausa, tamanho da interface, atualização e a lista de comandos. |
+| Ajustes | Nome, gestos, câmera, voz, skills, pausa, tamanho da interface, atualização e a lista de comandos. |
 | `—` | Minimiza. |
 | `✕` | Fecha o mascote. |
 
@@ -41,8 +41,10 @@ Pare o mouse sobre um botão para ver o que ele faz e o atalho dele.
 ## Conversar
 
 - **Texto.** Escreva e pressione `Enter`. `Shift+Enter` quebra a linha.
-- **Resposta ao vivo.** O texto aparece enquanto o Claude escreve. O botão de enviar vira um botão de parar.
-- **Ações agrupadas.** O que o Claude faz aparece numa linha só, por exemplo "▸ 3 ações · Ver a tela". Clique nela para ver todas.
+- **Resposta ao vivo.** O texto aparece enquanto a IA escreve. O botão de enviar vira um botão de parar.
+- **Respostas formatadas.** Títulos, listas, tabelas, tarefas (☑ feita, ☐ a fazer), citações e links aparecem formatados. Cada bloco de código mostra a linguagem e tem o botão **Copiar**. Código largo rola para o lado.
+- **Copiar a resposta.** Quando a resposta termina, o botão **Copiar** embaixo dela copia o texto todo, com a formatação.
+- **Ações agrupadas.** O que a IA faz aparece numa linha só, por exemplo "3 ações: Ver a tela". Clique nela para ver todas.
 - **Conversa separada.** O chat do mascote não é o mesmo do app do Claude. Cada um tem a sua conversa.
 
 ## IA, modelo e inteligência
@@ -274,6 +276,44 @@ Para responder num chat do app do Claude, a IA usa a janela do app: traz a janel
 
 A leitura não pede aprovação. Para desligar, ponha `"chat_history": false` no `config.json`. Veja **[[Segurança e privacidade]]**.
 
+## Dar um nome ao mascote
+
+Cada mascote pode ter o seu nome. Sem nome, ele se chama Gesto.
+
+Escolha um destes caminhos:
+
+- **Ajustes > Nome.** Escreva o nome e pressione `Enter`. Campo vazio volta para Gesto.
+- **Tela vazia.** Clique em **Dar um nome para mim**. A linha some quando o mascote já tem nome.
+- **Pela conversa.** Escreva ou diga "vou te chamar de Eric Jr", "seu nome agora é Bia" ou "mude seu nome para Tobias". O nome muda na hora e a mensagem segue para a IA. O nome precisa começar com letra maiúscula: "vou te chamar de novo" não muda nada.
+- **Sem mouse nem teclado.** Abra o menu de gestos, vá em **Ajustes > Nome** e diga o nome.
+
+O nome aparece no título do painel, no cumprimento, no campo de texto ("Fale com Eric Jr…") e nos pedidos ("Eric Jr quer:"). A IA recebe o nome a cada mensagem e atende por ele. O nome fica em `mascot_name`, no `config.json`. Veja **[[Configuração]]**.
+
+## Avisos de problema
+
+Quando algo dá errado, o painel mostra um aviso no lugar do erro técnico. O aviso tem:
+
+- o rosto do mascote, com a expressão do caso;
+- um título que diz o que houve;
+- uma frase que diz o que fazer;
+- um botão que resolve, quando existe.
+
+| Aviso | Botões |
+| :--- | :--- |
+| Servidores cheios, falha do servidor, rede caiu | **Tentar de novo**: manda a mesma mensagem outra vez, com os anexos. |
+| Limite do plano acabou | **Trocar de modelo**. O aviso diz a hora em que o limite renova, quando a IA informa. |
+| Conversa longa demais | **Compactar** ou **Nova conversa**. |
+| Login do Claude Code vencido | **Entrar de novo**. |
+| Parei para você conferir | **Continuar**. Veja [Tarefas longas](#tarefas-longas). |
+| Microfone não abriu | **Configurações do microfone**. |
+| Atualização não terminou | **Tentar de novo**. |
+
+**Ver detalhes** mostra o erro original, para copiar e mandar para quem dá suporte.
+
+Sem mouse: depois de uma falha, a primeira opção do menu de gestos vira **Tentar de novo**.
+
+Conversas guardadas antes da versão 1.8.0 com "O chat falhou: …" também aparecem como aviso.
+
 ## Login do Claude Code vencido
 
 O chat do Claude usa o login do Claude Code. Esse login tem prazo.
@@ -408,8 +448,54 @@ A IA do chat sabe que roda dentro do mascote, integrada ao Windows. Cada mensage
 | Modo de permissões | A IA sabe se age sozinha ou se pede aprovação. |
 | Mensagem ditada por voz | A IA interpreta pelo sentido e segue, em vez de parar em cada palavra trocada. |
 | Gestos e voz ligados ou desligados | A IA sabe como você está interagindo. |
+| Memória | Os fatos que a IA guardou nas conversas anteriores. Veja **Memória** abaixo. |
 
 Leve o mascote para outra tela (arrastando ou passando a mão aberta) para ele passar a olhar essa tela.
+
+### Como a IA escolhe o caminho
+
+A IA tenta primeiro o caminho mais direto e deixa a tela por último:
+
+1. Linha de comando, API ou arquivo. Por exemplo, `curl` em vez do Postman e `scp` em vez do WinSCP.
+2. As outras conversas guardadas.
+3. Páginas públicas, lidas como texto.
+4. Páginas com login, pelo navegador do Chrome (abaixo).
+5. Abrir programas e endereços direto, sem digitar na barra.
+6. Atalhos de teclado e trazer a janela para a frente.
+7. Captura de tela, clique e digitação.
+
+Ela também olha antes de perguntar, entende "fala com o Gabriel" como pedido para responder, e troca de caminho depois de duas falhas iguais. Ela não digita no próprio mascote: se o foco estiver nele, a digitação é recusada e a IA traz a janela certa antes.
+
+### Navegador do Chrome
+
+No Claude, a IA usa a extensão [Claude in Chrome](https://code.claude.com/docs/en/chrome) para ler e usar páginas no seu Chrome, com as contas já abertas. Ela lê a página como texto, em vez de tirar prints e rolar.
+
+- Ler a página, ver as abas e procurar na página não pedem aprovação. Clicar, digitar e navegar pedem.
+- Precisa da extensão instalada no Chrome e de login num plano pago do Claude.
+- Se a extensão não responder, a IA segue pela tela e avisa.
+- Desligue em **Chat > Navegador do Chrome** ou, pelo menu de gestos, em **Ajustes > Navegador do Chrome**. A chave é `chat_browser`.
+
+### Memória
+
+A IA guarda fatos curtos que valem para as próximas conversas: o navegador que você usa, o que fica em cada monitor, que um servidor exige VPN, o nome de um site salvo, cada correção sua.
+
+- A memória fica em `logs\memoria.md`. É um texto que você pode ler e editar.
+- Cada fato leva a data em que foi guardado. A memória guarda até 60 fatos; os mais antigos saem primeiro.
+- Peça "esqueça que…" ou "o que você lembra de mim?". A IA apaga ou lista os fatos.
+- Senhas, tokens, chaves e números de cartão são recusados.
+
+## Abre como estava
+
+Ao fechar, o mascote guarda como estava. Ao abrir, volta igual:
+
+| O que | Chave |
+| :--- | :--- |
+| Lugar na tela | `mascot_position`. Se aquele monitor não existir mais, ele vai para o canto do monitor principal. |
+| Painel aberto ou só o mascote | `mascot_panel_open` |
+| Gestos ligados | `mascot_gestures_on` |
+| Câmera no painel | `gesture_show_preview` |
+
+A IA, o modelo, a inteligência, as permissões, a voz, o modo conversa, o tamanho e o nome também ficam guardados.
 
 ## Tamanho da interface
 

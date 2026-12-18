@@ -18,6 +18,7 @@ Para registrar o servidor, veja **[[Instalação]]**.
 | ✋ Gestos | `gestures_start`, `gestures_stop`, `gestures_status`, `gestures_wait`, `gesture_ask` | Ligar os gestos, ler a pose da mão, esperar um gesto e perguntar por gesto. |
 | 🧡 Mascote | `mascot_show` | Mostrar o mascote, com um recado opcional. |
 | 💬 Conversas | `chats_list`, `chats_read`, `chats_search` | Listar, ler e pesquisar as outras conversas deste computador: as do mascote e as sessões do Claude Code. Só leitura. |
+| 🧠 Memória | `memory_save`, `memory_list`, `memory_forget` | Guardar, listar e apagar fatos curtos sobre você e o seu computador, em `logs\memoria.md`. Recusa senhas e tokens. |
 | 🛑 Controle | `control_status`, `wait` | Ver se o controle está pausado, a versão instalada e se há versão nova. Esperar. |
 
 ## Conversas

@@ -159,7 +159,17 @@ Se a versão já é mais nova:
 </details>
 
 <details>
-<summary><b>"O chat falhou"</b></summary>
+<summary><b>Um aviso de problema apareceu no painel</b></summary>
+
+Leia o título e a frase do aviso: eles dizem o que houve e o que fazer. Use o botão do aviso, como **Tentar de novo** ou **Compactar**. Veja a tabela em **[[Mascote]]**, em "Avisos de problema".
+
+Se o aviso não resolver, clique em **Ver detalhes** e copie o erro original. Ele também fica em `logs\companion.log`.
+</details>
+
+<details>
+<summary><b>"O chat falhou" (versões até a 1.7.0)</b></summary>
+
+Nas versões até a 1.7.0, os erros apareciam como "O chat falhou: …", às vezes com um texto técnico em JSON. Atualize o mascote: a versão 1.8.0 mostra um aviso legível.
 
 O chat usa o login do Claude Code.
 

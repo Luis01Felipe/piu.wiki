@@ -19,14 +19,19 @@ Para usar outro arquivo, aponte a variável de ambiente `CLAUDE_GESTURE_CONFIG` 
 | Chave | Padrão | Descrição |
 | :--- | :--- | :--- |
 | `mascot_enabled` | `true` | Usa o mascote como janela dos gestos. Com `false`, usa uma janela simples de preview. |
+| `mascot_name` | `""` | O nome do seu mascote, com até 24 letras. Aparece no painel e a IA atende por ele. Vazio usa "Gesto". Veja **[[Mascote]]**. |
 | `mascot_model` | `""` | Modelo do chat do mascote. Vazio usa o padrão do Claude Code. |
 | `mascot_speak_replies` | `true` | O mascote lê as respostas em voz alta. |
 | `chat_auto` | `false` | Modo automático: a IA age sem pedir aprovação a cada passo. Veja **[[Mascote]]**. |
+| `chat_browser` | `true` | No Claude, a IA usa o navegador da extensão Claude in Chrome. Veja **[[Mascote]]**. |
 | `chat_max_steps` | `250` | Passos que a IA dá por mensagem antes de parar para você conferir. "Continue" segue de onde parou. `0` tira o limite. |
 | `chat_history` | `true` | A IA pode ler as outras conversas deste computador: as do mascote e as sessões do Claude Code. `false` desliga as ferramentas `chats_list`, `chats_read` e `chats_search`. |
 | `mascot_scale` | `1.0` | Tamanho da interface, de 0.8 a 1.6. |
 | `mascot_panel_width` | `400` | Largura do painel, em pixels na escala 1. |
 | `mascot_panel_height` | `620` | Altura do painel, em pixels na escala 1. |
+| `mascot_position` | `[]` | Onde o mascote estava ao fechar: o canto de baixo, à direita, em pixels da área de trabalho. Vazio usa o canto do monitor principal. |
+| `mascot_panel_open` | `true` | O painel estava aberto ao fechar. Com `false`, abre só o mascote. |
+| `mascot_gestures_on` | `false` | Os gestos estavam ligados ao fechar. Com `true`, ligam ao abrir. |
 | `mascot_gesture_commands` | `{"rock": "mic", "pinky": "chat"}` | Pose segurada e o comando que ela dispara: `mic`, `chat`, `mascot`, `annotate`, `capture` ou `talk` (liga e desliga o modo conversa). `{}` desliga. |
 | `mascot_gesture_menu` | `true` | A mão aberta parada abre o menu de gestos. Veja **[[Gestos]]**. |
 | `auto_update` | `true` | Ao abrir, o mascote confere a release mais recente no GitHub e se atualiza. Veja **[[Instalação]]**. |
