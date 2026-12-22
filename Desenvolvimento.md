@@ -135,9 +135,15 @@ As instalações só se atualizam quando existe uma **release** no GitHub. Um co
 gh release create vX.Y.Z --target main --title "Piu X.Y.Z" --generate-notes
 ```
 
+Como o atualizador descobre a versão nova:
+
+- Numa pasta clonada, ele lê as etiquetas com `git ls-remote`, usando o login que o git já tem no GitHub. Assim, o repositório pode ser privado.
+- Sem o git, ou se o git falhar, ele consulta a API do GitHub sem login. Essa consulta só enxerga repositório público.
+- Quando o repositório é privado e a API não o vê, a conferência avisa o motivo. Ela não diz "Você já tem a versão mais recente".
+
 Regras que o atualizador segue:
 
-- Só instala release publicada. Rascunho e pré-lançamento são ignorados.
+- Só instala release publicada. Rascunho e pré-lançamento são ignorados. Pelo git, a release é a etiqueta `vX.Y.Z`: rascunho não cria etiqueta, e pré-lançamento precisa de sufixo (`v1.4.0-rc1`).
 - A etiqueta precisa ser uma versão simples (`v1.4.0`). O número do código precisa ser igual ou maior que o da etiqueta.
 - Numa pasta clonada, só avança (`git merge --ff-only`). A etiqueta precisa descender do commit instalado: não reescreva o histórico da `main`.
 - Numa pasta sem `.git`, baixa o zip da release e troca os arquivos.
@@ -145,6 +151,8 @@ Regras que o atualizador segue:
 Uma cópia de desenvolvimento (com mudanças locais ou commits próprios) nunca é atualizada sozinha.
 
 Quando o repositório muda de nome, o GitHub redireciona o endereço antigo. O atualizador pergunta ao GitHub o nome atual do repositório do `origin`: se for o `REPO`, aceita a pasta e troca o `origin` pelo endereço novo. O código não guarda nomes antigos.
+
+Se o repositório é privado, a API não responde sem login. Então o git compara os dois endereços: se o antigo e o do `REPO` servem as mesmas referências, incluindo as dos pull requests, que só o repositório original tem, a pasta é aceita.
 
 Pelo mesmo motivo, os atalhos e o registro do servidor são achados pela pasta da instalação, não pelo nome:
 

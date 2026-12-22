@@ -120,6 +120,22 @@ Na 1.12 o pacote e o servidor MCP passaram a se chamar `piu`. Ao abrir, o mascot
 
 Se o mascote não abrir sozinho depois de atualizar, abra uma vez pelo `mascote.cmd`, na pasta do projeto. Ou rode `.\instalar.cmd`.
 
+**Repositório privado**
+
+Desde a 1.12.1, uma pasta clonada com o git lê as versões pelo próprio git, com o seu login no GitHub. Assim ela se atualiza mesmo com o repositório privado.
+
+A versão 1.12.0 e as anteriores só consultam o GitHub sem login. Com o repositório privado, elas não enxergam a versão nova. Atualize essas instalações uma vez, à mão, na pasta do projeto:
+
+```powershell
+git pull
+```
+
+```powershell
+.\instalar.cmd
+```
+
+Uma pasta baixada como zip, sem o git, não consegue ver as versões de um repositório privado. Clone a pasta com o git para ela se atualizar.
+
 **Atualizar sem o mascote**
 
 Dê dois cliques em `atualizar.cmd`, na pasta do projeto. Ou rode:
@@ -142,6 +158,7 @@ Desligue **Ajustes > Atualizar sozinho**, ou use `"auto_update": false` no `conf
 
 - A pasta tem mudanças locais no código, ou commits próprios. É uma cópia de desenvolvimento, e o mascote nunca a sobrescreve.
 - A pasta foi clonada de outro repositório. Uma pasta clonada com um nome antigo deste repositório continua se atualizando: o GitHub diz o nome atual.
+- O repositório é privado e a pasta não usa o git, ou o git não tem o seu login no GitHub.
 - O `uv` ou o `git` não está no PATH.
 
 Nesses casos o mascote avisa o motivo no painel. Se a atualização das dependências falhar, os arquivos voltam para a versão anterior.

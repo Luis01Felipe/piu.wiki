@@ -112,7 +112,8 @@ Este projeto não é feito nem mantido pela Anthropic. Ele usa o Claude pelo seu
 
 ## Atualização automática
 
-- Ao abrir, e a cada 6 horas, o mascote consulta `api.github.com` para saber a release mais recente. A consulta não leva nenhum dado seu.
+- Ao abrir, e a cada 6 horas, o mascote confere a release mais recente. Numa pasta clonada, a consulta é feita pelo `git ls-remote`, com o login que o git já tem no GitHub. Sem o git, ela vai a `api.github.com`, sem login. O mascote nunca lê, guarda nem mostra a sua senha ou o seu token: quem cuida deles é o git.
+- A conferência nunca abre janela de login. Sem login guardado, ela só falha e avisa o motivo.
 - A atualização instala código do repositório `Luis01Felipe/piu`. Uma pasta clonada com um nome antigo dele é reconhecida pela resposta do GitHub. Só releases publicadas são aceitas, e uma pasta clonada de outro lugar não é atualizada.
 - O mascote nunca sobrescreve mudanças locais no código.
 - Para não consultar o GitHub sozinho, desligue **Ajustes > Atualizar sozinho** ou use `"auto_update": false`.

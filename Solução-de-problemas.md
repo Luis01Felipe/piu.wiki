@@ -369,6 +369,7 @@ O servidor não abriu. O motivo aparece na linha dele. Confira se o programa do 
 - "Esta pasta tem mudanças locais no código": o mascote não sobrescreve uma cópia alterada. Desfaça as mudanças, ou atualize com `git pull` e `instalar.cmd`.
 - "O uv não está no PATH" ou "o git não está no PATH": instale o que falta e abra o mascote de novo.
 - Sem internet, a conferência fica em silêncio e é refeita na próxima abertura.
+- "O repositório é privado": a pasta precisa ter sido clonada com o git, e o git precisa ter o seu login no GitHub. Confira com `git fetch` na pasta do projeto. Na versão 1.12.0 ou anterior, atualize uma vez com `git pull` e `.\instalar.cmd`.
 - O que foi feito fica em `logs\update.log`.
 </details>
 
