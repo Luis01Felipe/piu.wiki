@@ -39,7 +39,7 @@ O projeto tem duas peças. Elas funcionam juntas ou separadas.
 | Peça | O que faz |
 | :--- | :--- |
 | 🧡 **Mascote** | Janela com chat próprio, microfone, voz, marcações na tela, histórico de conversas e o painel dos gestos. |
-| 🔌 **Servidor MCP `piu`** | Dá ao app do Claude e ao Claude Code 34 ferramentas: tela, mouse, teclado, janelas, processos, webcam, voz, gestos e leitura das outras conversas. |
+| 🔌 **Servidor MCP `piu`** | Dá ao app do Claude e ao Claude Code 43 ferramentas: tela, mouse, teclado, janelas, arquivos, processos, webcam, voz, gestos e leitura das outras conversas. Vem com seis skills. |
 
 ## Destaques
 
@@ -51,6 +51,9 @@ O projeto tem duas peças. Elas funcionam juntas ou separadas.
 | 🗣️ **Modo conversa** | Fale e ouça em sequência, sem tocar em nada. Fale por cima da voz para interromper. A conversa curta vai para um modelo mais rápido. |
 | ✏️ **Apontar na tela** | Marque regiões da tela e comente cada uma. Ou selecione um texto em qualquer programa e mande para o chat. |
 | 🖱️ **Agir no computador** | O Claude vê a tela, clica, digita, abre programas, roda comandos e edita arquivos. |
+| ⏩ **Ações em sequência** | A IA planeja e manda vários passos de uma vez. Cada passo espera o botão ou o campo aparecer. |
+| 🎯 **Volta ao campo certo** | Clique em outra janela enquanto a IA pensa. Antes de digitar, ela volta ao campo certo. Se não conseguir voltar, não digita. |
+| 📚 **Skills incluídas** | Seis skills ensinam a IA a trabalhar no Windows. Elas chegam junto com as ferramentas, na instalação. |
 | ✋ **Gestos** | Comandam só o mascote, nunca o mouse. Moldura com as duas mãos abre a marcação da tela: você escolhe a região e dita o comentário sem mouse nem teclado. Passar a mão aberta leva o mascote para a outra tela. A mão aberta parada abre o menu de gestos, em que os dedos escolhem a opção. Responda ao Claude com joinha ou polegar para baixo, ou com 1 ou 2 dedos numa escolha entre duas opções. |
 | ⚡ **Modo automático** | A IA age sem perguntar a cada passo. O que é arriscado é barrado ou ainda pede a sua confirmação. |
 | 🔄 **Atualização automática** | Ao abrir, o mascote confere as releases do GitHub, instala a versão nova e reabre. O servidor MCP é atualizado junto. |
@@ -91,10 +94,10 @@ Requisitos, registro no app do Claude e detalhes estão em **[[Instalação]]**.
 
 | Página | Conteúdo |
 | :--- | :--- |
-| 📦 **[[Instalação]]** | Requisitos, instalador e registro no app do Claude e no Claude Code. |
+| 📦 **[[Instalação]]** | Requisitos, instalador, plugin do Claude Code e registro no app do Claude. |
 | 🧡 **[[Mascote]]** | Chat, voz, marcações, conversas, tamanho da interface e aprovações. |
 | ✋ **[[Gestos]]** | Tabela de gestos e dicas de uso. |
-| 🔌 **[[Ferramentas MCP]]** | As 34 ferramentas e como o Claude as usa. |
+| 🔌 **[[Ferramentas MCP]]** | As 43 ferramentas, as sequências, as skills e como o Claude as usa. |
 | ⚙️ **[[Configuração]]** | Todas as chaves do `config.json`. |
 | 🔒 **[[Segurança e privacidade]]** | O que sai da máquina, o que fica e como parar o Claude. |
 | 🩺 **[[Solução de problemas]]** | Os problemas mais comuns e como resolver. |

@@ -97,6 +97,8 @@ A IA também usa uma skill sozinha, sem o `/`. Quando a sua mensagem bate com a 
 
 No painel, a ação aparece como **Usar a skill** seguida do nome. O que a skill mandar fazer segue o modo de permissões: no modo **perguntar antes**, cada comando ainda pede a sua aprovação.
 
+O Piu já vem com seis skills sobre o Windows: controlar o computador, entender a tela, abrir programas, achar arquivos, mensagens e a própria instalação. A lista está em **[[Ferramentas MCP]]**.
+
 Uma skill criada com o mascote aberto pode não aparecer. Use `/reload-skills`, ou feche e abra o mascote.
 
 ## Voz
@@ -443,6 +445,8 @@ Em cada pedido você escolhe:
 
 Com os gestos ligados, você também responde com a mão: joinha permite, polegar para baixo nega.
 
+Quando a IA manda vários passos de uma vez, o pedido mostra a lista inteira, um passo por linha. Se a lista for longa, role para ler tudo. O **Permitir** vale para todos os passos dela.
+
 Quem decide se um comando "só consulta" é o Claude Code. Leia o comando antes de permitir.
 
 ## Perguntas da IA
@@ -554,10 +558,16 @@ A IA tenta primeiro o caminho mais direto e deixa a tela por último:
 3. Páginas públicas, lidas como texto.
 4. Páginas com login, pelo navegador do Chrome (abaixo).
 5. Abrir programas e endereços direto, sem digitar na barra.
-6. Atalhos de teclado e trazer a janela para a frente.
-7. Captura de tela, clique e digitação.
+6. Botões, campos e textos pelo nome, em sequência numa chamada só.
+7. Captura de tela e clique por coordenada, quando o programa não informa os nomes.
 
 Ela também olha antes de perguntar, entende "fala com o Gabriel" como pedido para responder, e troca de caminho depois de duas falhas iguais. Ela não digita no próprio mascote: se o foco estiver nele, a digitação é recusada e a IA traz a janela certa antes.
+
+### Você continua usando o computador
+
+Você pode clicar em outra janela enquanto a IA pensa. Antes de digitar, ela confere o campo, volta a ele e depois devolve a sua janela. Se não conseguir voltar, ela não digita e olha a tela de novo.
+
+Se vocês dois digitarem ao mesmo tempo, espere a IA terminar o passo. Para interromper, use `Ctrl+Alt+F12`.
 
 ### Navegador do Chrome
 

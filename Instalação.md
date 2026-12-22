@@ -28,7 +28,9 @@ git clone https://github.com/Luis01Felipe/piu.git
 cd piu
 ```
 
-Escolha uma pasta definitiva. O registro no app do Claude aponta para ela.
+Escolha uma pasta definitiva. O registro no Claude aponta para ela.
+
+Já usa o Claude Code? Peça a ele: "instale o Piu de https://github.com/Luis01Felipe/piu". Ele segue os passos desta página.
 
 ## Passo 2: rode o instalador
 
@@ -36,14 +38,15 @@ Escolha uma pasta definitiva. O registro no app do Claude aponta para ela.
 .\instalar.cmd
 ```
 
-O instalador faz quatro coisas:
+O instalador faz cinco coisas:
 
 1. Cria o ambiente em `.venv` com Python 3.12.
 2. Instala as dependências nas versões do `uv.lock`.
 3. Baixa o modelo de voz (Whisper `small`, cerca de 480 MB) para `models\whisper-small`.
 4. Roda uma verificação rápida.
+5. Registra o Piu como plugin do Claude Code, com as ferramentas e as skills.
 
-Fora da pasta do projeto, ele cria só dois atalhos: um no menu Iniciar e um na área de trabalho. Para não criar, rode `powershell -ExecutionPolicy Bypass -File scripts\install.ps1 -SemAtalhos`. No final, mostra a entrada pronta para o passo 4.
+Fora da pasta do projeto, ele cria dois atalhos (menu Iniciar e área de trabalho) e registra o plugin na sua conta do Claude Code. No final, mostra a entrada pronta para o passo 4.
 
 Opções:
 
@@ -51,6 +54,8 @@ Opções:
 | :--- | :--- |
 | `-SemVoz` | Não baixa o modelo de voz agora. Ele é baixado no primeiro uso do microfone. |
 | `-SemTestes` | Pula a verificação rápida. |
+| `-SemAtalhos` | Não cria os atalhos. |
+| `-SemPlugin` | Não registra o plugin no Claude Code. |
 
 Exemplo:
 
@@ -68,13 +73,29 @@ Para remover os atalhos, rode na pasta do projeto: `.venv\Scripts\python.exe -m 
 
 Ele já funciona sozinho, sem o app do Claude aberto. Veja **[[Mascote]]**.
 
-## Passo 4: registre o servidor MCP (opcional)
+## Passo 4: use no Claude (opcional)
 
-Faça este passo se quiser que o app do Claude ou o Claude Code também usem as ferramentas (tela, mouse, teclado, gestos).
+### No Claude Code e na aba Code do app do Claude
 
-Registre em um lugar só. Duas instâncias ao mesmo tempo disputam a webcam e os atalhos globais.
+O instalador já registrou o plugin. Feche e abra o Claude: as 43 ferramentas e as seis skills aparecem juntas.
 
-### No app desktop do Claude
+Para conferir:
+
+```powershell
+.venv\Scripts\python.exe -m piu.plugin status
+```
+
+Para registrar depois, se você usou `-SemPlugin`:
+
+```powershell
+.venv\Scripts\python.exe -m piu.plugin install
+```
+
+Se você já tinha registrado o servidor à mão, o instalador ajusta essa entrada. As ferramentas não aparecem em dobro.
+
+### Na aba Chat do app do Claude
+
+A aba Chat não lê os plugins do Claude Code. Registre o servidor:
 
 1. Abra **Configurações > Desenvolvedor > Editar configuração**. O app abre o arquivo `claude_desktop_config.json`.
 2. Adicione a entrada abaixo dentro de `mcpServers`. Troque o caminho pela pasta onde você clonou o projeto. O instalador mostra a entrada com o caminho certo.
@@ -93,13 +114,7 @@ Registre em um lugar só. Duas instâncias ao mesmo tempo disputam a webcam e os
 
 Se o arquivo já tiver outras chaves, mantenha todas. Altere só `mcpServers`.
 
-### No Claude Code (terminal)
-
-O Claude Code não lê o arquivo do app desktop. Registre assim, trocando o caminho:
-
-```powershell
-claude mcp add --transport stdio --scope user piu -- "C:\caminho\para\piu\.venv\Scripts\python.exe" -m piu
-```
+Na aba Chat, a IA lê as skills pela ferramenta `guide`.
 
 ## Atualizar
 
@@ -113,6 +128,10 @@ O mascote se atualiza sozinho. Ao abrir, ele confere a release mais recente no G
 Leva de alguns segundos a alguns minutos. O servidor MCP e os atalhos usam a mesma pasta e passam a usar a versão nova. Reinicie o app do Claude para ele carregar o servidor atualizado.
 
 O seu `config.json`, os registros, as conversas e o modelo de voz não são alterados.
+
+**Vindo da versão 1.13 ou anterior**
+
+Na 1.14 o Piu passou a ser também um plugin do Claude Code. Se o servidor desta pasta já estava registrado no Claude, o mascote registra o plugin sozinho, uma vez, ao abrir. Depois, feche e abra o Claude para as skills aparecerem. Se você remover o plugin, ele não volta sozinho.
 
 **Vindo da versão 1.11 ou anterior**
 
@@ -166,7 +185,8 @@ Nesses casos o mascote avisa o motivo no painel. Se a atualização das dependê
 ## Desinstalar
 
 1. Feche o mascote (botão `✕`).
-2. Remova a entrada `piu` do `claude_desktop_config.json`, ou rode `claude mcp remove piu` no terminal.
-3. Apague a pasta do projeto. As conversas guardadas ficam nela, em `logs\chats`.
+2. Remova o plugin do Claude Code: `.venv\Scripts\python.exe -m piu.plugin uninstall`, na pasta do projeto.
+3. Remova a entrada `piu` do `claude_desktop_config.json`, se você a adicionou.
+4. Apague a pasta do projeto. As conversas guardadas ficam nela, em `logs\chats`.
 
 Algo deu errado? Veja **[[Solução de problemas]]**.

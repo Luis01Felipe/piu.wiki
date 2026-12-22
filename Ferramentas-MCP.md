@@ -1,6 +1,6 @@
 # Ferramentas MCP
 
-O servidor `piu` dá 34 ferramentas ao app do Claude e ao Claude Code. O chat do mascote usa as mesmas ferramentas.
+O servidor `piu` dá 43 ferramentas ao app do Claude e ao Claude Code. O chat do mascote usa as mesmas ferramentas.
 
 Para registrar o servidor, veja **[[Instalação]]**.
 
@@ -8,10 +8,14 @@ Para registrar o servidor, veja **[[Instalação]]**.
 
 | Grupo | Ferramentas | Para quê |
 | :--- | :--- | :--- |
+| ⏩ Sequência | `run_steps` | Executar até 40 passos numa chamada só. É o jeito mais rápido. |
+| 🔎 Elementos e textos | `screen_find`, `screen_read`, `wait_for` | Achar botões e campos pelo nome, ler a janela como texto e esperar algo aparecer ou sumir. |
 | 🖥️ Tela | `screenshot`, `screen_zoom`, `screen_info` | Capturar a tela, ampliar uma região e listar os monitores. |
-| 🖱️ Mouse | `mouse_move`, `mouse_click`, `mouse_drag`, `mouse_scroll`, `cursor_position` | Mover, clicar, arrastar, rolar e saber onde está o cursor. |
-| ⌨️ Teclado | `type_text`, `press_keys`, `clipboard_get`, `clipboard_set` | Digitar (com acentos), usar atalhos e a área de transferência. |
+| 🖱️ Mouse | `mouse_move`, `mouse_click`, `mouse_drag`, `mouse_scroll`, `cursor_position` | Mover, clicar (num elemento pelo nome ou num ponto), arrastar, rolar e saber onde está o cursor. |
+| ⌨️ Teclado | `type_text`, `press_keys`, `clipboard_get`, `clipboard_set` | Digitar (com acentos) num campo pelo nome, usar atalhos e a área de transferência. |
 | 🪟 Janelas e programas | `window_list`, `window_focus`, `window_action`, `app_launch` | Listar, focar, minimizar, maximizar e fechar janelas. Abrir programas. |
+| 📁 Arquivos | `file_search` | Achar arquivos e pastas pelo nome, tipo ou conteúdo, dos mais recentes para os mais antigos. |
+| 📚 Guias | `guide` | Ler as skills do Piu. Serve para as IAs que não carregam skills. |
 | ⚙️ Sistema | `process_list`, `process_kill`, `system_info` | Listar e encerrar processos. Informações da máquina. |
 | 📷 Câmera | `camera_snapshot` | Tirar uma foto pela webcam. |
 | 🔊 Voz | `speak`, `speech_stop`, `speech_voices` | Falar em voz alta com as vozes do Windows. |
@@ -20,6 +24,61 @@ Para registrar o servidor, veja **[[Instalação]]**.
 | 💬 Conversas | `chats_list`, `chats_read`, `chats_search` | Listar, ler e pesquisar as outras conversas deste computador: as do mascote e as sessões do Claude Code. Só leitura. |
 | 🧠 Memória | `memory_save`, `memory_list`, `memory_forget` | Guardar, listar e apagar fatos curtos sobre você e o seu computador, em `logs\memoria.md`. Recusa senhas e tokens. |
 | 🛑 Controle | `control_status`, `wait` | Ver se o controle está pausado, a versão instalada e se há versão nova. Esperar. |
+
+## Sequências
+
+Com uma ação por vez, a IA age, olha, pensa e age de novo. Com `run_steps`, ela planeja e manda os passos juntos:
+
+```json
+[
+  {"do": "focus", "window": "Cadastro"},
+  {"do": "type", "into": "campo Nome", "text": "Manjericão"},
+  {"do": "type", "into": "campo Quantidade", "text": "12"},
+  {"do": "click", "on": "botão Salvar"},
+  {"do": "wait_for", "text": "Salvo com sucesso"}
+]
+```
+
+| Passo | O que faz |
+| :--- | :--- |
+| `focus`, `open` | Traz uma janela para a frente. Abre um programa, arquivo, pasta ou site. |
+| `click`, `type`, `keys` | Clica, digita num campo e usa atalhos. |
+| `scroll`, `drag`, `move` | Rola, arrasta e move o mouse. |
+| `wait_for`, `wait` | Espera um texto ou uma janela. Espera um tempo fixo. |
+| `read`, `screenshot` | Lê a janela como texto. Captura a tela. |
+
+Regras da sequência:
+
+- **Espera o elemento.** Cada passo espera o botão ou o campo aparecer, por até 6 segundos.
+- **Espera o programa.** Se a janela mostra "Salvando…", "Carregando…" ou parecido, o próximo clique espera terminar, por até 10 segundos.
+- **Para no primeiro problema.** O resultado diz o que foi feito, o que falhou e o que ficou de fora.
+- **Pede uma aprovação só.** O pedido no mascote mostra todos os passos, um por linha.
+
+## Volta ao campo certo
+
+A IA pode levar alguns segundos entre clicar num campo e digitar. Nesse tempo, você pode clicar em outra janela. Antes de digitar, o servidor faz o seguinte:
+
+1. Confere se o cursor de texto continua no campo certo.
+2. Se você mudou de janela, volta ao campo.
+3. Digita.
+4. Devolve a janela em que você estava.
+
+Se não conseguir voltar, ele não digita e avisa a IA. A mesma conferência vale para os atalhos de teclado.
+
+## Skills
+
+As skills vêm com o Piu. No Claude Code, na aba Code do app do Claude e no mascote, a IA carrega sozinha a skill do assunto.
+
+| Skill | O que ensina |
+| :--- | :--- |
+| `controlar-o-windows` | Planejar, mandar a sequência inteira e digitar no campo certo. |
+| `entender-a-tela` | Descobrir de que tela, janela ou aba você está falando. |
+| `abrir-programas` | Abrir, reaproveitar e fechar programas, pela interface ou pelo terminal. |
+| `achar-arquivos` | Achar arquivos pelo nome, tipo, data ou conteúdo. |
+| `mensagens-e-chats` | Ler e enviar mensagens sem errar a pessoa. |
+| `instalar-o-piu` | Instalar, atualizar e consertar o próprio Piu. |
+
+Nos outros programas, a IA lê o mesmo conteúdo com a ferramenta `guide` ou pelos recursos MCP `skill://piu/…`.
 
 ## Conversas
 
@@ -43,10 +102,11 @@ Para desligar, ponha `"chat_history": false` no `config.json`. Veja **[[Configur
 
 ## Como o Claude usa
 
-- **Ver antes de agir.** O Claude captura a tela antes de clicar. As coordenadas das ferramentas de mouse são pixels da última captura. O servidor converte para o monitor certo.
+- **Planejar antes de agir.** O Claude lê a janela, monta a sequência e manda os passos juntos.
+- **Nome antes de coordenada.** Ele procura o botão ou o campo pelo nome. Se o programa não informa os nomes, ele captura a tela e clica por coordenada. As coordenadas são pixels da última captura, e o servidor converte para o monitor certo.
 - **Vários monitores.** `screen_info` lista todos e marca o monitor em que o mascote está. `screenshot` escolhe um pelo índice. Sem índice, captura o primário. No chat do mascote, captura a tela em que o mascote está.
 - **Cursor visível.** As capturas marcam o cursor com um anel rosa.
-- **Conferir o resultado.** Depois de agir, o Claude captura de novo para ver o que aconteceu.
+- **Conferir o resultado.** Depois de agir, o Claude lê a janela ou captura de novo para ver o que aconteceu.
 - **Gestos são do mascote.** Os gestos não movem o mouse. `gestures_wait` avisa o Claude de quatro eventos: `pose` (pose segurada), `palm` (mão aberta parada, que abre o menu de gestos no mascote), `frame` (moldura com as duas mãos, que abre a marcação da tela no mascote) e `swipe` (mão passando para um lado).
 
 ## Exemplos de pedidos
@@ -59,6 +119,7 @@ Para desligar, ponha `"chat_history": false` no `config.json`. Veja **[[Configur
 ## Limites
 
 - **Só Windows.** Mouse, teclado e janelas usam recursos do Windows.
+- **Programas sem nomes na interface.** Alguns jogos e programas antigos não informam botões e campos ao Windows. Neles, a IA usa a captura de tela.
 - **Janelas protegidas.** A entrada simulada não chega a janelas de administrador, ao prompt do UAC nem à tela de bloqueio.
 - **Processos protegidos.** `process_kill` recusa processos críticos do Windows e o próprio app que hospeda o servidor.
 - **Pausa.** Com o controle pausado (`Ctrl+Alt+F12`), toda ferramenta de mouse e teclado falha na hora e o Claude é instruído a parar.

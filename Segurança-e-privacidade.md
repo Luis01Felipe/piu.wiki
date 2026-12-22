@@ -9,6 +9,8 @@ Tudo o que entra numa conversa é enviado ao serviço da IA em uso: a Anthropic 
 | Dado | Quando sai |
 | :--- | :--- |
 | Capturas de tela | Sempre que o Claude olha a tela. |
+| Texto das janelas | Quando o Claude lê uma janela (`screen_read`) ou procura botões e campos (`screen_find`). Vai o texto visível e o que está preenchido nos campos. |
+| Nomes e caminhos de arquivos | Quando o Claude procura um arquivo (`file_search`). |
 | Fotos da webcam | Só quando o Claude pede uma foto (`camera_snapshot`). |
 | Arquivos e saídas de comandos | Quando o Claude lê um arquivo ou roda um comando. |
 | Marcações da tela e texto selecionado | Quando você envia. |
@@ -26,6 +28,7 @@ Tudo o que entra numa conversa é enviado ao serviço da IA em uso: a Anthropic 
 | :--- | :--- |
 | Vídeo da câmera | Processado em memória pelo MediaPipe. Não é gravado nem enviado. |
 | Áudio do microfone | Transcrito em memória pelo Whisper. Não é gravado nem enviado. Só o texto vai para a conversa. No modo conversa, o microfone fica aberto enquanto o mascote fala, para perceber a interrupção. Esse áudio também fica só em memória. Com **Ouvir "Oi Piu"** ligado, o microfone fica aberto o tempo todo: só o começo de cada fala, menos de 2 segundos, é transcrito para conferir se é a chamada, e o resto é descartado. O ajuste vem desligado. |
+| Uso do mouse e do teclado | Só em memória, enquanto o servidor está aberto: o instante do último clique e da última tecla, para a IA saber se você mudou de janela. As teclas não são lidas. Nada é gravado nem enviado. |
 | Tempos das falas | `logs\latency.jsonl`. Só números: quanto demorou cada etapa. Nada do que foi dito é gravado. |
 | Conversas do mascote | `logs\chats`, sem criptografia. Inclui a captura de cada marcação de tela. |
 | Registro de ações | `logs\actions.jsonl`. O texto digitado não é gravado, só o tamanho. |
@@ -52,7 +55,7 @@ No chat do mascote, o Claude age sem perguntar só no que é consulta: ver a tel
 
 Todo o resto pede a sua aprovação: comandos que alteram algo, edição de arquivos, cliques, digitação, área de transferência, webcam, abrir programas e encerrar processos.
 
-- Leia o pedido antes de permitir.
+- Leia o pedido antes de permitir. Uma sequência de passos pede uma aprovação só, e o pedido mostra todos os passos.
 - Use **Sempre** com cuidado. Ele libera aquela ferramenta até o fim da conversa.
 - Quem classifica um comando como "só consulta" é o Claude Code.
 
@@ -66,7 +69,7 @@ O modo automático vem desligado. Ligado em **Permissões**, no botão do modelo
 - **Recomendação.** Não use o modo automático com dados de clientes, contratos ou arquivos sem cópia. Siga a política de segurança da informação da sua empresa.
 - **Pausa.** `Ctrl+Alt+F12` continua valendo e para a IA na hora.
 
-No app do Claude, a aprovação de cada ferramenta é feita pelo próprio app. Evite marcar "permitir sempre" nas que agem: `mouse_click`, `type_text`, `press_keys`, `process_kill`, `window_action` e `app_launch`.
+No app do Claude, a aprovação de cada ferramenta é feita pelo próprio app. Evite marcar "permitir sempre" nas que agem: `run_steps`, `mouse_click`, `type_text`, `press_keys`, `process_kill`, `window_action` e `app_launch`.
 
 ### Pausa imediata
 
@@ -81,6 +84,7 @@ Os gestos de mão não movem o mouse nem digitam: comandam só o mascote. Quando
 ## Proteções do sistema
 
 - **Senhas.** O Claude é instruído a não digitar senhas nem dados de pagamento. Digite você.
+- **Campo certo.** Antes de digitar, o servidor confere a janela e o campo. Sem conseguir voltar ao lugar certo, ele não digita.
 - **Processos protegidos.** `process_kill` recusa processos críticos do Windows e o próprio app que hospeda o servidor.
 - **Janelas protegidas.** A entrada simulada não chega a janelas de administrador, ao prompt do UAC nem à tela de bloqueio. É um limite do Windows.
 - **Canal local.** O mascote e os servidores conversam por um named pipe local, com uma chave gerada a cada abertura.
@@ -94,7 +98,7 @@ Os gestos de mão não movem o mouse nem digitam: comandam só o mascote. Quando
 - Um servidor com endereço na internet recebe o que a IA mandar para ele. Com o Ollama e o LM Studio, a conversa fica na sua máquina, mas o que passa por um servidor remoto sai dela.
 - Os servidores dos outros programas vêm desligados. Nada roda até você ligar.
 
-Os servidores encontrados no Claude Code (`~/.claude.json`), no app do Claude (`claude_desktop_config.json`) e no LM Studio (`~/.lmstudio/mcp.json`) são só lidos. O mascote nunca altera esses arquivos.
+Os servidores encontrados no Claude Code (`~/.claude.json`), no app do Claude (`claude_desktop_config.json`) e no LM Studio (`~/.lmstudio/mcp.json`) são só lidos. Nesses arquivos, o mascote altera só a entrada do próprio Piu, para corrigir o nome ou o caminho.
 
 ## Riscos que continuam existindo
 

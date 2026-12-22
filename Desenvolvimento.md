@@ -32,6 +32,14 @@ flowchart LR
 | Arquivo | Responsabilidade |
 | :--- | :--- |
 | `server.py` | Ferramentas MCP e instruções para o Claude. |
+| `control.py` | Ações no Windows: janela, clique, digitação, leitura e a execução das sequências (`run`). |
+| `steps.py` | Os passos de uma sequência: formato, nomes aceitos, resumo para a aprovação e o que é só consulta. |
+| `focus.py` | O foco do teclado: onde a IA estava digitando (`Anchor`), se o usuário mexeu (`UserWatch`), como voltar (`claim`) e como devolver a janela dele (`give_back`). |
+| `finder.py` | Procura de janelas, programas, elementos e arquivos pelo nome, com notas de semelhança. |
+| `uia.py` | Leitura da interface do Windows pela UI Automation: botões, campos e textos. |
+| `forgive.py` | Aceita pequenas trocas de nome nos argumentos das ferramentas, em vez de gastar uma ida e volta com o erro. |
+| `guides.py` | As skills de `plugin\skills` como guias, na ferramenta `guide` e nos recursos MCP. |
+| `plugin.py`, `registration.py` | Registro do plugin no Claude Code e das entradas do servidor nos outros programas. |
 | `companion.py` | Janela do mascote: painel, chat, aprovações, menus. |
 | `chat.py` | Sessão de chat pelo Agent SDK, permissões e retomada de conversas. |
 | `chats.py` | Conversas guardadas em `logs\chats`. |
@@ -53,6 +61,22 @@ flowchart LR
 | `speech.py` | Voz pelas vozes do Windows (SAPI), com fila de frases, pausa e retomada. |
 | `config.py` | Padrões e leitura do `config.json`. |
 
+## O plugin e as skills
+
+- O arquivo `.claude-plugin\marketplace.json`, na raiz, apresenta o plugin ao Claude Code.
+- O plugin fica em `plugin\`: o `plugin.json` registra o servidor MCP, e `plugin\skills` tem uma pasta por skill.
+- O plugin fica numa subpasta de propósito. O Claude Code guarda uma cópia da pasta do plugin a cada versão, e a raiz tem o ambiente Python e os modelos.
+- O número de versão do `plugin.json` acompanha o do projeto.
+- O comando do servidor é `plugin\..\.venv\Scripts\python.exe`. As outras entradas usam o mesmo texto. Assim o Claude Code reconhece que é o mesmo servidor e não mostra as ferramentas em dobro.
+
+Para conferir o plugin depois de mudar uma skill:
+
+```powershell
+claude plugin validate --strict plugin
+```
+
+Escreva as skills com exemplos genéricos. Não use dados de clientes nem conversas reais.
+
 ## Ambiente
 
 ```powershell
@@ -70,6 +94,7 @@ Depois de mudar o código, feche e abra o mascote. O app do Claude também preci
 | Suíte | O que cobre | Mexe em quê |
 | :--- | :--- | :--- |
 | `test_units.py` | Conversas guardadas, tema, fim de fala, configuração, canal local, comandos arriscados do modo automático e o bloco de contexto. Memória do mascote, pergunta de sim ou não, escolha entre duas opções, prompt (ordem das ferramentas, navegador) e a área de trabalho oculta. Modo conversa: frases, interrupção pela voz, modelo rápido, tempos e a gravação com microfone simulado. Pausa e fila da voz do Windows, em volume zero. "Oi {nome}": variações da chamada, falsos positivos e a escuta com microfone e Whisper simulados. | Nada. |
+| `test_control.py` | Controle do Windows com janelas simuladas: sequências, volta ao campo certo, espera do "Salvando…", busca pelo nome, aprovações e o registro do plugin. Confere também as skills. | Nada. |
 | `test_logic.py` | Moldura, passar a mão, poses, a marcação pelas mãos (região, tempo parado, comandos) e o menu de gestos (mão aberta parada, escolha pelos dedos), com mãos sintéticas e com pontos de mãos gravados em `tests\data`. Teclas e coordenadas. | Nada. |
 | `test_engine.py` | Laço completo dos gestos com câmera e mãos simuladas: eventos de moldura, de passar a mão, de pose e a pergunta por gesto. | Nada. |
 | `test_mascot.py` | Janela do mascote, chat, conversas, aprovações, tamanho, captura por gesto, mudança de tela, modo conversa (voz frase a frase, microfone depois da resposta, interrupção e modelo rápido) e canal com o servidor. Joinha, polegar e 1 ou 2 dedos em perguntas de sim ou não e de escolha, gesto do microfone que envia, e o estado guardado ao fechar. Câmera, mão, chat, voz e microfone simulados. | Abre janelas na área de trabalho oculta. |
@@ -77,9 +102,10 @@ Depois de mudar o código, feche e abra o mascote. O app do Claude também preci
 | `test_shared_state.py` | Pausa e prioridade entre duas instâncias do servidor. | Nada. |
 | `smoke_mcp.py --no-input` | Ferramentas pelo protocolo MCP. | Nada: usa uma tela inventada. |
 | `smoke_mcp.py` | Ferramentas de mouse e teclado numa janela de teste. | Move o mouse e digita. |
+| `test_input.py` | Sequências e volta ao campo certo com mouse e teclado de verdade, em janelas de teste. | Move o mouse e digita. |
 | `smoke_mcp.py --camera` | Webcam e gestos de verdade. | Liga a webcam. |
 
-As sete primeiras rodam por padrão. As outras entram com as opções:
+As oito primeiras rodam por padrão. As outras entram com as opções:
 
 ```powershell
 .venv\Scripts\python.exe tests\run_all.py --input
@@ -110,11 +136,12 @@ A troca para o modelo rápido do modo conversa usa dois pedidos de controle do C
 
 ## CI
 
-O GitHub Actions roda a cada envio e a cada pull request, numa máquina Windows:
+O GitHub Actions roda a cada envio à `main` e a cada pull request, em duas máquinas Windows:
 
 1. Instala as dependências nas versões do `uv.lock`.
 2. Verifica o código com o `ruff`.
-3. Roda `tests\run_all.py` (as suítes que não mexem no mouse nem na câmera).
+3. Na primeira, roda `tests\run_all.py` (as suítes que não mexem no mouse nem na câmera).
+4. Na segunda, roda `tests\run_all.py --only-input` (as suítes que movem o mouse e digitam).
 
 O arquivo é `.github/workflows/ci.yml`.
 
@@ -128,7 +155,7 @@ uvx ruff check src tests
 
 As instalações só se atualizam quando existe uma **release** no GitHub. Um commit na `main` sem release não chega a ninguém.
 
-1. Suba a versão em `pyproject.toml`, em `src/piu/__init__.py` e no `uv.lock`. Os três precisam ter o mesmo número.
+1. Suba a versão em `pyproject.toml`, em `src/piu/__init__.py`, em `plugin/.claude-plugin/plugin.json` e no `uv.lock`. Os quatro precisam ter o mesmo número.
 2. Faça o merge na `main`.
 3. Crie a release com a etiqueta `vX.Y.Z` no commit da `main`:
 

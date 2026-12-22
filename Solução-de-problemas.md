@@ -356,7 +356,38 @@ O servidor não abriu. O motivo aparece na linha dele. Confira se o programa do 
 ## App do Claude e Claude Code
 
 <details>
-<summary><b>As ferramentas não aparecem no app do Claude</b></summary>
+<summary><b>As ferramentas ou as skills não aparecem no Claude Code</b></summary>
+
+1. Feche e abra o Claude. O plugin carrega no começo da sessão.
+2. Na pasta do projeto, confira o registro:
+
+```powershell
+.venv\Scripts\python.exe -m piu.plugin status
+```
+
+3. Se ele não estiver ligado, ou apontar para outra pasta, registre de novo:
+
+```powershell
+.venv\Scripts\python.exe -m piu.plugin install
+```
+
+Moveu a pasta do projeto? Rode `instalar.cmd` de novo na pasta nova.
+</details>
+
+<details>
+<summary><b>A IA diz que não digitou porque a janela mudou</b></summary>
+
+É uma proteção. Você foi para outra janela, e a IA não conseguiu voltar ao campo certo. Peça para ela continuar. Ela olha a tela e tenta de novo.
+</details>
+
+<details>
+<summary><b>A IA não acha um botão pelo nome</b></summary>
+
+Alguns programas não informam botões e campos ao Windows. Neles, a IA usa a captura de tela. Se ela insistir no nome, diga: "use a captura de tela".
+</details>
+
+<details>
+<summary><b>As ferramentas não aparecem na aba Chat do app do Claude</b></summary>
 
 - Feche o app por completo: ícone da bandeja > Sair. Fechar a janela não basta.
 - Confira o caminho do `python.exe` na entrada `piu`. No JSON, cada barra invertida é dupla: `\\`.
@@ -401,7 +432,7 @@ O servidor só lê o código e a configuração ao iniciar. Feche o app do Claud
 <details>
 <summary><b>A webcam ou os atalhos param de funcionar com dois programas abertos</b></summary>
 
-Registre o servidor em um lugar só: no app do Claude ou no Claude Code. Duas instâncias disputam a webcam e os atalhos globais.
+Deixe o mascote aberto. Com ele, a câmera tem um dono só, e os outros programas usam os gestos por ele. Os atalhos globais ficam com a primeira instância que abriu.
 </details>
 
 <details>
