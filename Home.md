@@ -12,6 +12,10 @@
   <img src="https://img.shields.io/badge/Python-3.12-3776AB.svg" alt="Python 3.12">
 </p>
 
+https://github.com/user-attachments/assets/fb9287b0-f320-4a0f-aa58-fcc9493cafab
+
+<p align="center"><em>O Piu em 30 segundos. Se o player não aparecer, <a href="https://github.com/Luis01Felipe/piu/raw/main/docs/video/piu.mp4">baixe o vídeo</a>.</em></p>
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/Luis01Felipe/piu/main/docs/img/piu.png" alt="O Piu, nos oito modelos que você pode escolher" width="720">
 </p>
