@@ -64,7 +64,7 @@ Abra o atalho **Piu**, no menu Iniciar ou na área de trabalho. O mascote aparec
 
 Para o mascote abrir junto com o Windows, ligue **Ajustes > Abrir com o Windows**. Ele abre minimizado.
 
-Para remover os atalhos, rode na pasta do projeto: `.venv\Scripts\python.exe -m claude_gesture_mcp.shortcuts remove`.
+Para remover os atalhos, rode na pasta do projeto: `.venv\Scripts\python.exe -m piu.shortcuts remove`.
 
 Ele já funciona sozinho, sem o app do Claude aberto. Veja **[[Mascote]]**.
 
@@ -83,9 +83,9 @@ Registre em um lugar só. Duas instâncias ao mesmo tempo disputam a webcam e os
 ```json
 {
   "mcpServers": {
-    "claude-gesture": {
+    "piu": {
       "command": "C:\\caminho\\para\\piu\\.venv\\Scripts\\python.exe",
-      "args": ["-m", "claude_gesture_mcp"]
+      "args": ["-m", "piu"]
     }
   }
 }
@@ -98,7 +98,7 @@ Se o arquivo já tiver outras chaves, mantenha todas. Altere só `mcpServers`.
 O Claude Code não lê o arquivo do app desktop. Registre assim, trocando o caminho:
 
 ```powershell
-claude mcp add --transport stdio --scope user claude-gesture -- "C:\caminho\para\piu\.venv\Scripts\python.exe" -m claude_gesture_mcp
+claude mcp add --transport stdio --scope user piu -- "C:\caminho\para\piu\.venv\Scripts\python.exe" -m piu
 ```
 
 ## Atualizar
@@ -113,6 +113,12 @@ O mascote se atualiza sozinho. Ao abrir, ele confere a release mais recente no G
 Leva de alguns segundos a alguns minutos. O servidor MCP e os atalhos usam a mesma pasta e passam a usar a versão nova. Reinicie o app do Claude para ele carregar o servidor atualizado.
 
 O seu `config.json`, os registros, as conversas e o modelo de voz não são alterados.
+
+**Vindo da versão 1.11 ou anterior**
+
+Na 1.12 o pacote e o servidor MCP passaram a se chamar `piu`. Ao abrir, o mascote corrige sozinho os atalhos e a entrada do servidor no app do Claude, no Claude Code e no LM Studio. Depois, feche e abra esses programas.
+
+Se o mascote não abrir sozinho depois de atualizar, abra uma vez pelo `mascote.cmd`, na pasta do projeto. Ou rode `.\instalar.cmd`.
 
 **Atualizar sem o mascote**
 
@@ -135,7 +141,7 @@ Desligue **Ajustes > Atualizar sozinho**, ou use `"auto_update": false` no `conf
 **Quando o mascote não atualiza sozinho**
 
 - A pasta tem mudanças locais no código, ou commits próprios. É uma cópia de desenvolvimento, e o mascote nunca a sobrescreve.
-- A pasta foi clonada de outro repositório. Uma pasta clonada com o nome antigo, `claude-copilot`, continua se atualizando.
+- A pasta foi clonada de outro repositório. Uma pasta clonada com um nome antigo deste repositório continua se atualizando: o GitHub diz o nome atual.
 - O `uv` ou o `git` não está no PATH.
 
 Nesses casos o mascote avisa o motivo no painel. Se a atualização das dependências falhar, os arquivos voltam para a versão anterior.
@@ -143,7 +149,7 @@ Nesses casos o mascote avisa o motivo no painel. Se a atualização das dependê
 ## Desinstalar
 
 1. Feche o mascote (botão `✕`).
-2. Remova a entrada `claude-gesture` do `claude_desktop_config.json`, ou rode `claude mcp remove claude-gesture` no terminal.
+2. Remova a entrada `piu` do `claude_desktop_config.json`, ou rode `claude mcp remove piu` no terminal.
 3. Apague a pasta do projeto. As conversas guardadas ficam nela, em `logs\chats`.
 
 Algo deu errado? Veja **[[Solução de problemas]]**.

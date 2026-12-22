@@ -12,7 +12,7 @@ Inclua só as chaves que quiser mudar. Reinicie o mascote e o app do Claude para
 
 Alguns ajustes são gravados sozinhos: o tamanho da interface, a voz ligada ou desligada, e a IA, o modelo, a inteligência e o modo de permissões escolhidos no chat.
 
-Para usar outro arquivo, aponte a variável de ambiente `CLAUDE_GESTURE_CONFIG` para ele.
+Para usar outro arquivo, aponte a variável de ambiente `PIU_CONFIG` para ele.
 
 ## Mascote
 

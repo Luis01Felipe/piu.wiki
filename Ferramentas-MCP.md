@@ -1,6 +1,6 @@
 # Ferramentas MCP
 
-O servidor `claude-gesture` dá 34 ferramentas ao app do Claude e ao Claude Code. O chat do mascote usa as mesmas ferramentas.
+O servidor `piu` dá 34 ferramentas ao app do Claude e ao Claude Code. O chat do mascote usa as mesmas ferramentas.
 
 Para registrar o servidor, veja **[[Instalação]]**.
 

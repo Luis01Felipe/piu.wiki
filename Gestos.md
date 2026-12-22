@@ -207,7 +207,7 @@ O polegar para baixo fecha o menu sem responder. A pergunta continua no painel, 
 ## Testar os gestos sem o mascote
 
 ```powershell
-.venv\Scripts\python.exe -m claude_gesture_mcp.standalone
+.venv\Scripts\python.exe -m piu.standalone
 ```
 
 O comando mostra a câmera, a pose reconhecida e os avisos de moldura e de passar a mão. `Ctrl+C` encerra.

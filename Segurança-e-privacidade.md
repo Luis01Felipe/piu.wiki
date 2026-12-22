@@ -113,6 +113,6 @@ Este projeto não é feito nem mantido pela Anthropic. Ele usa o Claude pelo seu
 ## Atualização automática
 
 - Ao abrir, e a cada 6 horas, o mascote consulta `api.github.com` para saber a release mais recente. A consulta não leva nenhum dado seu.
-- A atualização instala código do repositório `Luis01Felipe/piu` (antes `Luis01Felipe/claude-copilot`). Só releases publicadas são aceitas, e uma pasta clonada de outro lugar não é atualizada.
+- A atualização instala código do repositório `Luis01Felipe/piu`. Uma pasta clonada com um nome antigo dele é reconhecida pela resposta do GitHub. Só releases publicadas são aceitas, e uma pasta clonada de outro lugar não é atualizada.
 - O mascote nunca sobrescreve mudanças locais no código.
 - Para não consultar o GitHub sozinho, desligue **Ajustes > Atualizar sozinho** ou use `"auto_update": false`.

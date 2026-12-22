@@ -1,7 +1,7 @@
 <h1 align="center">Piu</h1>
 
 <p align="center">
-  <b>Um copiloto de mesa para o Claude no Windows.</b><br>
+  <b>Um copiloto de mesa.</b><br>
   Converse por texto ou voz, aponte coisas na tela e comande o mascote com gestos de mão.
 </p>
 
@@ -39,7 +39,7 @@ O projeto tem duas peças. Elas funcionam juntas ou separadas.
 | Peça | O que faz |
 | :--- | :--- |
 | 🧡 **Mascote** | Janela com chat próprio, microfone, voz, marcações na tela, histórico de conversas e o painel dos gestos. |
-| 🔌 **Servidor MCP `claude-gesture`** | Dá ao app do Claude e ao Claude Code 34 ferramentas: tela, mouse, teclado, janelas, processos, webcam, voz, gestos e leitura das outras conversas. |
+| 🔌 **Servidor MCP `piu`** | Dá ao app do Claude e ao Claude Code 34 ferramentas: tela, mouse, teclado, janelas, processos, webcam, voz, gestos e leitura das outras conversas. |
 
 ## Destaques
 

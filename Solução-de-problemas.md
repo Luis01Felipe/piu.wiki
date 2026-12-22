@@ -75,7 +75,7 @@ Um comando em segundo plano terminou e a IA veio contar o resultado. A lista de 
 Isso acontece com um atalho antigo, em geral um que você fixou na barra de tarefas numa versão anterior.
 
 - Abra o mascote uma vez. Ele conserta sozinho os atalhos antigos, incluindo o fixado. Da próxima vez o terminal não aparece.
-- Para consertar na hora, rode na pasta do projeto: `.venv\Scripts\python.exe -m claude_gesture_mcp.shortcuts repair`
+- Para consertar na hora, rode na pasta do projeto: `.venv\Scripts\python.exe -m piu.shortcuts repair`
 - O `mascote.cmd` é um arquivo de comandos e sempre mostra um terminal por um instante. Use o atalho **Piu**.
 </details>
 
@@ -243,7 +243,7 @@ Se o login estiver certo, veja o motivo em `logs\companion.log`.
 <details>
 <summary><b>No modo conversa, a resposta demora</b></summary>
 
-- Veja onde está a demora: rode `.venv\Scripts\python.exe -m claude_gesture_mcp.talk`. O resumo separa o silêncio, a transcrição, a IA e a voz.
+- Veja onde está a demora: rode `.venv\Scripts\python.exe -m piu.talk`. O resumo separa o silêncio, a transcrição, a IA e a voz.
 - Transcrição lenta: troque `stt_model` para `base` no `config.json`. É mais rápido e erra mais. Com placa de vídeo, use `stt_device: "cuda"`.
 - IA lenta: o modelo rápido só atende à conversa curta, no Claude. Pedido que usa o computador vai para o modelo escolhido.
 - A primeira fala depois de trocar de modelo demora mais. As seguintes ficam mais rápidas.
@@ -358,7 +358,7 @@ O servidor não abriu. O motivo aparece na linha dele. Confira se o programa do 
 <summary><b>As ferramentas não aparecem no app do Claude</b></summary>
 
 - Feche o app por completo: ícone da bandeja > Sair. Fechar a janela não basta.
-- Confira o caminho do `python.exe` na entrada `claude-gesture`. No JSON, cada barra invertida é dupla: `\\`.
+- Confira o caminho do `python.exe` na entrada `piu`. No JSON, cada barra invertida é dupla: `\\`.
 - Confira se o arquivo continua um JSON válido.
 </details>
 

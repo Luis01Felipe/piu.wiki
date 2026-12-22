@@ -22,7 +22,7 @@ flowchart LR
     S2 <--> C
 ```
 
-- **Mascote.** Processo próprio (`claude_gesture_mcp.companion`), feito em Qt. Enquanto está aberto, é o único dono da câmera e do motor de gestos.
+- **Mascote.** Processo próprio (`piu.companion`), feito em Qt. Enquanto está aberto, é o único dono da câmera e do motor de gestos.
 - **Servidores MCP.** O app do Claude e o Claude Code abrem cada um a sua instância, por stdio. As ferramentas de gestos são encaminhadas ao mascote por um named pipe local, com chave em `logs\companion.json`.
 - **Chat do mascote.** Usa o Claude Code embutido no pacote `claude-agent-sdk`, com o login do usuário. O Claude do chat recebe as ferramentas deste servidor, o terminal, os arquivos e a web.
 - **Pausa.** Fica no arquivo `logs\PAUSED`, que todas as instâncias consultam.
@@ -95,7 +95,7 @@ Não toque no mouse enquanto as suítes com `--input` rodam.
 As suítes padrão rodam numa área de trabalho oculta do Windows, criada só para o teste. As janelas do mascote abrem lá, e nada pisca na sua tela. Você pode continuar usando o computador.
 
 - O `tests\hidden_desktop.py` cria a área de trabalho e roda cada suíte dentro dela. Um Job Object do Windows encerra a suíte se o tempo esgotar.
-- Lá não dá para capturar a tela. Por isso o `CLAUDE_GESTURE_FAKE_SCREEN=1` faz a captura devolver uma imagem inventada.
+- Lá não dá para capturar a tela. Por isso o `PIU_FAKE_SCREEN=1` faz a captura devolver uma imagem inventada.
 - As suítes de `--input` e `--camera` rodam na sua tela. O Windows só aceita mouse e teclado simulados na área de trabalho em uso.
 - Para ver as janelas das suítes padrão, rode com `--visible`.
 
@@ -127,7 +127,7 @@ uvx ruff check src tests
 
 As instalações só se atualizam quando existe uma **release** no GitHub. Um commit na `main` sem release não chega a ninguém.
 
-1. Suba a versão em `pyproject.toml`, em `src/claude_gesture_mcp/__init__.py` e no `uv.lock`. Os três precisam ter o mesmo número.
+1. Suba a versão em `pyproject.toml`, em `src/piu/__init__.py` e no `uv.lock`. Os três precisam ter o mesmo número.
 2. Faça o merge na `main`.
 3. Crie a release com a etiqueta `vX.Y.Z` no commit da `main`:
 
@@ -144,7 +144,12 @@ Regras que o atualizador segue:
 
 Uma cópia de desenvolvimento (com mudanças locais ou commits próprios) nunca é atualizada sozinha.
 
-O repositório se chamava `claude-copilot`. O GitHub redireciona o endereço antigo, e o atualizador aceita as pastas clonadas com ele.
+Quando o repositório muda de nome, o GitHub redireciona o endereço antigo. O atualizador pergunta ao GitHub o nome atual do repositório do `origin`: se for o `REPO`, aceita a pasta e troca o `origin` pelo endereço novo. O código não guarda nomes antigos.
+
+Pelo mesmo motivo, os atalhos e o registro do servidor são achados pela pasta da instalação, não pelo nome:
+
+- `shortcuts.repair` troca um atalho desta pasta com outro nome pelo atalho com o nome atual, se ele for o único candidato.
+- `registration.migrate` corrige as entradas do app do Claude, do Claude Code e do LM Studio cujo comando é o Python desta pasta. A entrada passa a se chamar `piu` e a abrir `-m piu`. Roda a cada abertura do mascote.
 
 ## Imagens da documentação
 

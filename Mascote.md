@@ -189,7 +189,7 @@ O mascote mede cada fala em quatro etapas: o silêncio que encerra a gravação,
 - Para ver a média das últimas falas, rode:
 
 ```powershell
-.venv\Scripts\python.exe -m claude_gesture_mcp.talk
+.venv\Scripts\python.exe -m piu.talk
 ```
 
 Medição de 17/12/2026 na máquina de desenvolvimento, com o Whisper `small` no processador:
