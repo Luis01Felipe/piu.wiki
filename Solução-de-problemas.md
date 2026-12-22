@@ -395,6 +395,15 @@ Alguns programas não informam botões e campos ao Windows. Neles, a IA usa a ca
 </details>
 
 <details>
+<summary><b>Outro servidor MCP sumiu ou passou a se chamar "piu"</b></summary>
+
+Da versão 1.12.0 à 1.14.0, o mascote podia trocar a entrada de outro servidor pela do Piu. Acontecia só com servidores registrados no formato `python -m nome_do_servidor`, sem o caminho completo do Python.
+
+1. Atualize o Piu para a 1.14.1 ou mais nova.
+2. Registre o outro servidor de novo, no programa em que você o usava.
+</details>
+
+<details>
 <summary><b>O mascote não se atualiza sozinho</b></summary>
 
 - Confira **Ajustes > Atualizar sozinho**. Depois use **Ajustes > Procurar atualização**: o painel diz o motivo.
