@@ -41,7 +41,8 @@ Não é um problema. O mascote baixa o modelo no primeiro uso do microfone. Para
 <summary><b>Abro o atalho (ou <code>mascote.cmd</code>) e nada aparece</b></summary>
 
 - Rode `instalar.cmd` antes. O `mascote.cmd` avisa quando o ambiente não existe.
-- Veja se o mascote já não está aberto e minimizado. Use `Ctrl+Alt+F8`.
+- Veja se o mascote já não está aberto em outro monitor ou minimizado. Desde a versão 1.12.2, abrir o atalho com o mascote aberto traz ele para o monitor onde está o mouse. Nas versões anteriores, use `Ctrl+Alt+F8` ou procure o mascote nos outros monitores.
+- Com monitores de escalas diferentes (por exemplo, o do notebook em 125% e os outros em 100%), o Windows podia deixar o mascote no canto de outro monitor. Desde a versão 1.12.2, o mascote confere isso a cada 3 segundos e volta sozinho para o monitor certo.
 - Desde a versão 1.11, abrir o atalho fecha um mascote de versão antiga que ficou aberto e abre o novo. Nas versões anteriores, feche o mascote antigo pelo `✕` ou pelo Gerenciador de Tarefas (`pythonw.exe`) e abra de novo.
 - Abra `logs\companion.log` e veja a última mensagem.
 </details>

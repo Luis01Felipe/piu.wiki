@@ -16,7 +16,7 @@ O mascote é uma janela no canto da tela com um chat próprio com a IA. Ele tamb
 | Fixar na barra de tarefas | Clique com o botão direito no atalho **Piu** e escolha fixar na barra de tarefas. |
 | Abrir com o Windows | Ligue **Ajustes > Abrir com o Windows**. O mascote abre minimizado. |
 | Minimizar | Botão `—`, tecla `Esc` ou um clique no mascote. Fica só o bichinho. |
-| Abrir de novo | Um clique no mascote ou `Ctrl+Alt+F8`. |
+| Abrir de novo | Um clique no mascote ou `Ctrl+Alt+F8`. Ou abra o atalho **Piu** outra vez: o mascote vem para o monitor onde está o mouse, passa para a frente e abre o painel. |
 | Mover | Arraste o mascote ou o cabeçalho do painel. |
 | Mudar de tela | Com os gestos ligados, passe a mão aberta para o lado. Veja **[[Gestos]]**. |
 | Fechar | Botão `✕`. Desliga também os gestos. |
