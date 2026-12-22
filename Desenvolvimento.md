@@ -132,7 +132,7 @@ As instalações só se atualizam quando existe uma **release** no GitHub. Um co
 3. Crie a release com a etiqueta `vX.Y.Z` no commit da `main`:
 
 ```powershell
-gh release create vX.Y.Z --target main --title "Claude Copilot X.Y.Z" --generate-notes
+gh release create vX.Y.Z --target main --title "Piu X.Y.Z" --generate-notes
 ```
 
 Regras que o atualizador segue:
@@ -143,6 +143,18 @@ Regras que o atualizador segue:
 - Numa pasta sem `.git`, baixa o zip da release e troca os arquivos.
 
 Uma cópia de desenvolvimento (com mudanças locais ou commits próprios) nunca é atualizada sozinha.
+
+O repositório se chamava `claude-copilot`. O GitHub redireciona o endereço antigo, e o atualizador aceita as pastas clonadas com ele.
+
+## Imagens da documentação
+
+As imagens de `docs/img` saem do mascote de verdade, com conversa, mão e câmera simuladas:
+
+```powershell
+.venv\Scripts\python.exe scripts\docs_images.py
+```
+
+O script roda na área de trabalho oculta e não mostra nada na tela. Rode de novo quando o visual do mascote ou do painel mudar.
 
 ## Dependências
 

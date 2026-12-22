@@ -3,7 +3,7 @@
 Com os gestos ligados, a sua mão comanda o mascote pela webcam. Os gestos não movem o mouse, não clicam e não digitam. O reconhecimento roda no seu computador, com o MediaPipe. O vídeo não é gravado nem enviado.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Luis01Felipe/claude-copilot/main/docs/img/gestos.png" alt="Painel com a câmera e a mão reconhecida" width="270">
+  <img src="https://raw.githubusercontent.com/Luis01Felipe/piu/main/docs/img/gestos.png" alt="Painel com a câmera e a mão reconhecida" width="270">
 </p>
 
 ## Ligar e desligar

@@ -21,11 +21,11 @@ winget install --id=astral-sh.uv -e
 ## Passo 1: baixe o projeto
 
 ```powershell
-git clone https://github.com/Luis01Felipe/claude-copilot.git
+git clone https://github.com/Luis01Felipe/piu.git
 ```
 
 ```powershell
-cd claude-copilot
+cd piu
 ```
 
 Escolha uma pasta definitiva. O registro no app do Claude aponta para ela.
@@ -60,7 +60,7 @@ Exemplo:
 
 ## Passo 3: abra o mascote
 
-Abra o atalho **Claude Copilot**, no menu Iniciar ou na área de trabalho. O mascote aparece no canto inferior direito da tela. O arquivo `mascote.cmd`, na pasta do projeto, faz o mesmo.
+Abra o atalho **Piu**, no menu Iniciar ou na área de trabalho. O mascote aparece no canto inferior direito da tela. O arquivo `mascote.cmd`, na pasta do projeto, faz o mesmo.
 
 Para o mascote abrir junto com o Windows, ligue **Ajustes > Abrir com o Windows**. Ele abre minimizado.
 
@@ -84,7 +84,7 @@ Registre em um lugar só. Duas instâncias ao mesmo tempo disputam a webcam e os
 {
   "mcpServers": {
     "claude-gesture": {
-      "command": "C:\\caminho\\para\\claude-copilot\\.venv\\Scripts\\python.exe",
+      "command": "C:\\caminho\\para\\piu\\.venv\\Scripts\\python.exe",
       "args": ["-m", "claude_gesture_mcp"]
     }
   }
@@ -98,7 +98,7 @@ Se o arquivo já tiver outras chaves, mantenha todas. Altere só `mcpServers`.
 O Claude Code não lê o arquivo do app desktop. Registre assim, trocando o caminho:
 
 ```powershell
-claude mcp add --transport stdio --scope user claude-gesture -- "C:\caminho\para\claude-copilot\.venv\Scripts\python.exe" -m claude_gesture_mcp
+claude mcp add --transport stdio --scope user claude-gesture -- "C:\caminho\para\piu\.venv\Scripts\python.exe" -m claude_gesture_mcp
 ```
 
 ## Atualizar
@@ -135,7 +135,7 @@ Desligue **Ajustes > Atualizar sozinho**, ou use `"auto_update": false` no `conf
 **Quando o mascote não atualiza sozinho**
 
 - A pasta tem mudanças locais no código, ou commits próprios. É uma cópia de desenvolvimento, e o mascote nunca a sobrescreve.
-- A pasta foi clonada de outro repositório.
+- A pasta foi clonada de outro repositório. Uma pasta clonada com o nome antigo, `claude-copilot`, continua se atualizando.
 - O `uv` ou o `git` não está no PATH.
 
 Nesses casos o mascote avisa o motivo no painel. Se a atualização das dependências falhar, os arquivos voltam para a versão anterior.

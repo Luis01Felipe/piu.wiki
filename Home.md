@@ -1,4 +1,4 @@
-<h1 align="center">Claude Copilot</h1>
+<h1 align="center">Piu</h1>
 
 <p align="center">
   <b>Um copiloto de mesa para o Claude no Windows.</b><br>
@@ -6,16 +6,20 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Luis01Felipe/claude-copilot/actions/workflows/ci.yml"><img src="https://github.com/Luis01Felipe/claude-copilot/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/Luis01Felipe/piu/actions/workflows/ci.yml"><img src="https://github.com/Luis01Felipe/piu/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/licen%C3%A7a-Apache%202.0-blue.svg" alt="Licença Apache 2.0">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6.svg" alt="Windows 10 e 11">
   <img src="https://img.shields.io/badge/Python-3.12-3776AB.svg" alt="Python 3.12">
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Luis01Felipe/claude-copilot/main/docs/img/chat.png" alt="Conversa com o mascote" width="270">
-  <img src="https://raw.githubusercontent.com/Luis01Felipe/claude-copilot/main/docs/img/aprovacao.png" alt="Pedido de aprovação" width="270">
-  <img src="https://raw.githubusercontent.com/Luis01Felipe/claude-copilot/main/docs/img/gestos.png" alt="Gestos pela webcam" width="270">
+  <img src="https://raw.githubusercontent.com/Luis01Felipe/piu/main/docs/img/piu.png" alt="O Piu, nos oito modelos que você pode escolher" width="720">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Luis01Felipe/piu/main/docs/img/chat.png" alt="Conversa com o mascote" width="270">
+  <img src="https://raw.githubusercontent.com/Luis01Felipe/piu/main/docs/img/aprovacao.png" alt="Pedido de aprovação" width="270">
+  <img src="https://raw.githubusercontent.com/Luis01Felipe/piu/main/docs/img/gestos.png" alt="Gestos pela webcam" width="270">
 </p>
 
 <p align="center"><sub>Imagens geradas com conversa e mão simuladas.</sub></p>
@@ -24,7 +28,7 @@
 
 ## O que é
 
-O Claude Copilot coloca um mascote no canto da sua tela. Ele é a porta de entrada para um Claude que enxerga o que você está fazendo e age no computador junto com você.
+O Piu é um mascote que fica no canto da sua tela. Ele é a porta de entrada para um Claude que enxerga o que você está fazendo e age no computador junto com você.
 
 O projeto tem duas peças. Elas funcionam juntas ou separadas.
 
@@ -53,7 +57,7 @@ O projeto tem duas peças. Elas funcionam juntas ou separadas.
 **1.** Clone o repositório.
 
 ```powershell
-git clone https://github.com/Luis01Felipe/claude-copilot.git
+git clone https://github.com/Luis01Felipe/piu.git
 ```
 
 **2.** Rode o instalador dentro da pasta.
@@ -62,7 +66,7 @@ git clone https://github.com/Luis01Felipe/claude-copilot.git
 .\instalar.cmd
 ```
 
-**3.** Abra o mascote pelo atalho **Claude Copilot**, no menu Iniciar ou na área de trabalho.
+**3.** Abra o mascote pelo atalho **Piu**, no menu Iniciar ou na área de trabalho.
 
 Requisitos, registro no app do Claude e detalhes estão em **[[Instalação]]**.
 

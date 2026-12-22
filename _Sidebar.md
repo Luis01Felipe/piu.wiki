@@ -1,4 +1,4 @@
-### 🧡 Claude Copilot
+### 💙 Piu
 
 **[[Início|Home]]**
 
@@ -18,4 +18,4 @@
 
 ---
 
-[Código](https://github.com/Luis01Felipe/claude-copilot) · [Issues](https://github.com/Luis01Felipe/claude-copilot/issues)
+[Código](https://github.com/Luis01Felipe/piu) · [Issues](https://github.com/Luis01Felipe/piu/issues)

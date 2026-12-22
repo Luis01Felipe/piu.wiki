@@ -3,17 +3,17 @@
 O mascote é uma janela no canto da tela com um chat próprio com a IA. Ele também é o painel dos gestos, e é quem os gestos comandam.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Luis01Felipe/claude-copilot/main/docs/img/inicio.png" alt="Tela inicial" width="270">
-  <img src="https://raw.githubusercontent.com/Luis01Felipe/claude-copilot/main/docs/img/conversas.png" alt="Lista de conversas" width="270">
-  <img src="https://raw.githubusercontent.com/Luis01Felipe/claude-copilot/main/docs/img/minimizado.png" alt="Mascote minimizado com balão" width="230">
+  <img src="https://raw.githubusercontent.com/Luis01Felipe/piu/main/docs/img/inicio.png" alt="Tela inicial" width="270">
+  <img src="https://raw.githubusercontent.com/Luis01Felipe/piu/main/docs/img/conversas.png" alt="Lista de conversas" width="270">
+  <img src="https://raw.githubusercontent.com/Luis01Felipe/piu/main/docs/img/minimizado.png" alt="Mascote minimizado com balão" width="230">
 </p>
 
 ## Abrir e fechar
 
 | Ação | Como |
 | :--- | :--- |
-| Abrir | Atalho **Claude Copilot**, no menu Iniciar ou na área de trabalho. Ou peça ao Claude do app para ligar os gestos. |
-| Fixar na barra de tarefas | Clique com o botão direito no atalho **Claude Copilot** e escolha fixar na barra de tarefas. |
+| Abrir | Atalho **Piu**, no menu Iniciar ou na área de trabalho. Ou peça ao Claude do app para ligar os gestos. |
+| Fixar na barra de tarefas | Clique com o botão direito no atalho **Piu** e escolha fixar na barra de tarefas. |
 | Abrir com o Windows | Ligue **Ajustes > Abrir com o Windows**. O mascote abre minimizado. |
 | Minimizar | Botão `—`, tecla `Esc` ou um clique no mascote. Fica só o bichinho. |
 | Abrir de novo | Um clique no mascote ou `Ctrl+Alt+F8`. |
@@ -59,6 +59,14 @@ O botão do modelo, no campo de texto, lista os modelos que a sua conta ou a sua
 | **Mais modelos** | Os modelos menos usados. |
 
 Trocar de IA no meio de uma conversa abre uma conversa nova.
+
+No Claude, a lista vem do próprio Claude Code e segue o seu plano. O padrão é o Opus 5.6, e o Sonnet 5.6 também aparece. Alguns modelos, como o Fable, podem aparecer sem que a sua conta tenha acesso. Se você escolher um deles, o mascote:
+
+1. Avisa que a sua conta não tem esse modelo.
+2. Volta para o modelo padrão.
+3. Tira o modelo da lista por 7 dias, só nessa conta.
+
+Envie a mensagem de novo. Se o seu plano mudar, o modelo volta à lista depois desses 7 dias.
 
 ## Skills
 
@@ -278,11 +286,11 @@ A leitura não pede aprovação. Para desligar, ponha `"chat_history": false` no
 
 ## Dar um nome ao mascote
 
-Cada mascote pode ter o seu nome. Sem nome, ele se chama Gesto.
+Cada mascote pode ter o seu nome. Sem nome, ele se chama Piu.
 
 Escolha um destes caminhos:
 
-- **Ajustes > Nome.** Escreva o nome e pressione `Enter`. Campo vazio volta para Gesto.
+- **Ajustes > Nome.** Escreva o nome e pressione `Enter`. Campo vazio volta para Piu.
 - **Tela vazia.** Clique em **Dar um nome para mim**. A linha some quando o mascote já tem nome.
 - **Pela conversa.** Escreva ou diga "vou te chamar de Eric Jr", "seu nome agora é Bia" ou "mude seu nome para Tobias". O nome muda na hora e a mensagem segue para a IA. O nome precisa começar com letra maiúscula: "vou te chamar de novo" não muda nada.
 - **Sem mouse nem teclado.** Abra o menu de gestos, vá em **Ajustes > Nome** e diga o nome.
@@ -385,7 +393,7 @@ Sem mouse: abra o menu de gestos e mostre um dedo. Com o login vencido, a primei
 ## Aprovações
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Luis01Felipe/claude-copilot/main/docs/img/aprovacao.png" alt="Pedido de aprovação" width="270">
+  <img src="https://raw.githubusercontent.com/Luis01Felipe/piu/main/docs/img/aprovacao.png" alt="Pedido de aprovação" width="270">
 </p>
 
 | O Claude faz sem perguntar | O Claude pede aprovação |

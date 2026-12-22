@@ -42,6 +42,7 @@ Não é um problema. O mascote baixa o modelo no primeiro uso do microfone. Para
 
 - Rode `instalar.cmd` antes. O `mascote.cmd` avisa quando o ambiente não existe.
 - Veja se o mascote já não está aberto e minimizado. Use `Ctrl+Alt+F8`.
+- Desde a versão 1.11, abrir o atalho fecha um mascote de versão antiga que ficou aberto e abre o novo. Nas versões anteriores, feche o mascote antigo pelo `✕` ou pelo Gerenciador de Tarefas (`pythonw.exe`) e abra de novo.
 - Abra `logs\companion.log` e veja a última mensagem.
 </details>
 
@@ -75,7 +76,7 @@ Isso acontece com um atalho antigo, em geral um que você fixou na barra de tare
 
 - Abra o mascote uma vez. Ele conserta sozinho os atalhos antigos, incluindo o fixado. Da próxima vez o terminal não aparece.
 - Para consertar na hora, rode na pasta do projeto: `.venv\Scripts\python.exe -m claude_gesture_mcp.shortcuts repair`
-- O `mascote.cmd` é um arquivo de comandos e sempre mostra um terminal por um instante. Use o atalho **Claude Copilot**.
+- O `mascote.cmd` é um arquivo de comandos e sempre mostra um terminal por um instante. Use o atalho **Piu**.
 </details>
 
 <details>
@@ -98,6 +99,14 @@ Em versões antigas, o campo de texto descartava a imagem colada. Atualize e col
 </details>
 
 <details>
+<summary><b>"A sua conta não tem este modelo"</b></summary>
+
+O modelo escolhido aparece na lista do Claude Code, mas o seu plano não dá acesso a ele. O Fable é o caso mais comum.
+
+O mascote já voltou para o modelo padrão e tirou esse modelo da lista por 7 dias. Envie a mensagem de novo, ou escolha outro modelo no botão do modelo.
+</details>
+
+<details>
 <summary><b>A IA olha a tela errada</b></summary>
 
 A IA olha a tela em que o mascote está. Arraste o mascote, ou passe a mão aberta, para a tela que você quer. Ou diga o número do monitor.
@@ -106,7 +115,7 @@ A IA olha a tela em que o mascote está. Arraste o mascote, ou passe a mão aber
 <details>
 <summary><b>Fechei o mascote sem querer</b></summary>
 
-Abra de novo pelo atalho **Claude Copilot** ou por `mascote.cmd`. O `✕` fecha o mascote; o `—` só minimiza. As conversas continuam guardadas.
+Abra de novo pelo atalho **Piu** ou por `mascote.cmd`. O `✕` fecha o mascote; o `—` só minimiza. As conversas continuam guardadas.
 </details>
 
 <details>
@@ -413,4 +422,4 @@ Rode os testes. Eles mostram qual parte falha:
 .venv\Scripts\python.exe tests\run_all.py
 ```
 
-Depois, [abra uma issue](https://github.com/Luis01Felipe/claude-copilot/issues) com a saída dos testes e as últimas linhas de `logs\companion.log`. Antes de colar, apague dados pessoais e caminhos que não devam ser públicos.
+Depois, [abra uma issue](https://github.com/Luis01Felipe/piu/issues) com a saída dos testes e as últimas linhas de `logs\companion.log`. Antes de colar, apague dados pessoais e caminhos que não devam ser públicos.
