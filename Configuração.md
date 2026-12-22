@@ -20,7 +20,8 @@ Para usar outro arquivo, aponte a variável de ambiente `CLAUDE_GESTURE_CONFIG` 
 | :--- | :--- | :--- |
 | `mascot_enabled` | `true` | Usa o mascote como janela dos gestos. Com `false`, usa uma janela simples de preview. |
 | `mascot_name` | `""` | O nome do seu mascote, com até 24 letras. Aparece no painel e a IA atende por ele. Vazio usa "Gesto". Veja **[[Mascote]]**. |
-| `mascot_color` | `""` | Cor do corpo do mascote: `coral`, `azul`, `verde`, `lilas`, `mostarda`, `grafite` ou uma cor `#RRGGBB`. Vazio usa coral. Veja **[[Mascote]]**. |
+| `mascot_design` | `""` | Modelo do mascote: `piu`, `orelhudo`, `orelhinha`, `cacho`, `pinguim`, `asas`, `pelucia` ou `original`. Vazio usa o Piu. Veja **[[Mascote]]**. |
+| `mascot_color` | `""` | Cor do corpo do mascote: `azul`, `coral`, `verde`, `lilas`, `mostarda`, `grafite` ou uma cor `#RRGGBB`. Vazio usa azul. Veja **[[Mascote]]**. |
 | `mascot_eyes` | `""` | Olhos: `redondos`, `grandes`, `ovais` ou `pontinhos`. Vazio usa redondos. |
 | `mascot_accessory` | `""` | Acessório: `oculos`, `bone`, `fone`, `gravata` ou vazio. |
 | `mascot_model` | `""` | Modelo do chat do mascote. Vazio usa o padrão do Claude Code. |

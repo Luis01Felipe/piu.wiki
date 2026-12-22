@@ -295,14 +295,16 @@ Escolha como o mascote se parece em **Ajustes > Aparência**. A prévia mostra c
 
 | O que | Opções |
 | :--- | :--- |
-| Tema | Clássico, Estudioso, Esportivo, DJ e Formal. Cada tema combina cor, olhos e acessório. |
-| Cor do corpo | Coral, azul, verde, lilás, mostarda ou grafite. |
+| Modelo | Piu (o padrão), Orelhudo, Orelhinha, Cacho, Pinguim, Asas, Pelúcia ou Original (o desenho até a versão 1.9). Cada miniatura mostra o modelo com as suas cores. |
+| Tema | Clássico, Estudioso, Esportivo, DJ e Formal. Cada tema combina cor, olhos e acessório, sem trocar o modelo. |
+| Cor do corpo | Azul (o padrão), coral, verde, lilás, mostarda ou grafite. |
 | Olhos | Redondos, grandes, ovais ou pontinhos. |
 | Acessório | Nenhum, óculos, boné, fone ou gravata-borboleta. |
 
-- **Sem mouse.** Pelo menu de gestos, vá em **Ajustes > Aparência** e escolha com os dedos. O menu fica aberto para você comparar.
-- **Por voz.** Diga ou escreva um pedido curto: "fica azul", "põe óculos", "tira o boné", "olhos grandes", "tema DJ". A mudança vale só quando a mensagem inteira é o pedido.
+- **Sem mouse.** Pelo menu de gestos, vá em **Ajustes > Aparência** e escolha com os dedos. O Modelo vem primeiro. O menu fica aberto para você comparar.
+- **Por voz.** Diga ou escreva um pedido curto: "modelo pinguim", "vira o original", "fica azul", "põe óculos", "tira o boné", "olhos grandes", "tema DJ". A mudança vale só quando a mensagem inteira é o pedido. O nome do mascote sozinho não troca o modelo.
 - A aparência vale também no rosto dos avisos de problema e no ícone da janela.
+- **Ícone na barra de tarefas.** Um instante depois da escolha, o ícone do menu Iniciar, da área de trabalho e do atalho fixado na barra de tarefas passa a mostrar a aparência escolhida. O ícone fica na pasta de dados, em `logs\icones`.
 - A luz do peito não muda: ela mostra o estado dos gestos.
 - Com uma cor clara, o rosto ganha um contorno para continuar legível.
 - Uma cor própria vai no `config.json`, em `mascot_color`, no formato `#RRGGBB`. Veja **[[Configuração]]**.
