@@ -67,7 +67,7 @@ flowchart LR
 - O plugin fica em `plugin\`: o `plugin.json` registra o servidor MCP, e `plugin\skills` tem uma pasta por skill.
 - O plugin fica numa subpasta de propósito. O Claude Code guarda uma cópia da pasta do plugin a cada versão, e a raiz tem o ambiente Python e os modelos.
 - O número de versão do `plugin.json` acompanha o do projeto.
-- O comando do servidor é `plugin\..\.venv\Scripts\python.exe`. As outras entradas usam o mesmo texto. Assim o Claude Code reconhece que é o mesmo servidor e não mostra as ferramentas em dobro.
+- O comando do servidor é `plugin\..\.venv\Scripts\python.exe`. As outras entradas usam o mesmo texto. Assim o Claude Code reconhece que é o mesmo servidor e não mostra as ferramentas em dobro. Isso não vale para a aba Code do app do Claude: o app entrega os servidores do `claude_desktop_config.json` por conta própria, e as ferramentas aparecem duas vezes.
 
 Para conferir o plugin depois de mudar uma skill:
 

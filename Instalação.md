@@ -91,7 +91,9 @@ Para registrar depois, se você usou `-SemPlugin`:
 .venv\Scripts\python.exe -m piu.plugin install
 ```
 
-Se você já tinha registrado o servidor à mão, o instalador ajusta essa entrada. As ferramentas não aparecem em dobro.
+Se você já tinha registrado o servidor à mão, o instalador ajusta essa entrada. No terminal, as ferramentas aparecem uma vez só.
+
+Na aba Code do app, elas aparecem duas vezes se você também registrou o servidor para a aba Chat: uma pelo plugin e outra pelo app. As duas funcionam do mesmo jeito. Para ver uma vez só, remova a entrada `piu` do `claude_desktop_config.json`. A aba Chat fica sem as ferramentas.
 
 ### Na aba Chat do app do Claude
 
