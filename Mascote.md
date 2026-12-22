@@ -204,6 +204,35 @@ Medição de 17/12/2026 na máquina de desenvolvimento, com o Whisper `small` no
 
 Os tempos mudam com a máquina, a rede e o tamanho da conversa.
 
+## Chamar com "Oi Piu"
+
+Diga **"Oi Piu"** e o mascote vem para a sua tela, abre o painel e ouve o seu pedido, como "Ok Google" e "E aí, Siri". Se você deu outro nome a ele, use esse nome: "Oi Bia".
+
+**Ligar**
+
+1. Abra **Ajustes** e ligue **Ouvir "Oi Piu"**. Sem mouse, abra o menu de gestos e escolha **Ajustes > Ouvir "Oi Piu"**, na última página.
+2. Diga "Oi Piu". Depois do bipe, fale o pedido.
+
+**Pedido na mesma frase**
+
+Diga tudo de uma vez: "Oi Piu, abre o bloco de notas". O pedido vai direto para o chat, sem esperar o bipe.
+
+**O que vale como chamada**
+
+- "Oi", "Olá", "Ei" ou "E aí", seguido do nome: "Oi Piu", "Olá, Piu", "E aí, Piu".
+- O nome sozinho, numa fala curta: "Piu!".
+- Uma letra trocada passa, porque o Whisper às vezes ouve "Pio" no lugar de "Piu".
+
+Uma frase que só cita o nome não chama: "eu falei com o Piu ontem".
+
+**Privacidade**
+
+Com o ajuste ligado, o microfone fica aberto o tempo todo. O áudio não sai do computador e não é gravado. Só o começo de cada fala, menos de 2 segundos, passa pelo Whisper para conferir se é "Oi Piu". O resto é descartado. Veja **[[Segurança-e-privacidade]]**.
+
+Enquanto o mascote grava ou fala, a escuta solta o microfone.
+
+O ajuste vem desligado. Para desligar, desligue **Ajustes > Ouvir "Oi Piu"**.
+
 ## Apontar coisas na tela
 
 ### Marcar a tela

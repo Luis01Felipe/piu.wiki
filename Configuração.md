@@ -63,6 +63,7 @@ Veja como usar em **[[Mascote]]**.
 | Chave | Padrão | Descrição |
 | :--- | :--- | :--- |
 | `talk_mode` | `false` | Liga o modo conversa: depois de responder, o mascote ouve de novo. O ajuste **Modo conversa** grava esta chave. |
+| `wake_word` | `false` | Dizer "Oi" e o nome do mascote abre o mascote e o microfone. O microfone fica aberto o tempo todo, e o áudio não sai do computador. O ajuste **Ouvir "Oi Piu"** grava esta chave. Veja **[[Mascote]]**. |
 | `talk_barge_in` | `true` | Falar por cima da voz do mascote interrompe a resposta. Com `false`, o microfone fica fechado enquanto o mascote fala. |
 | `talk_silence_seconds` | `0.7` | Silêncio que encerra a fala no modo conversa. O ditado comum usa `stt_silence_seconds`. |
 | `talk_wait_seconds` | `8.0` | Depois da resposta, tempo que o microfone espera você começar a falar antes de fechar. |

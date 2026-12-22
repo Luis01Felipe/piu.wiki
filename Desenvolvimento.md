@@ -38,6 +38,7 @@ flowchart LR
 | `history.py` | Leitura das outras conversas para a IA: as do mascote e as sessões do Claude Code. Só leitura, sem carregar o arquivo inteiro. |
 | `stt.py` | Microfone, detecção de fim de fala e transcrição com Whisper. No modo conversa, o `Recorder` vigia a voz do mascote antes de ouvir. |
 | `talk.py` | Modo conversa, em lógica pura: corte da resposta em frases (`Sentences`), interrupção pela voz (`BargeIn`), escolha do modelo rápido (`quick_turn`) e tempos de cada etapa (`Stopwatch`). |
+| `wake.py` | "Oi {nome}": `wake_match` reconhece a chamada no texto, e `WakeListener` escuta o microfone, separa as falas e manda só o começo de cada uma ao Whisper. |
 | `annotate.py` | Marcar e comentar regiões da tela, com o mouse ou com as mãos. |
 | `mascot.py`, `ui.py` | Desenho do mascote, tema com escala e ícones. |
 | `gesture_logic.py` | Gestos do copiloto: moldura, passar a mão, poses, a marcação da tela pelas mãos (`frame_region`, `HandMarker`) e o menu de gestos (`PalmHold`, `FingerMenu`). Lógica pura, sem câmera. |
@@ -68,7 +69,7 @@ Depois de mudar o código, feche e abra o mascote. O app do Claude também preci
 
 | Suíte | O que cobre | Mexe em quê |
 | :--- | :--- | :--- |
-| `test_units.py` | Conversas guardadas, tema, fim de fala, configuração, canal local, comandos arriscados do modo automático e o bloco de contexto. Memória do mascote, pergunta de sim ou não, escolha entre duas opções, prompt (ordem das ferramentas, navegador) e a área de trabalho oculta. Modo conversa: frases, interrupção pela voz, modelo rápido, tempos e a gravação com microfone simulado. Pausa e fila da voz do Windows, em volume zero. | Nada. |
+| `test_units.py` | Conversas guardadas, tema, fim de fala, configuração, canal local, comandos arriscados do modo automático e o bloco de contexto. Memória do mascote, pergunta de sim ou não, escolha entre duas opções, prompt (ordem das ferramentas, navegador) e a área de trabalho oculta. Modo conversa: frases, interrupção pela voz, modelo rápido, tempos e a gravação com microfone simulado. Pausa e fila da voz do Windows, em volume zero. "Oi {nome}": variações da chamada, falsos positivos e a escuta com microfone e Whisper simulados. | Nada. |
 | `test_logic.py` | Moldura, passar a mão, poses, a marcação pelas mãos (região, tempo parado, comandos) e o menu de gestos (mão aberta parada, escolha pelos dedos), com mãos sintéticas e com pontos de mãos gravados em `tests\data`. Teclas e coordenadas. | Nada. |
 | `test_engine.py` | Laço completo dos gestos com câmera e mãos simuladas: eventos de moldura, de passar a mão, de pose e a pergunta por gesto. | Nada. |
 | `test_mascot.py` | Janela do mascote, chat, conversas, aprovações, tamanho, captura por gesto, mudança de tela, modo conversa (voz frase a frase, microfone depois da resposta, interrupção e modelo rápido) e canal com o servidor. Joinha, polegar e 1 ou 2 dedos em perguntas de sim ou não e de escolha, gesto do microfone que envia, e o estado guardado ao fechar. Câmera, mão, chat, voz e microfone simulados. | Abre janelas na área de trabalho oculta. |

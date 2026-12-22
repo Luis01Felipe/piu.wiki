@@ -47,6 +47,7 @@ O projeto tem duas peças. Elas funcionam juntas ou separadas.
 | :--- | :--- |
 | 💬 **Chat no canto da tela** | Respostas ao vivo e histórico de conversas. O Claude retoma uma conversa antiga com a memória dela. |
 | 🎤 **Voz** | Fale e a mensagem é enviada quando você para de falar. A transcrição roda no seu computador. O mascote lê a resposta em voz alta, frase a frase. |
+| 👋 **"Oi Piu"** | Chame o mascote pela voz, como "Ok Google". Ele vem para a sua tela e ouve o pedido. Desligado até você ligar. |
 | 🗣️ **Modo conversa** | Fale e ouça em sequência, sem tocar em nada. Fale por cima da voz para interromper. A conversa curta vai para um modelo mais rápido. |
 | ✏️ **Apontar na tela** | Marque regiões da tela e comente cada uma. Ou selecione um texto em qualquer programa e mande para o chat. |
 | 🖱️ **Agir no computador** | O Claude vê a tela, clica, digita, abre programas, roda comandos e edita arquivos. |
