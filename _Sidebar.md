@@ -6,6 +6,8 @@
 - 📦 [[Instalação]]
 - 🧡 [[Mascote]]
 - 🫥 [[Segundo plano|Segundo-plano]]
+- ⏰ [[Tarefas]]
+- 🔑 [[Contas do Piu|Contas-do-Piu]]
 - ✋ [[Gestos]]
 - 🔌 [[Ferramentas MCP]]
 

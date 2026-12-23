@@ -28,9 +28,9 @@ O topo tem cinco botões:
 
 | Botão | Função |
 | :--- | :--- |
-| `☰` | Lista as conversas guardadas. |
+| `☰` | Lista as conversas guardadas e abre as **[[Tarefas]]**. |
 | Nova conversa | Começa uma conversa do zero. |
-| Ajustes | Nome, gestos, câmera, voz, skills, pausa, tamanho da interface, atualização e a lista de comandos. |
+| Ajustes | Nome, gestos, câmera, voz, skills, telas invisíveis, contas do Piu, pausa, tamanho da interface, atualização e a lista de comandos. |
 | `—` | Minimiza. |
 | `✕` | Fecha o mascote. |
 
@@ -97,7 +97,7 @@ A IA também usa uma skill sozinha, sem o `/`. Quando a sua mensagem bate com a 
 
 No painel, a ação aparece como **Usar a skill** seguida do nome. O que a skill mandar fazer segue o modo de permissões: no modo **perguntar antes**, cada comando ainda pede a sua aprovação.
 
-O Piu já vem com sete skills sobre o Windows: controlar o computador, entender a tela, abrir programas, achar arquivos, mensagens, trabalhar em segundo plano e a própria instalação. A lista está em **[[Ferramentas MCP]]**.
+O Piu já vem com onze skills: controlar o computador, entender a tela, abrir programas, achar arquivos, mensagens, navegar em sites, entrar nas contas, documentos e planilhas, tarefas agendadas, trabalhar em segundo plano e a própria instalação. A lista está em **[[Ferramentas MCP]]**.
 
 Uma skill criada com o mascote aberto pode não aparecer. Use `/reload-skills`, ou feche e abra o mascote.
 
@@ -566,6 +566,8 @@ Ela também olha antes de perguntar, entende "fala com o Gabriel" como pedido pa
 ### Você continua usando o computador
 
 A IA trabalha nas janelas sem mover o seu mouse, sem usar o seu teclado e sem trazê-las para a frente. Para o que não depende das suas contas, ela abre uma tela invisível. Os detalhes estão em **[[Segundo plano|Segundo-plano]]**.
+
+Para sites com login, ela pode usar um navegador só do Piu. Veja **[[Contas do Piu|Contas-do-Piu]]**. Para o que se repete, crie uma tarefa. Veja **[[Tarefas]]**.
 
 Quando um passo só funciona com o mouse de verdade, a IA usa o seu e avisa. Nesse caso, você ainda pode clicar em outra janela enquanto ela pensa. Antes de digitar, ela confere o campo, volta a ele e depois devolve a sua janela. Se não conseguir voltar, ela não digita e olha a tela de novo.
 

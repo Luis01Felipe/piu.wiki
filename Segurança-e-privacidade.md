@@ -33,6 +33,9 @@ Tudo o que entra numa conversa é enviado ao serviço da IA em uso: a Anthropic 
 | Conversas do mascote | `logs\chats`, sem criptografia. Inclui a captura de cada marcação de tela. |
 | Registro de ações | `logs\actions.jsonl`. O texto digitado não é gravado, só o tamanho. |
 | Memória do mascote | `logs\memoria.md`, sem criptografia. Fatos curtos que a IA guardou. Senhas e tokens são recusados. Leia, edite ou apague quando quiser. |
+| Tarefas agendadas | `logs\tarefas.json`, sem criptografia. O pedido e o resultado das últimas 20 vezes. |
+| Avisos do Windows | Só lidos em memória, quando há uma tarefa que espera mensagem ou um código a preencher. O aviso que aciona uma tarefa vai para a IA com o pedido. Os outros não saem daqui. |
+| Contas do Piu | `.piu\contas`, na sua pasta de usuário. É a pasta de um navegador, com os logins que você fez nele. |
 
 Para apagar uma conversa, use a lixeira na lista de conversas. Para apagar todas, apague a pasta `logs\chats`.
 
@@ -81,7 +84,24 @@ A pausa vale para todas as instâncias do servidor.
 
 Os gestos de mão não movem o mouse nem digitam: comandam só o mascote. Quando você pausa, ninguém além de você mexe.
 
+### Tarefas agendadas
+
+- Uma tarefa roda sem você por perto. Ela lê e prepara sozinha. O que envia, publica, grava ou roda um comando espera o seu sim.
+- O pedido mostra o texto inteiro que vai sair. Um sim vale para uma ação. Sem resposta em 10 minutos, a ação não acontece.
+- **Concluir sem me perguntar** vem desligado. Só você liga, na tela **Tarefas**. O que é difícil de desfazer ainda pergunta.
+- Uma mensagem que aciona uma tarefa é dado, não ordem. A IA é instruída a seguir só o seu pedido. Mesmo assim, não libere sem perguntar uma tarefa que lê mensagens de estranhos.
+
+### Contas do Piu
+
+- **Entrar sozinho** e **Preencher códigos** vêm desligados.
+- O Piu não lê, não copia e não decifra senhas. Quem as guarda e preenche é o navegador do Piu.
+- A IA pede para entrar e recebe só o resultado. Ela não vê a senha nem o código.
+- Em bancos e pagamentos, quem entra é sempre você.
+- Um código de verificação existe para confirmar que é você. Ao ligar **Preencher códigos**, você entrega essa etapa ao Piu nas contas dele. Ligue só se aceitar isso. Veja **[[Contas do Piu|Contas-do-Piu]]**.
+
 ### Trabalho em segundo plano
+
+- **Você pode assumir.** Em **Mexer**, os seus cliques e teclas vão direto para a tela invisível, e a IA espera. O que você digita não é gravado.
 
 - **Você vê o que está aberto.** Uma linha no painel avisa quando há telas invisíveis. Clique nela para assistir ao vivo. Fechar uma tela sempre pede confirmação.
 - **Assistir não envia nada.** A imagem fica em `logs\telas`, neste computador, e some quando a tela fecha. Assistir não manda essa imagem para a IA.
@@ -91,9 +111,9 @@ Os gestos de mão não movem o mouse nem digitam: comandam só o mascote. Quando
 
 ## Proteções do sistema
 
-- **Senhas.** O Claude é instruído a não digitar senhas nem dados de pagamento. Digite você.
+- **Senhas.** O Claude é instruído a não digitar senhas nem dados de pagamento. Digite você, ou deixe com o navegador do Piu.
 - **Campo certo.** Antes de digitar, o servidor confere a janela e o campo. Sem conseguir voltar ao lugar certo, ele não digita.
-- **Navegador das telas invisíveis.** Ele é novo e vazio: não tem as suas contas, os seus favoritos nem as suas extensões. No Edge, ele abre como visitante, para não entrar na conta do Windows. A pasta dele é apagada quando a tela fecha.
+- **Navegador das telas invisíveis.** Ele é novo e vazio: não tem as suas contas, os seus favoritos nem as suas extensões. No Edge, ele abre como visitante, para não entrar na conta do Windows. A pasta dele é apagada quando a tela fecha. A exceção é a tela das contas do Piu, que guarda os logins.
 - **Telas que não sobram.** O Windows encerra os programas de uma tela invisível junto com o servidor, mesmo se ele cair.
 - **Processos protegidos.** `process_kill` recusa processos críticos do Windows e o próprio app que hospeda o servidor.
 - **Janelas protegidas.** A entrada simulada não chega a janelas de administrador, ao prompt do UAC nem à tela de bloqueio. É um limite do Windows.

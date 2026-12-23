@@ -1,6 +1,6 @@
 # Estudo do NOCA e do Skydive
 
-Esta página guarda o que estudamos em 23/12/2026, o plano de integração e o que ainda falta. Usamos as ideias. Nenhum código foi copiado.
+Esta página guarda o que estudamos em 23/12/2026, o plano de integração e o que ainda falta. O primeiro estudo olhou a arquitetura e virou a versão 1.15.0. O segundo olhou como o NOCA trabalha dentro de uma tarefa e virou a 1.17.0. Usamos as ideias. Nenhum código foi copiado.
 
 ## O que é cada um
 
@@ -34,9 +34,27 @@ O Piu faz diferente: entrega os cliques e as teclas direto à janela e usa área
 | Avaliador separado, num segundo modelo | NOCA | A própria IA confere | Não feito |
 | Tarefas de teste com nota | NOCA, com o OSWorld | Uma tarefa de três lojas | Só o começo |
 
+## O segundo estudo: como trabalhar melhor
+
+Desta vez lemos as instruções que o NOCA dá aos agentes dele. As fontes são o [planejamento e a conclusão](https://docs.nvidia.com/noca/latest/docs/how-it-works/agent/planning-and-completion.md), os [limites, novas tentativas e registro](https://docs.nvidia.com/noca/latest/docs/how-it-works/agent/limits-retries-and-audit.md), o [estado e a recuperação](https://docs.nvidia.com/noca/latest/docs/how-it-works/agent/state-and-recovery.md) e o [código](https://github.com/NVIDIA/NOCA).
+
+| Lição | Como ficou no Piu |
+| :--- | :--- |
+| Cada skill diz como verificar o resultado | Toda skill termina com **Conferir**, e o teste recusa uma sem isso. |
+| Uma ação de resultado incerto não se repete | As skills mandam procurar o resultado antes de clicar outra vez. O segundo clique pode ser a segunda compra. |
+| Texto cortado com "…" não é o valor | A IA abre o item e lê o valor inteiro. |
+| A correção automática muda o que foi digitado | A IA lê o texto de volta depois de escrever. |
+| Conferir não pode mudar nada | A verificação só lê. |
+| A credencial não chega ao agente | A IA pede para entrar e recebe só o resultado. Veja **[[Contas do Piu\|Contas-do-Piu]]**. |
+
+As tarefas agendadas e os gatilhos não vêm do NOCA. São um pedido de quem usa o Piu.
+
+**A prova.** Rodamos duas tarefas de verdade, com o Haiku, em sites públicos de teste. Elas mostraram quatro falhas que os testes simulados não pegavam: a tarefa preferia o terminal, que pede o seu sim; uma falha escrita como "Nada a fazer até…" não virava aviso; a tarefa parava antes do envio sem perguntar; e o pedido de aprovação mostrava só o último campo preenchido. As quatro foram corrigidas. Depois disso, uma leu o preço e o estoque certos em 22 s. A outra preencheu um formulário e pediu o sim antes de enviar, em 20 s. Foi uma execução de cada, então é um exemplo, não uma média. No formulário, a data não chegou ao site, e a própria tarefa percebeu e avisou.
+
 ## O que falta
 
 1. **Medir com mais tarefas.** Repetir cada uma várias vezes, com e sem ajudantes, e guardar tempo, custo e acertos.
 2. **Avaliador separado.** Só vale a pena se a medição mostrar erros que a IA principal não percebe.
-3. **Mais programas.** O segundo plano foi testado com navegadores e com um programa Qt. Faltam programas da Microsoft Store, WPF, o LibreOffice e a janela de escolher arquivo.
-4. **Isolamento de dados.** Quem precisa separar também os arquivos deve usar uma máquina virtual. O Piu não faz isso hoje.
+3. **Campos de data.** Alguns sites mostram a data digitada, mas não a aceitam no envio. A IA percebe depois. Falta acertar de primeira.
+4. **Mais programas.** O segundo plano foi testado com navegadores e com um programa Qt. Faltam programas da Microsoft Store, WPF, o LibreOffice e a janela de escolher arquivo.
+5. **Isolamento de dados.** Quem precisa separar também os arquivos deve usar uma máquina virtual. O Piu não faz isso hoje.

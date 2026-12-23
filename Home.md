@@ -23,6 +23,7 @@ https://github.com/user-attachments/assets/fb9287b0-f320-4a0f-aa58-fcc9493cafab
 <p align="center">
   <img src="https://raw.githubusercontent.com/Luis01Felipe/piu/main/docs/img/chat.png" alt="Conversa com o mascote" width="270">
   <img src="https://raw.githubusercontent.com/Luis01Felipe/piu/main/docs/img/aprovacao.png" alt="Pedido de aprovação" width="270">
+  <img src="https://raw.githubusercontent.com/Luis01Felipe/piu/main/docs/img/tarefas.png" alt="Tarefas agendadas" width="270">
   <img src="https://raw.githubusercontent.com/Luis01Felipe/piu/main/docs/img/gestos.png" alt="Gestos pela webcam" width="270">
 </p>
 
@@ -39,7 +40,7 @@ O projeto tem duas peças. Elas funcionam juntas ou separadas.
 | Peça | O que faz |
 | :--- | :--- |
 | 🧡 **Mascote** | Janela com chat próprio, microfone, voz, marcações na tela, histórico de conversas e o painel dos gestos. |
-| 🔌 **Servidor MCP `piu`** | Dá ao app do Claude e ao Claude Code 44 ferramentas: tela, mouse, teclado, janelas, telas invisíveis, arquivos, processos, webcam, voz, gestos e leitura das outras conversas. Vem com sete skills e um ajudante. |
+| 🔌 **Servidor MCP `piu`** | Dá ao app do Claude e ao Claude Code 48 ferramentas: tela, mouse, teclado, janelas, telas invisíveis, tarefas agendadas, arquivos, processos, webcam, voz, gestos e leitura das outras conversas. Vem com onze skills e um ajudante. |
 
 ## Destaques
 
@@ -53,9 +54,11 @@ O projeto tem duas peças. Elas funcionam juntas ou separadas.
 | 🖱️ **Agir no computador** | O Claude vê a tela, clica, digita, abre programas, roda comandos e edita arquivos. |
 | ⏩ **Ações em sequência** | A IA planeja e manda vários passos de uma vez. Cada passo espera o botão ou o campo aparecer. |
 | 🫥 **Trabalha sem te atrapalhar** | A IA age nas janelas sem mover o seu mouse, e abre telas invisíveis para pesquisar enquanto você faz outra coisa. Fecha todas quando termina. |
+| ⏰ **Tarefas agendadas** | O Piu trabalha sozinho num horário, quando chega uma mensagem ou quando uma janela muda. Antes de enviar algo, ele pede o seu sim. |
+| 🔑 **Contas do Piu** | Um navegador só dele, com as contas que você escolher. Se você ligar, ele entra sozinho e preenche o código que chegou, sem a IA ver a senha. |
 | 🤝 **Ajudantes** | A IA divide a tarefa entre ajudantes, que trabalham ao mesmo tempo num modelo mais barato. |
 | 🎯 **Volta ao campo certo** | Clique em outra janela enquanto a IA pensa. Antes de digitar, ela volta ao campo certo. Se não conseguir voltar, não digita. |
-| 📚 **Skills incluídas** | Sete skills ensinam a IA a trabalhar no Windows. Elas chegam junto com as ferramentas, na instalação. |
+| 📚 **Skills incluídas** | Onze skills ensinam a IA a trabalhar no Windows e a conferir o que fez. Elas chegam junto com as ferramentas, na instalação. |
 | ✋ **Gestos** | Comandam só o mascote, nunca o mouse. Moldura com as duas mãos abre a marcação da tela: você escolhe a região e dita o comentário sem mouse nem teclado. Passar a mão aberta leva o mascote para a outra tela. A mão aberta parada abre o menu de gestos, em que os dedos escolhem a opção. Responda ao Claude com joinha ou polegar para baixo, ou com 1 ou 2 dedos numa escolha entre duas opções. |
 | ⚡ **Modo automático** | A IA age sem perguntar a cada passo. O que é arriscado é barrado ou ainda pede a sua confirmação. |
 | 🔄 **Atualização automática** | Ao abrir, o mascote confere as releases do GitHub, instala a versão nova e reabre. O servidor MCP é atualizado junto. |
@@ -100,7 +103,9 @@ Requisitos, registro no app do Claude e detalhes estão em **[[Instalação]]**.
 | 🧡 **[[Mascote]]** | Chat, voz, marcações, conversas, tamanho da interface e aprovações. |
 | ✋ **[[Gestos]]** | Tabela de gestos e dicas de uso. |
 | 🫥 **[[Segundo plano\|Segundo-plano]]** | A IA trabalha sem o seu mouse, as telas invisíveis e os ajudantes. |
-| 🔌 **[[Ferramentas MCP]]** | As 44 ferramentas, as sequências, as skills e como o Claude as usa. |
+| ⏰ **[[Tarefas]]** | O que o Piu faz sozinho, num horário ou quando algo acontece. |
+| 🔑 **[[Contas do Piu\|Contas-do-Piu]]** | O navegador do Piu, a entrada sozinha e os códigos temporários. |
+| 🔌 **[[Ferramentas MCP]]** | As 48 ferramentas, as sequências, as skills e como o Claude as usa. |
 | ⚙️ **[[Configuração]]** | Todas as chaves do `config.json`. |
 | 🔒 **[[Segurança e privacidade]]** | O que sai da máquina, o que fica e como parar o Claude. |
 | 🩺 **[[Solução de problemas]]** | Os problemas mais comuns e como resolver. |

@@ -30,6 +30,11 @@ Para usar outro arquivo, aponte a variável de ambiente `PIU_CONFIG` para ele.
 | `chat_auto` | `false` | Modo automático: a IA age sem pedir aprovação a cada passo. Veja **[[Mascote]]**. |
 | `quiet_first` | `true` | A IA age nas suas janelas sem usar o seu mouse. Com `false`, ela volta a usar o seu mouse e o seu teclado. O ajuste **Trabalhar sem o meu mouse** grava esta chave. Veja **[[Segundo plano|Segundo-plano]]**. |
 | `screen_idle_minutes` | `5.0` | Minutos sem uso até uma tela invisível fechar sozinha. |
+| `accounts_login` | `false` | A IA pode entrar sozinha num site com a senha salva no navegador do Piu. O ajuste **Entrar sozinho** grava esta chave. Veja **[[Contas do Piu\|Contas-do-Piu]]**. |
+| `accounts_codes` | `false` | O Piu preenche o código temporário que chegou por e-mail ou num aviso do Windows. O ajuste **Preencher códigos** grava esta chave. |
+| `accounts_mail` | `"gmail"` | Onde procurar o código: `gmail`, `outlook` ou o endereço da sua caixa de entrada na web. |
+| `accounts_folder` | `""` | Pasta do navegador do Piu. Vazio usa `.piu\contas`, na sua pasta de usuário. |
+| `tasks_awake` | `false` | O Windows não suspende sozinho enquanto o Piu estiver aberto e houver uma tarefa ligada. Veja **[[Tarefas]]**. |
 | `chat_browser` | `true` | No Claude, a IA usa o navegador da extensão Claude in Chrome. Veja **[[Mascote]]**. |
 | `mcp_config` | `""` | Arquivo dos servidores MCP do mascote, no formato `{"mcpServers": {...}}`. Vazio = `mcp.json` na pasta do mascote. Os servidores colados na aba MCPs ficam nele. |
 | `mcp_enabled` | `{}` | Servidores MCP ligados (`"on"`) e desligados (`"off"`), pelo nome. O mascote grava esta chave quando você liga ou desliga um servidor. |
@@ -118,6 +123,8 @@ As chaves antigas de mouse por gesto (`gesture_smoothing`, `gesture_click_ratio`
 | `logs\actions.jsonl` | Registro de cada ação do Claude. |
 | `logs\telas` | Nome, imagem mais recente e situação de cada tela invisível aberta. Some quando ela fecha. |
 | `logs\telas.log` | Registro de erros das telas invisíveis. |
+| `logs\tarefas.json` | As tarefas agendadas e o resultado das últimas 20 vezes de cada uma. |
+| `.piu\contas`, na sua pasta de usuário | O navegador do Piu, com as contas em que você entrou nele. |
 | `logs\companion.log` | Registro de erros do mascote. |
 | `logs\latency.jsonl` | Tempo de cada etapa das falas. Só números. |
 | `models\whisper-small` | Modelo de voz. |

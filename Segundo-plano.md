@@ -2,12 +2,13 @@
 
 A IA trabalha no mesmo computador que você, ao mesmo tempo, sem disputar o mouse.
 
-Ela faz isso de três jeitos:
+Ela faz isso de quatro jeitos:
 
 | Jeito | Quando ela usa |
 | :--- | :--- |
 | **Nas suas janelas, por trás** | A tarefa usa um programa aberto, um arquivo seu ou uma conta sua. |
 | **Numa tela invisível** | A tarefa não depende das suas contas: pesquisar, comparar sites, usar um programa à parte. |
+| **Nas contas do Piu** | O site pede login, e a tarefa é longa ou a sua aba está em uso. Veja **[[Contas do Piu|Contas-do-Piu]]**. |
 | **Com ajudantes** | A tarefa tem partes independentes, e cada uma leva várias etapas. |
 
 Você não precisa escolher. Se quiser, diga no pedido: "faça em segundo plano", "faça na minha frente" ou "divida entre ajudantes".
@@ -16,6 +17,7 @@ Você não precisa escolher. Se quiser, diga no pedido: "faça em segundo plano"
 
 A IA clica, digita e lê numa janela sem trazê-la para a frente. O seu mouse não se move, e o que você digita continua na sua janela.
 
+- **Sites em abas.** WhatsApp Web, Google Chat e outros sites costumam estar numa aba do navegador. A IA acha a aba pelo nome, abre-a na janela do navegador e trabalha nela sem trazer a janela para a frente. Se você estiver usando outra aba dessa mesma janela, ela não troca a sua página: usa as contas do Piu ou pergunta antes.
 - Alguns programas só aceitam o mouse de verdade. Nesse caso, a IA usa o seu e avisa no relatório.
 - Para voltar ao jeito antigo, desligue **Ajustes > Trabalhar sem o meu mouse**. Com a mão: **Modelo e permissões > Permissões**.
 - Quando a IA abre um programa novo na sua tela, ele aparece na frente, porque foi você quem pediu.
@@ -36,7 +38,19 @@ Uma tela invisível é uma área de trabalho separada do Windows. Ela não apare
 - A imagem só é renovada enquanto você olha. Ela não passa pela IA e não gasta tokens.
 - Se uma tela fechar enquanto você assiste, a última imagem dela continua na janela.
 
+As telas ficam sempre em **Ajustes > Telas invisíveis** e no menu do botão direito do mascote. Com o painel minimizado, um balão avisa quando a IA abre uma. Se a IA não abriu nenhuma, a janela diz isso.
+
 Você também pode pedir à IA: "me mostra as telas". Com a mão, abra o menu de gestos e escolha **Telas invisíveis** > **Assistir**.
+
+**Como mexer numa tela**
+
+1. Na janela das telas, clique em **Mexer** na tela que você quer.
+2. Clique, digite e role na imagem. O que você faz vai para a tela invisível. A IA espera.
+3. Clique em **Devolver** quando terminar. A IA é avisada de que algo mudou e olha a tela de novo.
+
+- Use isso para passar por um login, um "não sou um robô" ou uma escolha que é sua.
+- O que você digita vai direto para a tela. Não passa pela IA nem fica em registro.
+- Fechar a janela também devolve a tela.
 
 **Para não fechar sem querer**
 
@@ -62,7 +76,7 @@ Fechar uma tela interrompe a tarefa da IA. Por isso o Piu sempre pergunta antes:
 
 - Cabem até quatro telas ao mesmo tempo. Cada navegador usa cerca de 0,5 GB de memória. Com pouca memória livre, o Piu não abre outra.
 - Num computador lento ou ocupado, a primeira página demora mais. O Piu espera a página carregar por até 30 segundos.
-- O navegador é novo e vazio, sem as suas contas. O que exige login é feito nas suas janelas.
+- O navegador é novo e vazio, sem as suas contas. O que exige login é feito nas suas janelas ou nas **[[Contas do Piu|Contas-do-Piu]]**.
 - Programas da Microsoft Store, pastas, configurações do Windows e terminais não abrem lá.
 - Copiar e colar não funciona lá, porque a área de transferência é a sua.
 

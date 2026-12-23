@@ -459,6 +459,32 @@ Você apertou `Ctrl+Alt+F12`. Aperte de novo para liberar. Se o atalho não resp
 </details>
 
 <details>
+<summary><b>Uma tarefa agendada não rodou</b></summary>
+
+- A tarefa só roda com o Piu aberto e o computador acordado. Na tela **Tarefas**, ligue **Manter o computador acordado** e **Abrir o Piu com o Windows**.
+- Veja se ela está ligada e qual é a próxima hora.
+- Se ela espera uma mensagem, use o nome que aparece no título da janela ou da aba. Libere os avisos em **Configurações do Windows > Privacidade e segurança > Notificações**.
+- Mais casos em **[[Tarefas]]**.
+</details>
+
+<details>
+<summary><b>O Piu não entra sozinho num site</b></summary>
+
+- Ligue **Ajustes > Contas do Piu > Entrar sozinho**.
+- Abra o navegador do Piu no mesmo menu, entre no site uma vez e aceite salvar a senha. Depois feche o navegador.
+- Em bancos e pagamentos, quem entra é sempre você.
+- Mais casos em **[[Contas do Piu|Contas-do-Piu]]**.
+</details>
+
+<details>
+<summary><b>Não vejo as telas em que a IA está trabalhando</b></summary>
+
+- Abra **Ajustes > Telas invisíveis**. O menu mostra quantas estão abertas.
+- Se não há nenhuma, a IA está trabalhando nas suas janelas ou por comandos. Peça: "faça numa tela invisível".
+- Atualizou o Piu há pouco? Feche e abra também o app do Claude, para ele usar a versão nova.
+</details>
+
+<details>
 <summary><b>A IA diz que o computador está quase sem memória</b></summary>
 
 Cada tela invisível com navegador usa cerca de 0,5 GB. Com menos de 0,8 GB livres, o Piu não abre mais uma, para não travar o computador. Feche programas que você não está usando e peça de novo.

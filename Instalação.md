@@ -77,7 +77,7 @@ Ele já funciona sozinho, sem o app do Claude aberto. Veja **[[Mascote]]**.
 
 ### No Claude Code e na aba Code do app do Claude
 
-O instalador já registrou o plugin. Feche e abra o Claude: as 44 ferramentas e as sete skills aparecem juntas.
+O instalador já registrou o plugin. Feche e abra o Claude: as 48 ferramentas e as onze skills aparecem juntas.
 
 Para conferir:
 

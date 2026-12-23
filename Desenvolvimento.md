@@ -40,7 +40,14 @@ flowchart LR
 | `desktops.py` | Área de trabalho invisível do Windows. Um Job Object encerra tudo o que nasceu nela. |
 | `desks.py` | As telas invisíveis do servidor: abrir, limite, uso em paralelo, aviso ao mascote e fechamento. |
 | `desk_worker.py` | O processo que trabalha dentro de uma tela invisível. Conversa com o servidor por linhas de JSON e renova a imagem enquanto alguém assiste. |
-| `viewer.py` | A janela em que o usuário assiste às telas invisíveis. |
+| `viewer.py` | A janela em que o usuário assiste às telas invisíveis e mexe nelas. |
+| `takeover.py` | O canal que leva os cliques e as teclas do usuário para uma tela invisível (`Grip` no mascote, `Reins` na tela). |
+| `accounts.py` | As contas do Piu: a pasta do navegador, quem está com ele e os endereços de banco, que ficam de fora. |
+| `signin.py` | Entrar com a senha que o navegador guardou e preencher o código temporário. Nada disso passa pela IA. |
+| `notices.py` | Os avisos do Windows, lidos como texto. |
+| `tasks.py` | Tarefas agendadas, em lógica pura: horários, gatilhos (`Watcher`), o pedido que vai para a IA e o arquivo (`Store`). |
+| `taskrunner.py` | Roda as tarefas numa conversa à parte (`TaskSession`) e decide o que pede o sim do usuário. |
+| `taskpage.py` | A página Tarefas do painel. |
 | `finder.py` | Procura de janelas, programas, elementos e arquivos pelo nome, com notas de semelhança. |
 | `uia.py` | Leitura da interface do Windows pela UI Automation: botões, campos e textos. |
 | `forgive.py` | Aceita pequenas trocas de nome nos argumentos das ferramentas, em vez de gastar uma ida e volta com o erro. |
@@ -82,6 +89,8 @@ Para conferir o plugin depois de mudar uma skill:
 claude plugin validate --strict plugin
 ```
 
+Termine cada skill com a seção **Conferir**: o que prova que deu certo, sem alterar nada. O teste recusa uma skill sem ela.
+
 Escreva as skills com exemplos genéricos. Não use dados de clientes nem conversas reais.
 
 ## Ambiente
@@ -103,6 +112,8 @@ Depois de mudar o código, feche e abra o mascote. O app do Claude também preci
 | `test_units.py` | Conversas guardadas, tema, fim de fala, configuração, canal local, comandos arriscados do modo automático e o bloco de contexto. Memória do mascote, pergunta de sim ou não, escolha entre duas opções, prompt (ordem das ferramentas, navegador) e a área de trabalho oculta. Modo conversa: frases, interrupção pela voz, modelo rápido, tempos e a gravação com microfone simulado. Pausa e fila da voz do Windows, em volume zero. "Oi {nome}": variações da chamada, falsos positivos e a escuta com microfone e Whisper simulados. | Nada. |
 | `test_control.py` | Controle do Windows com janelas simuladas: sequências, volta ao campo certo, espera do "Salvando…", busca pelo nome, aprovações e o registro do plugin. Confere também as skills. | Nada. |
 | `test_desks.py` | Segundo plano e telas invisíveis, com um navegador e uma janela Qt de verdade: preencher, avisos da página, telas em paralelo, limite, pouca memória, ajudante esquecido, servidor que cai e se tudo fecha. | Abre programas em áreas de trabalho ocultas. |
+| `test_accounts.py` | Contas do Piu, com um navegador e um site de teste neste computador: entrar com a senha salva, código por e-mail e por aviso, uma tentativa só, bancos de fora. | Abre um navegador numa área de trabalho oculta. |
+| `test_tasks.py` | Tarefas agendadas: horários, gatilhos, o que pede o sim, o que não vira aviso, ferramentas e a página do painel. | Abre janelas na área de trabalho oculta. |
 | `test_logic.py` | Moldura, passar a mão, poses, a marcação pelas mãos (região, tempo parado, comandos) e o menu de gestos (mão aberta parada, escolha pelos dedos), com mãos sintéticas e com pontos de mãos gravados em `tests\data`. Teclas e coordenadas. | Nada. |
 | `test_engine.py` | Laço completo dos gestos com câmera e mãos simuladas: eventos de moldura, de passar a mão, de pose e a pergunta por gesto. | Nada. |
 | `test_mascot.py` | Janela do mascote, chat, conversas, aprovações, tamanho, captura por gesto, mudança de tela, modo conversa (voz frase a frase, microfone depois da resposta, interrupção e modelo rápido) e canal com o servidor. Joinha, polegar e 1 ou 2 dedos em perguntas de sim ou não e de escolha, gesto do microfone que envia, e o estado guardado ao fechar. Câmera, mão, chat, voz e microfone simulados. | Abre janelas na área de trabalho oculta. |
@@ -113,7 +124,7 @@ Depois de mudar o código, feche e abra o mascote. O app do Claude também preci
 | `test_input.py` | Sequências e volta ao campo certo com mouse e teclado de verdade, em janelas de teste. Também a IA agindo numa janela coberta enquanto o usuário digita em outra: confere que o mouse e a janela da frente não mudam. | Move o mouse e digita. |
 | `smoke_mcp.py --camera` | Webcam e gestos de verdade. | Liga a webcam. |
 
-As nove primeiras rodam por padrão. As outras entram com as opções:
+As onze primeiras rodam por padrão. As outras entram com as opções:
 
 ```powershell
 .venv\Scripts\python.exe tests\run_all.py --input
@@ -124,6 +135,8 @@ As nove primeiras rodam por padrão. As outras entram com as opções:
 ```
 
 Não toque no mouse enquanto as suítes com `--input` rodam.
+
+Não rode uma suíte direto (`python tests\test_x.py`) no computador em uso. Ela pode agir nas janelas abertas. `hidden_desktop.protect()` transforma qualquer clique ou tecla na sua tela em erro do teste, mas o caminho certo é o `run_all.py`.
 
 ### Área de trabalho oculta
 

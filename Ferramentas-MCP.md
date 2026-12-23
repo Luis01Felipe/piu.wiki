@@ -1,6 +1,6 @@
 # Ferramentas MCP
 
-O servidor `piu` dá 44 ferramentas ao app do Claude e ao Claude Code. O chat do mascote usa as mesmas ferramentas.
+O servidor `piu` dá 48 ferramentas ao app do Claude e ao Claude Code. O chat do mascote usa as mesmas ferramentas.
 
 Para registrar o servidor, veja **[[Instalação]]**.
 
@@ -10,6 +10,7 @@ Para registrar o servidor, veja **[[Instalação]]**.
 | :--- | :--- | :--- |
 | ⏩ Sequência | `run_steps` | Executar até 40 passos numa chamada só. É o jeito mais rápido. |
 | 🫥 Telas invisíveis | `hidden_screens` | Listar e fechar as telas invisíveis, ou mostrá-las ao usuário com `show: true`. Quem as abre é o `run_steps`, com `where`. |
+| ⏰ Tarefas | `tasks_list`, `task_save`, `task_run`, `task_delete` | Listar, criar, mudar, rodar e apagar as tarefas agendadas. Veja **[[Tarefas]]**. |
 | 🔎 Elementos e textos | `screen_find`, `screen_read`, `wait_for` | Achar botões e campos pelo nome, ler a janela como texto e esperar algo aparecer ou sumir. |
 | 🖥️ Tela | `screenshot`, `screen_zoom`, `screen_info` | Capturar a tela, ampliar uma região e listar os monitores. |
 | 🖱️ Mouse | `mouse_move`, `mouse_click`, `mouse_drag`, `mouse_scroll`, `cursor_position` | Mover, clicar (num elemento pelo nome ou num ponto), arrastar, rolar e saber onde está o cursor. |
@@ -48,6 +49,7 @@ Com uma ação por vez, a IA age, olha, pensa e age de novo. Com `run_steps`, el
 | `wait_for`, `wait` | Espera um texto ou uma janela. Espera um tempo fixo. |
 | `read`, `find` | Lê a janela como texto. Traz só o trecho ou o elemento com um termo. |
 | `screenshot` | Pede uma imagem no fim. |
+| `login`, `code` | Só em `where="contas"`: entra com a senha salva e preenche o código temporário. A IA recebe só o resultado. |
 
 Regras da sequência:
 
@@ -67,6 +69,7 @@ O parâmetro `where` diz onde a IA trabalha:
 | (vazio) | Nas suas janelas, sem trazê-las para a frente. | Os da IA. Se um passo só funcionar com os seus, ela usa os seus e avisa. |
 | `"fundo"` | Igual. | Só os da IA. O que não der é recusado. |
 | `"frente"` | Nas suas janelas, à vista. | Os seus. |
+| `"contas"` | Numa tela invisível com o navegador do Piu, em que ficam as contas dele. Veja **[[Contas do Piu\|Contas-do-Piu]]**. | Os da IA. |
 | Outro nome, como `"precos"` | Numa tela invisível com esse nome. | Os da IA. |
 
 Com `close: true`, a tela invisível fecha no fim da sequência, se tudo deu certo. Veja **[[Segundo plano|Segundo-plano]]**.
@@ -92,9 +95,15 @@ As skills vêm com o Piu. No Claude Code, na aba Code do app do Claude e no masc
 | `entender-a-tela` | Descobrir de que tela, janela ou aba você está falando. |
 | `abrir-programas` | Abrir, reaproveitar e fechar programas, pela interface ou pelo terminal. |
 | `achar-arquivos` | Achar arquivos pelo nome, tipo, data ou conteúdo. |
-| `mensagens-e-chats` | Ler e enviar mensagens sem errar a pessoa. |
+| `mensagens-e-chats` | Ler e enviar mensagens sem errar a pessoa, sem usar o seu mouse. |
+| `navegar-em-sites` | Chegar direto na página, filtrar, preencher formulários e tirar dados exatos. |
+| `entrar-nas-contas` | Trabalhar em sites com login sem pedir nem ver a sua senha. |
+| `documentos-e-planilhas` | Criar e corrigir documentos e planilhas sem perder o que você fez. |
+| `tarefas-agendadas` | Criar, testar e consertar tarefas que rodam sozinhas. |
 | `trabalhar-em-segundo-plano` | Escolher onde trabalhar, usar telas invisíveis, dividir a tarefa e gastar poucos tokens. |
 | `instalar-o-piu` | Instalar, atualizar e consertar o próprio Piu. |
+
+Cada skill termina com a seção **Conferir**, que diz como provar que o trabalho deu certo.
 
 Nos outros programas, a IA lê o mesmo conteúdo com a ferramenta `guide` ou pelos recursos MCP `skill://piu/…`.
 
