@@ -83,7 +83,8 @@ Os gestos de mão não movem o mouse nem digitam: comandam só o mascote. Quando
 
 ### Trabalho em segundo plano
 
-- **Você vê o que está aberto.** Uma linha no painel mostra as telas invisíveis, com a imagem de cada uma e o botão **Fechar**.
+- **Você vê o que está aberto.** Uma linha no painel avisa quando há telas invisíveis. Clique nela para assistir ao vivo. Fechar uma tela sempre pede confirmação.
+- **Assistir não envia nada.** A imagem fica em `logs\telas`, neste computador, e some quando a tela fecha. Assistir não manda essa imagem para a IA.
 - **A pausa vale para tudo.** `Ctrl+Alt+F12` para também a IA que trabalha por trás e nas telas invisíveis.
 - **A aprovação continua.** Clicar, digitar e abrir programas numa tela invisível pede aprovação como na sua. A exceção é abrir um site só para ler, que é consulta.
 - **O registro continua.** Cada ação entra em `logs\actions.jsonl`, com o nome da tela.

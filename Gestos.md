@@ -114,7 +114,7 @@ O menu de gestos alcança o que não tem um gesto próprio: parar ou pausar a IA
 | Opção | O que faz |
 | :--- | :--- |
 | Parar a resposta | Interrompe a IA enquanto ela responde. Com a IA parada, a opção vira **Pausar a IA** ou **Liberar a IA**. Se a IA parou no limite de passos de uma tarefa longa, vira **Continuar a tarefa**. Se o login do Claude Code venceu, vira **Entrar no Claude** e abre o login num terminal. |
-| Telas invisíveis | Só aparece quando a IA tem uma aberta. Mostra cada uma e fecha a que você escolher. |
+| Telas invisíveis | Só aparece quando a IA tem uma aberta. Abre a janela para assistir e fecha a que você escolher, com confirmação. |
 | Nova conversa | Começa uma conversa. Faça o gesto do microfone em seguida para falar. |
 | Modelo e permissões | Troca o modelo, a inteligência, o modo de permissões e a IA. Em **Permissões** fica também **Trabalhar sem o meu mouse**. |
 | Conversas | Abre uma das 9 conversas mais recentes. |

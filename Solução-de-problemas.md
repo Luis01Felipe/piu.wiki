@@ -465,6 +465,15 @@ Cada tela invisível com navegador usa cerca de 0,5 GB. Com menos de 0,8 GB livr
 </details>
 
 <details>
+<summary><b>A imagem da tela invisível não muda</b></summary>
+
+- Se está escrito **Esperando o próximo passo**, a IA está pensando ou já terminou aquela parte. A página fica parada até ela agir.
+- Se está escrito **A tela já fechou**, a tarefa acabou. A imagem é a última que a tela mostrou.
+- Se as telas foram abertas pelo app do Claude com uma versão antiga do Piu, a imagem só muda no fim de cada sequência. Feche o app do Claude pela bandeja e abra de novo.
+
+</details>
+
+<details>
 <summary><b>Um programa não abre na tela invisível</b></summary>
 
 Alguns programas só abrem na sua tela: os da Microsoft Store, as pastas, as configurações do Windows e os que aceitam uma cópia só e já estão abertos. Peça para a IA trabalhar na janela que já está aberta.

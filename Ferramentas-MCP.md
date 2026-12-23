@@ -9,7 +9,7 @@ Para registrar o servidor, veja **[[Instalação]]**.
 | Grupo | Ferramentas | Para quê |
 | :--- | :--- | :--- |
 | ⏩ Sequência | `run_steps` | Executar até 40 passos numa chamada só. É o jeito mais rápido. |
-| 🫥 Telas invisíveis | `hidden_screens` | Listar e fechar as telas invisíveis. Quem as abre é o `run_steps`, com `where`. |
+| 🫥 Telas invisíveis | `hidden_screens` | Listar e fechar as telas invisíveis, ou mostrá-las ao usuário com `show: true`. Quem as abre é o `run_steps`, com `where`. |
 | 🔎 Elementos e textos | `screen_find`, `screen_read`, `wait_for` | Achar botões e campos pelo nome, ler a janela como texto e esperar algo aparecer ou sumir. |
 | 🖥️ Tela | `screenshot`, `screen_zoom`, `screen_info` | Capturar a tela, ampliar uma região e listar os monitores. |
 | 🖱️ Mouse | `mouse_move`, `mouse_click`, `mouse_drag`, `mouse_scroll`, `cursor_position` | Mover, clicar (num elemento pelo nome ou num ponto), arrastar, rolar e saber onde está o cursor. |

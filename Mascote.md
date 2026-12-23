@@ -19,7 +19,7 @@ O mascote é uma janela no canto da tela com um chat próprio com a IA. Ele tamb
 | Abrir de novo | Um clique no mascote ou `Ctrl+Alt+F8`. Ou abra o atalho **Piu** outra vez: o mascote vem para o monitor onde está o mouse, passa para a frente e abre o painel. |
 | Mover | Arraste o mascote ou o cabeçalho do painel. |
 | Mudar de tela | Com os gestos ligados, passe a mão aberta para o lado. Veja **[[Gestos]]**. |
-| Fechar | Botão `✕`. Desliga também os gestos. |
+| Fechar | Botão `✕`. Desliga também os gestos. Se a IA dele estiver numa tela invisível, o mascote pergunta antes. |
 | Menu rápido | Botão direito no mascote. |
 
 ## O painel

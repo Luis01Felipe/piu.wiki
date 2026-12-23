@@ -39,7 +39,8 @@ flowchart LR
 | `quiet.py` | As ações de `control.py` em segundo plano. Tenta a interface (`uia.py`), depois `hands.py`, e recusa com `NeedsFront` antes de tentar o que não dá. |
 | `desktops.py` | Área de trabalho invisível do Windows. Um Job Object encerra tudo o que nasceu nela. |
 | `desks.py` | As telas invisíveis do servidor: abrir, limite, uso em paralelo, aviso ao mascote e fechamento. |
-| `desk_worker.py` | O processo que trabalha dentro de uma tela invisível. Conversa com o servidor por linhas de JSON. |
+| `desk_worker.py` | O processo que trabalha dentro de uma tela invisível. Conversa com o servidor por linhas de JSON e renova a imagem enquanto alguém assiste. |
+| `viewer.py` | A janela em que o usuário assiste às telas invisíveis. |
 | `finder.py` | Procura de janelas, programas, elementos e arquivos pelo nome, com notas de semelhança. |
 | `uia.py` | Leitura da interface do Windows pela UI Automation: botões, campos e textos. |
 | `forgive.py` | Aceita pequenas trocas de nome nos argumentos das ferramentas, em vez de gastar uma ida e volta com o erro. |

@@ -29,7 +29,7 @@ O Piu faz diferente: entrega os cliques e as teclas direto à janela e usa área
 | Resumo curto entre agentes | NOCA | Resposta do ajudante: resultado, fatos e estado | Feito na 1.15.0 |
 | Preferir arquivo e comando à tela | NOCA | Já existia. A skill nova reforça | Feito |
 | Sempre limpar o ambiente | NOCA | Fechamento em quatro situações, incluindo queda | Feito na 1.15.0 |
-| Usuário acima do agente | Skydive | Linha no painel, **Fechar** e pausa | Feito na 1.15.0 |
+| Usuário acima do agente | Skydive | Linha no painel, pausa e, desde a 1.16.0, janela para assistir ao vivo | Feito |
 | Tela acompanhada ao vivo, em vez de foto a foto | Skydive | O Piu lê a interface como texto e espera o resultado (`wait_for`) | Parcial |
 | Avaliador separado, num segundo modelo | NOCA | A própria IA confere | Não feito |
 | Tarefas de teste com nota | NOCA, com o OSWorld | Uma tarefa de três lojas | Só o começo |

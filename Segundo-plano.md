@@ -27,10 +27,27 @@ Uma tela invisível é uma área de trabalho separada do Windows. Ela não apare
 **Como acompanhar**
 
 1. Quando a IA abre uma tela, uma linha aparece acima do campo de texto do mascote.
-2. Clique na linha para ver a imagem mais recente de cada tela.
-3. Clique em **Fechar** para encerrar uma, ou em **Fechar todas**.
+2. Clique na linha. Uma janela mostra as telas ao vivo, até quatro lado a lado.
+3. Clique numa imagem para ampliá-la. Aperte `Esc` para voltar a todas.
 
-Com a mão, abra o menu de gestos e escolha **Telas invisíveis**.
+- A borda acesa mostra a tela em que a IA está trabalhando. Embaixo de cada uma está o passo de agora.
+- Um anel azul mostra onde a IA acabou de clicar ou digitar.
+- A janela é só para assistir. Fechá-la não para a IA.
+- A imagem só é renovada enquanto você olha. Ela não passa pela IA e não gasta tokens.
+- Se uma tela fechar enquanto você assiste, a última imagem dela continua na janela.
+
+Você também pode pedir à IA: "me mostra as telas". Com a mão, abra o menu de gestos e escolha **Telas invisíveis** > **Assistir**.
+
+**Para não fechar sem querer**
+
+Fechar uma tela interrompe a tarefa da IA. Por isso o Piu sempre pergunta antes:
+
+| Ação | O que o Piu faz |
+| :--- | :--- |
+| **Fechar tela** ou **Fechar todas** | Pergunta e diz o que se perde. `Esc` ou um clique fora da pergunta mantém a tela aberta. |
+| Fechar uma tela com a mão | Abre uma página de confirmação. **Manter aberta** vem primeiro. |
+| Fechar o mascote com a IA dele numa tela | Avisa que a tela fecha junto e pergunta. |
+| Fechar a janela de assistir | Fecha só a janela. As telas continuam. |
 
 **Quando elas fecham**
 
