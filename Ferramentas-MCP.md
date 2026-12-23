@@ -1,6 +1,6 @@
 # Ferramentas MCP
 
-O servidor `piu` dá 43 ferramentas ao app do Claude e ao Claude Code. O chat do mascote usa as mesmas ferramentas.
+O servidor `piu` dá 44 ferramentas ao app do Claude e ao Claude Code. O chat do mascote usa as mesmas ferramentas.
 
 Para registrar o servidor, veja **[[Instalação]]**.
 
@@ -9,6 +9,7 @@ Para registrar o servidor, veja **[[Instalação]]**.
 | Grupo | Ferramentas | Para quê |
 | :--- | :--- | :--- |
 | ⏩ Sequência | `run_steps` | Executar até 40 passos numa chamada só. É o jeito mais rápido. |
+| 🫥 Telas invisíveis | `hidden_screens` | Listar e fechar as telas invisíveis. Quem as abre é o `run_steps`, com `where`. |
 | 🔎 Elementos e textos | `screen_find`, `screen_read`, `wait_for` | Achar botões e campos pelo nome, ler a janela como texto e esperar algo aparecer ou sumir. |
 | 🖥️ Tela | `screenshot`, `screen_zoom`, `screen_info` | Capturar a tela, ampliar uma região e listar os monitores. |
 | 🖱️ Mouse | `mouse_move`, `mouse_click`, `mouse_drag`, `mouse_scroll`, `cursor_position` | Mover, clicar (num elemento pelo nome ou num ponto), arrastar, rolar e saber onde está o cursor. |
@@ -41,11 +42,12 @@ Com uma ação por vez, a IA age, olha, pensa e age de novo. Com `run_steps`, el
 
 | Passo | O que faz |
 | :--- | :--- |
-| `focus`, `open` | Traz uma janela para a frente. Abre um programa, arquivo, pasta ou site. |
+| `focus`, `open` | Escolhe a janela de trabalho. Abre um programa, arquivo, pasta ou site. |
 | `click`, `type`, `keys` | Clica, digita num campo e usa atalhos. |
 | `scroll`, `drag`, `move` | Rola, arrasta e move o mouse. |
 | `wait_for`, `wait` | Espera um texto ou uma janela. Espera um tempo fixo. |
-| `read`, `screenshot` | Lê a janela como texto. Captura a tela. |
+| `read`, `find` | Lê a janela como texto. Traz só o trecho ou o elemento com um termo. |
+| `screenshot` | Pede uma imagem no fim. |
 
 Regras da sequência:
 
@@ -53,6 +55,21 @@ Regras da sequência:
 - **Espera o programa.** Se a janela mostra "Salvando…", "Carregando…" ou parecido, o próximo clique espera terminar, por até 10 segundos.
 - **Para no primeiro problema.** O resultado diz o que foi feito, o que falhou e o que ficou de fora.
 - **Pede uma aprovação só.** O pedido no mascote mostra todos os passos, um por linha.
+
+- **Economiza imagem.** Se o último passo é `wait_for`, `find` ou `read`, o texto já prova o resultado e a imagem não vem. Ela vem quando algo falha.
+
+### Onde a sequência acontece
+
+O parâmetro `where` diz onde a IA trabalha:
+
+| `where` | Onde | Mouse e teclado |
+| :--- | :--- | :--- |
+| (vazio) | Nas suas janelas, sem trazê-las para a frente. | Os da IA. Se um passo só funcionar com os seus, ela usa os seus e avisa. |
+| `"fundo"` | Igual. | Só os da IA. O que não der é recusado. |
+| `"frente"` | Nas suas janelas, à vista. | Os seus. |
+| Outro nome, como `"precos"` | Numa tela invisível com esse nome. | Os da IA. |
+
+Com `close: true`, a tela invisível fecha no fim da sequência, se tudo deu certo. Veja **[[Segundo plano|Segundo-plano]]**.
 
 ## Volta ao campo certo
 
@@ -76,9 +93,12 @@ As skills vêm com o Piu. No Claude Code, na aba Code do app do Claude e no masc
 | `abrir-programas` | Abrir, reaproveitar e fechar programas, pela interface ou pelo terminal. |
 | `achar-arquivos` | Achar arquivos pelo nome, tipo, data ou conteúdo. |
 | `mensagens-e-chats` | Ler e enviar mensagens sem errar a pessoa. |
+| `trabalhar-em-segundo-plano` | Escolher onde trabalhar, usar telas invisíveis, dividir a tarefa e gastar poucos tokens. |
 | `instalar-o-piu` | Instalar, atualizar e consertar o próprio Piu. |
 
 Nos outros programas, a IA lê o mesmo conteúdo com a ferramenta `guide` ou pelos recursos MCP `skill://piu/…`.
+
+O plugin traz também o agente `ajudante`. Ele faz uma parte da tarefa numa tela invisível, num modelo mais barato, e devolve só o resultado. O Claude Code e o mascote o carregam sozinhos.
 
 ## Conversas
 
@@ -113,6 +133,7 @@ Para desligar, ponha `"chat_history": false` no `config.json`. Veja **[[Configur
 
 - "Ligue os gestos e me avise por voz quando estiver pronto."
 - "Abra o Bloco de Notas e escreva um resumo do que está na tela."
+- "Compare o preço deste livro em três lojas enquanto eu termino a planilha."
 - "Quais processos estão usando mais memória?"
 - "Antes de fechar essa janela, me pergunte por gesto se pode."
 

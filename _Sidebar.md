@@ -5,6 +5,7 @@
 **Usar**
 - 📦 [[Instalação]]
 - 🧡 [[Mascote]]
+- 🫥 [[Segundo plano|Segundo-plano]]
 - ✋ [[Gestos]]
 - 🔌 [[Ferramentas MCP]]
 
@@ -15,6 +16,7 @@
 **Saber mais**
 - 🔒 [[Segurança e privacidade]]
 - 🛠️ [[Desenvolvimento]]
+- 🔭 [[Estudo do NOCA e do Skydive|Estudo-do-NOCA-e-do-Skydive]]
 
 ---
 

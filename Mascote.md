@@ -97,7 +97,7 @@ A IA também usa uma skill sozinha, sem o `/`. Quando a sua mensagem bate com a 
 
 No painel, a ação aparece como **Usar a skill** seguida do nome. O que a skill mandar fazer segue o modo de permissões: no modo **perguntar antes**, cada comando ainda pede a sua aprovação.
 
-O Piu já vem com seis skills sobre o Windows: controlar o computador, entender a tela, abrir programas, achar arquivos, mensagens e a própria instalação. A lista está em **[[Ferramentas MCP]]**.
+O Piu já vem com sete skills sobre o Windows: controlar o computador, entender a tela, abrir programas, achar arquivos, mensagens, trabalhar em segundo plano e a própria instalação. A lista está em **[[Ferramentas MCP]]**.
 
 Uma skill criada com o mascote aberto pode não aparecer. Use `/reload-skills`, ou feche e abra o mascote.
 
@@ -565,7 +565,9 @@ Ela também olha antes de perguntar, entende "fala com o Gabriel" como pedido pa
 
 ### Você continua usando o computador
 
-Você pode clicar em outra janela enquanto a IA pensa. Antes de digitar, ela confere o campo, volta a ele e depois devolve a sua janela. Se não conseguir voltar, ela não digita e olha a tela de novo.
+A IA trabalha nas janelas sem mover o seu mouse, sem usar o seu teclado e sem trazê-las para a frente. Para o que não depende das suas contas, ela abre uma tela invisível. Os detalhes estão em **[[Segundo plano|Segundo-plano]]**.
+
+Quando um passo só funciona com o mouse de verdade, a IA usa o seu e avisa. Nesse caso, você ainda pode clicar em outra janela enquanto ela pensa. Antes de digitar, ela confere o campo, volta a ele e depois devolve a sua janela. Se não conseguir voltar, ela não digita e olha a tela de novo.
 
 Se vocês dois digitarem ao mesmo tempo, espere a IA terminar o passo. Para interromper, use `Ctrl+Alt+F12`.
 

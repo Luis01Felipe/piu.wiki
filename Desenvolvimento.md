@@ -35,6 +35,11 @@ flowchart LR
 | `control.py` | Ações no Windows: janela, clique, digitação, leitura e a execução das sequências (`run`). |
 | `steps.py` | Os passos de uma sequência: formato, nomes aceitos, resumo para a aprovação e o que é só consulta. |
 | `focus.py` | O foco do teclado: onde a IA estava digitando (`Anchor`), se o usuário mexeu (`UserWatch`), como voltar (`claim`) e como devolver a janela dele (`give_back`). |
+| `hands.py` | Mouse e teclado próprios da IA: mensagens direto para a janela, sem `SendInput`. Também tira a imagem de uma janela coberta. |
+| `quiet.py` | As ações de `control.py` em segundo plano. Tenta a interface (`uia.py`), depois `hands.py`, e recusa com `NeedsFront` antes de tentar o que não dá. |
+| `desktops.py` | Área de trabalho invisível do Windows. Um Job Object encerra tudo o que nasceu nela. |
+| `desks.py` | As telas invisíveis do servidor: abrir, limite, uso em paralelo, aviso ao mascote e fechamento. |
+| `desk_worker.py` | O processo que trabalha dentro de uma tela invisível. Conversa com o servidor por linhas de JSON. |
 | `finder.py` | Procura de janelas, programas, elementos e arquivos pelo nome, com notas de semelhança. |
 | `uia.py` | Leitura da interface do Windows pela UI Automation: botões, campos e textos. |
 | `forgive.py` | Aceita pequenas trocas de nome nos argumentos das ferramentas, em vez de gastar uma ida e volta com o erro. |
@@ -66,6 +71,7 @@ flowchart LR
 - O arquivo `.claude-plugin\marketplace.json`, na raiz, apresenta o plugin ao Claude Code.
 - O plugin fica em `plugin\`: o `plugin.json` registra o servidor MCP, e `plugin\skills` tem uma pasta por skill.
 - O plugin fica numa subpasta de propósito. O Claude Code guarda uma cópia da pasta do plugin a cada versão, e a raiz tem o ambiente Python e os modelos.
+- `plugin\agents` tem o agente `ajudante`. As ferramentas dele aparecem com dois nomes, porque o servidor se chama `plugin_piu_piu` no Claude Code e `piu` no mascote.
 - O número de versão do `plugin.json` acompanha o do projeto.
 - O comando do servidor é `plugin\..\.venv\Scripts\python.exe`. As outras entradas usam o mesmo texto. Assim o Claude Code reconhece que é o mesmo servidor e não mostra as ferramentas em dobro. Isso não vale para a aba Code do app do Claude: o app entrega os servidores do `claude_desktop_config.json` por conta própria, e as ferramentas aparecem duas vezes.
 
@@ -95,6 +101,7 @@ Depois de mudar o código, feche e abra o mascote. O app do Claude também preci
 | :--- | :--- | :--- |
 | `test_units.py` | Conversas guardadas, tema, fim de fala, configuração, canal local, comandos arriscados do modo automático e o bloco de contexto. Memória do mascote, pergunta de sim ou não, escolha entre duas opções, prompt (ordem das ferramentas, navegador) e a área de trabalho oculta. Modo conversa: frases, interrupção pela voz, modelo rápido, tempos e a gravação com microfone simulado. Pausa e fila da voz do Windows, em volume zero. "Oi {nome}": variações da chamada, falsos positivos e a escuta com microfone e Whisper simulados. | Nada. |
 | `test_control.py` | Controle do Windows com janelas simuladas: sequências, volta ao campo certo, espera do "Salvando…", busca pelo nome, aprovações e o registro do plugin. Confere também as skills. | Nada. |
+| `test_desks.py` | Segundo plano e telas invisíveis, com um navegador e uma janela Qt de verdade: preencher, avisos da página, telas em paralelo, limite, pouca memória, ajudante esquecido, servidor que cai e se tudo fecha. | Abre programas em áreas de trabalho ocultas. |
 | `test_logic.py` | Moldura, passar a mão, poses, a marcação pelas mãos (região, tempo parado, comandos) e o menu de gestos (mão aberta parada, escolha pelos dedos), com mãos sintéticas e com pontos de mãos gravados em `tests\data`. Teclas e coordenadas. | Nada. |
 | `test_engine.py` | Laço completo dos gestos com câmera e mãos simuladas: eventos de moldura, de passar a mão, de pose e a pergunta por gesto. | Nada. |
 | `test_mascot.py` | Janela do mascote, chat, conversas, aprovações, tamanho, captura por gesto, mudança de tela, modo conversa (voz frase a frase, microfone depois da resposta, interrupção e modelo rápido) e canal com o servidor. Joinha, polegar e 1 ou 2 dedos em perguntas de sim ou não e de escolha, gesto do microfone que envia, e o estado guardado ao fechar. Câmera, mão, chat, voz e microfone simulados. | Abre janelas na área de trabalho oculta. |
@@ -102,10 +109,10 @@ Depois de mudar o código, feche e abra o mascote. O app do Claude também preci
 | `test_shared_state.py` | Pausa e prioridade entre duas instâncias do servidor. | Nada. |
 | `smoke_mcp.py --no-input` | Ferramentas pelo protocolo MCP. | Nada: usa uma tela inventada. |
 | `smoke_mcp.py` | Ferramentas de mouse e teclado numa janela de teste. | Move o mouse e digita. |
-| `test_input.py` | Sequências e volta ao campo certo com mouse e teclado de verdade, em janelas de teste. | Move o mouse e digita. |
+| `test_input.py` | Sequências e volta ao campo certo com mouse e teclado de verdade, em janelas de teste. Também a IA agindo numa janela coberta enquanto o usuário digita em outra: confere que o mouse e a janela da frente não mudam. | Move o mouse e digita. |
 | `smoke_mcp.py --camera` | Webcam e gestos de verdade. | Liga a webcam. |
 
-As oito primeiras rodam por padrão. As outras entram com as opções:
+As nove primeiras rodam por padrão. As outras entram com as opções:
 
 ```powershell
 .venv\Scripts\python.exe tests\run_all.py --input

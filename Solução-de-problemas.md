@@ -451,6 +451,26 @@ Você apertou `Ctrl+Alt+F12`. Aperte de novo para liberar. Se o atalho não resp
 </details>
 
 <details>
+<summary><b>A IA ainda usa o meu mouse</b></summary>
+
+1. Confira se **Ajustes > Trabalhar sem o meu mouse** está ligado.
+2. Veja o relatório da ação. Ele diz por que o passo precisou do mouse de verdade. Alguns programas só aceitam o clique assim.
+3. Para a IA nunca usar o seu mouse numa tarefa, peça: "faça só em segundo plano". Ela recusa o que não der e conta para você.
+</details>
+
+<details>
+<summary><b>A IA diz que o computador está quase sem memória</b></summary>
+
+Cada tela invisível com navegador usa cerca de 0,5 GB. Com menos de 0,8 GB livres, o Piu não abre mais uma, para não travar o computador. Feche programas que você não está usando e peça de novo.
+</details>
+
+<details>
+<summary><b>Um programa não abre na tela invisível</b></summary>
+
+Alguns programas só abrem na sua tela: os da Microsoft Store, as pastas, as configurações do Windows e os que aceitam uma cópia só e já estão abertos. Peça para a IA trabalhar na janela que já está aberta.
+</details>
+
+<details>
 <summary><b>O Claude não consegue clicar numa janela</b></summary>
 
 O Windows não aceita entrada simulada em janelas de administrador, no prompt do UAC nem na tela de bloqueio. Faça esse passo você.

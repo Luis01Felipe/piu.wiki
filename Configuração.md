@@ -28,6 +28,8 @@ Para usar outro arquivo, aponte a variável de ambiente `PIU_CONFIG` para ele.
 | `chat_unavailable_models` | `{}` | Modelos que a sua conta recusou, com a data. O mascote preenche sozinho e os esconde da lista por 7 dias, por IA e por plano. Apague a linha para mostrar um modelo de novo. |
 | `mascot_speak_replies` | `true` | O mascote lê as respostas em voz alta. |
 | `chat_auto` | `false` | Modo automático: a IA age sem pedir aprovação a cada passo. Veja **[[Mascote]]**. |
+| `quiet_first` | `true` | A IA age nas suas janelas sem usar o seu mouse. Com `false`, ela volta a usar o seu mouse e o seu teclado. O ajuste **Trabalhar sem o meu mouse** grava esta chave. Veja **[[Segundo plano|Segundo-plano]]**. |
+| `screen_idle_minutes` | `5.0` | Minutos sem uso até uma tela invisível fechar sozinha. |
 | `chat_browser` | `true` | No Claude, a IA usa o navegador da extensão Claude in Chrome. Veja **[[Mascote]]**. |
 | `mcp_config` | `""` | Arquivo dos servidores MCP do mascote, no formato `{"mcpServers": {...}}`. Vazio = `mcp.json` na pasta do mascote. Os servidores colados na aba MCPs ficam nele. |
 | `mcp_enabled` | `{}` | Servidores MCP ligados (`"on"`) e desligados (`"off"`), pelo nome. O mascote grava esta chave quando você liga ou desliga um servidor. |
@@ -114,6 +116,8 @@ As chaves antigas de mouse por gesto (`gesture_smoothing`, `gesture_click_ratio`
 | `config.json` | Os seus ajustes. |
 | `logs\chats` | Conversas do mascote. |
 | `logs\actions.jsonl` | Registro de cada ação do Claude. |
+| `logs\telas` | Nome, imagem mais recente e situação de cada tela invisível aberta. Some quando ela fecha. |
+| `logs\telas.log` | Registro de erros das telas invisíveis. |
 | `logs\companion.log` | Registro de erros do mascote. |
 | `logs\latency.jsonl` | Tempo de cada etapa das falas. Só números. |
 | `models\whisper-small` | Modelo de voz. |

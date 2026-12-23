@@ -81,10 +81,19 @@ A pausa vale para todas as instâncias do servidor.
 
 Os gestos de mão não movem o mouse nem digitam: comandam só o mascote. Quando você pausa, ninguém além de você mexe.
 
+### Trabalho em segundo plano
+
+- **Você vê o que está aberto.** Uma linha no painel mostra as telas invisíveis, com a imagem de cada uma e o botão **Fechar**.
+- **A pausa vale para tudo.** `Ctrl+Alt+F12` para também a IA que trabalha por trás e nas telas invisíveis.
+- **A aprovação continua.** Clicar, digitar e abrir programas numa tela invisível pede aprovação como na sua. A exceção é abrir um site só para ler, que é consulta.
+- **O registro continua.** Cada ação entra em `logs\actions.jsonl`, com o nome da tela.
+
 ## Proteções do sistema
 
 - **Senhas.** O Claude é instruído a não digitar senhas nem dados de pagamento. Digite você.
 - **Campo certo.** Antes de digitar, o servidor confere a janela e o campo. Sem conseguir voltar ao lugar certo, ele não digita.
+- **Navegador das telas invisíveis.** Ele é novo e vazio: não tem as suas contas, os seus favoritos nem as suas extensões. No Edge, ele abre como visitante, para não entrar na conta do Windows. A pasta dele é apagada quando a tela fecha.
+- **Telas que não sobram.** O Windows encerra os programas de uma tela invisível junto com o servidor, mesmo se ele cair.
 - **Processos protegidos.** `process_kill` recusa processos críticos do Windows e o próprio app que hospeda o servidor.
 - **Janelas protegidas.** A entrada simulada não chega a janelas de administrador, ao prompt do UAC nem à tela de bloqueio. É um limite do Windows.
 - **Canal local.** O mascote e os servidores conversam por um named pipe local, com uma chave gerada a cada abertura.
@@ -103,6 +112,7 @@ Os servidores encontrados no Claude Code (`~/.claude.json`), no app do Claude (`
 ## Riscos que continuam existindo
 
 - **Texto na tela pode tentar dar ordens ao Claude.** Uma página, um e-mail ou um documento pode conter instruções escritas para enganar o modelo. O servidor instrui o Claude a tratar o que vê como dado, não como ordem. Mesmo assim, acompanhe as ações sensíveis.
+- **Tela invisível não é cofre.** Os programas abertos nela rodam com o seu usuário e alcançam os seus arquivos. Ela separa janelas, mouse e teclado, não dados.
 - **O Claude pode errar.** Ele pode clicar no lugar errado ou entender mal um pedido. As aprovações existem para isso.
 - **Quem usa o seu computador vê as conversas.** Elas ficam em texto simples em `logs\chats`.
 
